@@ -1,0 +1,45 @@
+{
+  "name": "ReCeefax",
+  "short_name": "ReCeefax",
+  "description": "1970s teletext reborn as an AI-curated offline-first PWA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#0000ff",
+  "background_color": "#000000",
+  "lang": "en-GB",
+  "categories": ["news", "education"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Weather",
+      "url": "/#302",
+      "description": "Today's weather forecast"
+    },
+    {
+      "name": "Campus Notices",
+      "url": "/#401",
+      "description": "Campus and community notices"
+    },
+    {
+      "name": "News",
+      "url": "/#200",
+      "description": "National news headlines"
+    }
+  ]
+}

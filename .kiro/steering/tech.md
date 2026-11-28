@@ -1,0 +1,72 @@
+# Tech steering — ReCeefax
+
+## Stack
+
+| Layer | Choice |
+|-------|--------|
+| Client rendering | Vanilla JavaScript (ES2022 modules) |
+| Styling | Single CSS file, CSS custom properties |
+| Offline | Native service worker (no Workbox) |
+| Speech | Browser `window.SpeechSynthesis` only |
+| Build pipeline | Node.js scripts (no bundler for client) |
+| Testing | Vitest + fast-check |
+| Deployment | Static hosting (GitHub Pages) |
+| AI editor | Google Gemini free tier (server/CI only) |
+| Weather | Open-Meteo (no API key) |
+| News | Free RSS/Atom feeds (no key) |
+
+## Hard constraints
+
+- No client-side framework (React, Vue, Svelte, etc.)
+- No CSS preprocessor or utility framework
+- No external font CDN — system monospace stack only
+- No cookies, no localStorage for personal data
+- No API key or secret in any client-side file
+- No inline `<script>` tags (CSP requirement)
+- No `eval()`, no `new Function()`, no dynamic import
+  of remote modules
+- Client JS payload ≤ 30 KB gzipped (excluding sw.js)
+- Individual page JSON ≤ 10 KB each
+
+## Module boundaries
+
+```
+site/js/renderer.js   — pure: JSON → DOM, no fetch
+site/js/router.js     — fetch + DOM, calls renderer
+site/js/speech.js     — wraps SpeechSynthesis
+site/sw.js            — cache logic only, no business logic
+src/*.js              — build pipeline only, never served
+```
+
+## Naming conventions
+
+- Files: kebab-case
+- JS variables: camelCase
+- CSS custom properties: `--cf-{name}`
+- CSS classes: `cf-{name}`
+- Page JSON: `{NNN}.json` where NNN is the 3-digit page number
+
+## Testing rules
+
+- Property-based tests live in `tests/pbt/`
+- Unit tests live in `tests/unit/`
+- Every PBT invariant from requirements.md must have a
+  corresponding test file
+- Tests run with `npm test`
+- CI must pass all tests before deployment
+
+## Build outputs (future)
+
+```
+npm run fetch   # writes data/raw/
+npm run edit    # writes data/pages/
+npm run build   # assembles dist/, writes cache-manifest.json
+npm test        # runs all tests
+```
+
+## Security checklist
+
+- CSP header: `default-src 'self'; connect-src api.open-meteo.com`
+- No secrets in git history
+- GEMINI_API_KEY in CI environment only
+- RSS proxy (if needed) runs server-side, not in the browser

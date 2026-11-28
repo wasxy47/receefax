@@ -1,0 +1,293 @@
+/* ============================================================
+   ReCeefax — teletext.css
+   Mosaic palette, fixed 40×25 frame, CRT scanline effect.
+   No external fonts. No colours outside the mosaic palette.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Design tokens — mosaic palette only
+   ------------------------------------------------------------ */
+:root {
+  --cf-black:   #000000;
+  --cf-white:   #ffffff;
+  --cf-red:     #ff0000;
+  --cf-green:   #00ff00;
+  --cf-yellow:  #ffff00;
+  --cf-blue:    #0000ff;
+  --cf-magenta: #ff00ff;
+  --cf-cyan:    #00ffff;
+
+  /* Structural */
+  --cf-cell-w:    1ch;
+  --cf-rows:      25;
+  --cf-cols:      40;
+  --cf-font:      "Courier New", Courier, monospace;
+  --cf-scanline-opacity: 0.08;
+}
+
+/* ------------------------------------------------------------
+   Reset
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--cf-black);
+  color: var(--cf-white);
+  font-family: var(--cf-font);
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------
+   Outer wrapper — centres the frame in the viewport
+   ------------------------------------------------------------ */
+.cf-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: var(--cf-black);
+}
+
+/* ------------------------------------------------------------
+   The 40×25 frame
+   The font size is calculated so 40ch fills the viewport
+   width (or the viewport height limits it, whichever is
+   smaller), giving a true full-screen teletext feel.
+   ------------------------------------------------------------ */
+.cf-frame {
+  /* 40 chars wide at current font size */
+  width: 40ch;
+  /* 25 lines tall; line-height 1 so rows pack flush */
+  height: calc(25 * 1.2em);
+  font-size: clamp(0.7rem, min(2.5vw, 3.8vh), 2.4rem);
+  line-height: 1.2;
+  position: relative;
+  /* Prevent any text wrapping or overflow */
+  white-space: pre;
+  overflow: hidden;
+  /* CRT glow: very subtle green tint on the whole frame */
+  filter: brightness(1.05);
+}
+
+/* ------------------------------------------------------------
+   Scanline overlay
+   A repeating gradient that sits over the frame content.
+   pointer-events: none so it doesn't block text selection.
+   ------------------------------------------------------------ */
+.cf-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent calc(1.2em - 1px),
+    rgba(0, 0, 0, var(--cf-scanline-opacity)) calc(1.2em - 1px),
+    rgba(0, 0, 0, var(--cf-scanline-opacity)) 1.2em
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Respect reduced-motion: remove scanline overlay entirely */
+@media (prefers-reduced-motion: reduce) {
+  .cf-frame::after {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Rows
+   Each row is exactly 40 characters wide, padded by the
+   renderer. The data-fg / data-bg attributes drive colour.
+   ------------------------------------------------------------ */
+.cf-row {
+  display: block;
+  width: 40ch;
+  height: 1.2em;
+  overflow: hidden;
+  white-space: pre;
+  /* Default colours — overridden by attribute selectors below */
+  color: var(--cf-white);
+  background: var(--cf-black);
+}
+
+/* Bold rows */
+.cf-row[data-bold="true"] {
+  font-weight: bold;
+}
+
+/* ------------------------------------------------------------
+   Foreground colour attribute selectors
+   ------------------------------------------------------------ */
+.cf-row[data-fg="black"]   { color: var(--cf-black);   }
+.cf-row[data-fg="white"]   { color: var(--cf-white);   }
+.cf-row[data-fg="red"]     { color: var(--cf-red);     }
+.cf-row[data-fg="green"]   { color: var(--cf-green);   }
+.cf-row[data-fg="yellow"]  { color: var(--cf-yellow);  }
+.cf-row[data-fg="blue"]    { color: var(--cf-blue);    }
+.cf-row[data-fg="magenta"] { color: var(--cf-magenta); }
+.cf-row[data-fg="cyan"]    { color: var(--cf-cyan);    }
+
+/* ------------------------------------------------------------
+   Background colour attribute selectors
+   ------------------------------------------------------------ */
+.cf-row[data-bg="black"]   { background: var(--cf-black);   }
+.cf-row[data-bg="white"]   { background: var(--cf-white);   }
+.cf-row[data-bg="red"]     { background: var(--cf-red);     }
+.cf-row[data-bg="green"]   { background: var(--cf-green);   }
+.cf-row[data-bg="yellow"]  { background: var(--cf-yellow);  }
+.cf-row[data-bg="blue"]    { background: var(--cf-blue);    }
+.cf-row[data-bg="magenta"] { background: var(--cf-magenta); }
+.cf-row[data-bg="cyan"]    { background: var(--cf-cyan);    }
+
+/* ------------------------------------------------------------
+   Header row (row 0) — always blue background
+   The renderer sets data-bg="blue" but we also enforce it
+   here as a named class for the header specifically.
+   ------------------------------------------------------------ */
+.cf-row--header {
+  background: var(--cf-blue);
+}
+
+/* ------------------------------------------------------------
+   Footer row (row 24) — always black background
+   ------------------------------------------------------------ */
+.cf-row--footer {
+  background: var(--cf-black);
+  color: var(--cf-cyan);
+}
+
+/* ------------------------------------------------------------
+   Layout column — holds frame + controls strip together,
+   centred in the viewport
+   ------------------------------------------------------------ */
+.cf-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ------------------------------------------------------------
+   Controls strip — below the frame, keyboard entry display
+   ------------------------------------------------------------ */
+.cf-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 40ch;
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  font-family: var(--cf-font);
+  color: var(--cf-white);
+  background: var(--cf-black);
+}
+
+.cf-controls__input {
+  color: var(--cf-yellow);
+  letter-spacing: 0.15em;
+  min-width: 3ch;
+}
+
+.cf-controls__btn {
+  background: none;
+  border: 1px solid var(--cf-white);
+  color: var(--cf-white);
+  font-family: var(--cf-font);
+  font-size: inherit;
+  padding: 0.1em 0.5em;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cf-controls__btn:hover,
+.cf-controls__btn:focus {
+  background: var(--cf-white);
+  color: var(--cf-black);
+  outline: none;
+}
+
+.cf-controls__btn:focus-visible {
+  outline: 2px solid var(--cf-cyan);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   Offline indicator
+   Injected into the header by the router when navigator is
+   offline. Visible as a red badge in the top-right area.
+   ------------------------------------------------------------ */
+.cf-offline-badge {
+  display: none;
+  color: var(--cf-red);
+  font-weight: bold;
+}
+
+body.cf-is-offline .cf-offline-badge {
+  display: inline;
+}
+
+/* ------------------------------------------------------------
+   ARIA live region — visually hidden, screen-reader only
+   ------------------------------------------------------------ */
+.cf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   Loading / error state
+   Shown in the frame when a page fetch is in progress or
+   fails. Renderer replaces this with real content.
+   ------------------------------------------------------------ */
+.cf-frame--loading .cf-row {
+  color: var(--cf-cyan);
+}
+
+.cf-frame--error .cf-row {
+  color: var(--cf-red);
+}
+
+/* ------------------------------------------------------------
+   Keypad digit display (input buffer indicator)
+   Three slots show entered digits; unset slots show "_"
+   ------------------------------------------------------------ */
+.cf-digit {
+  display: inline-block;
+  width: 1ch;
+  color: var(--cf-yellow);
+}
+
+.cf-digit--empty {
+  color: var(--cf-white);
+  opacity: 0.4;
+}
+
+/* ------------------------------------------------------------
+   Responsive scaling
+   On very small screens the frame shrinks to fit.
+   On large screens we cap at a comfortable size.
+   The clamp() on .cf-frame font-size handles this, but
+   these breakpoints add extra safety.
+   ------------------------------------------------------------ */
+@media (max-width: 480px) {
+  .cf-frame {
+    font-size: clamp(0.55rem, 2.4vw, 1rem);
+  }
+}
+
+@media (min-width: 1600px) {
+  .cf-frame {
+    font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+  }
+}

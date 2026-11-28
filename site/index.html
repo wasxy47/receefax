@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="ReCeefax — 1970s teletext reborn as an AI-curated offline-first information service.">
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#0000ff">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- CSP: no inline scripts, connect only to Open-Meteo -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'self' https://api.open-meteo.com; img-src 'self' data:;">
+
+  <title>ReCeefax</title>
+  <link rel="stylesheet" href="css/teletext.css">
+</head>
+<body>
+
+  <!--
+    ARIA live region — announces page changes to screen readers.
+    Visually hidden; updated by renderer.js on every page load.
+  -->
+  <div id="cf-announce"
+       class="cf-sr-only"
+       aria-live="polite"
+       aria-atomic="true"></div>
+
+  <!-- ── Outer viewport centring wrapper ─────────────────────── -->
+  <div class="cf-viewport">
+    <div class="cf-layout">
+
+      <!-- ── The 40×25 teletext frame ──────────────────────────── -->
+      <main id="cf-frame"
+            class="cf-frame"
+            role="main"
+            aria-label="Teletext page content">
+
+        <!--
+          Rows are injected here by renderer.js.
+          The 25 placeholder rows below are replaced
+          immediately on first load; they ensure the frame
+          has the correct height before JS runs.
+        -->
+        <div class="cf-row cf-row--header" data-fg="white" data-bg="blue"
+        > P100     RECEEFAX INDEX    00:00:00</div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="cyan"  data-bg="black"> Loading...                             </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row" data-fg="black" data-bg="black">                                        </div>
+        <div class="cf-row cf-row--footer" data-fg="cyan" data-bg="black"
+        > ◄ P100         P100         P101 ►</div>
+
+      </main><!-- /#cf-frame -->
+
+      <!-- ── Controls strip (below the frame) ─────────────────── -->
+      <nav class="cf-controls" aria-label="Page navigation">
+
+        <!-- Previous page -->
+        <button id="cf-prev"
+                class="cf-controls__btn"
+                type="button"
+                aria-label="Previous page">◄ PREV</button>
+
+        <!-- Page number digit display + index shortcut -->
+        <div class="cf-controls__centre" aria-hidden="true">
+          <span class="cf-controls__label">PAGE:</span>
+          <span id="cf-digit-display" class="cf-controls__input"
+                aria-label="Digit entry buffer">
+            <span class="cf-digit cf-digit--empty">_</span>
+            <span class="cf-digit cf-digit--empty">_</span>
+            <span class="cf-digit cf-digit--empty">_</span>
+          </span>
+        </div>
+
+        <!-- Index shortcut -->
+        <button id="cf-index"
+                class="cf-controls__btn"
+                type="button"
+                aria-label="Go to index page 100">P100</button>
+
+        <!-- Next page -->
+        <button id="cf-next"
+                class="cf-controls__btn"
+                type="button"
+                aria-label="Next page">NEXT ►</button>
+
+      </nav><!-- /.cf-controls -->
+
+    </div><!-- /.cf-layout -->
+  </div><!-- /.cf-viewport -->
+
+  <!--
+    Module entry point.
+    router.js imports renderer.js and speech.js.
+    No inline scripts — single external module only (CSP).
+  -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

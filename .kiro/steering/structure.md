@@ -1,0 +1,87 @@
+# Structure steering — ReCeefax
+
+## Directory layout
+
+```
+receefax/
+├── .kiro/
+│   ├── specs/receefax/
+│   │   ├── requirements.md
+│   │   ├── design.md
+│   │   └── tasks.md
+│   └── steering/
+│       ├── product.md
+│       ├── tech.md
+│       ├── structure.md        ← this file
+│       └── teletext-style.md
+│
+├── data/
+│   ├── raw/                    ← git-ignored, transient
+│   └── pages/                  ← committed page JSON
+│       ├── 100.json
+│       ├── 302.json
+│       ├── 401.json
+│       └── 404.json
+│
+├── site/                       ← everything served to browsers
+│   ├── index.html              ← single HTML file
+│   ├── manifest.json           ← PWA manifest
+│   ├── sw.js                   ← service worker
+│   ├── cache-manifest.json     ← generated at build time
+│   ├── css/
+│   │   └── teletext.css
+│   └── js/
+│       ├── renderer.js
+│       ├── router.js
+│       └── speech.js
+│
+├── src/                        ← build pipeline only (not served)
+│   ├── fetch-feeds.js
+│   ├── fetch-weather.js
+│   └── gemini-editor.js
+│
+├── tests/
+│   ├── pbt/                    ← property-based tests
+│   │   ├── line-length.test.js
+│   │   ├── offline-parity.test.js
+│   │   ├── page-size.test.js
+│   │   ├── page-numbers.test.js
+│   │   ├── palette.test.js
+│   │   ├── frame-dimensions.test.js
+│   │   └── no-external-refs.test.js
+│   └── unit/
+│       ├── renderer.test.js
+│       └── router.test.js
+│
+├── .gitignore
+├── FRONTEND_DESIGN_RULES.md
+├── LICENSE
+├── README.md
+└── package.json
+```
+
+## File ownership rules
+
+- `site/` contains only files served directly to the browser.
+  No build artefacts, no source maps in production.
+- `src/` contains only Node.js pipeline scripts.
+  Nothing in `src/` is ever fetched by the browser.
+- `data/raw/` is git-ignored; it holds transient fetch output.
+- `data/pages/` is committed; it holds the latest pre-rendered
+  page JSON that powers the static site.
+- `tests/` mirrors the module structure it tests.
+
+## One HTML file
+
+The entire client runs from a single `site/index.html`.
+There are no server-side routes. All navigation is
+client-side via hash changes and the router module.
+
+## Import discipline
+
+- `renderer.js` imports nothing.
+- `router.js` imports `renderer.js` and `speech.js`.
+- `speech.js` imports nothing.
+- `sw.js` imports nothing (service workers cannot use ES modules
+  in all target browsers without a flag).
+- No circular imports.

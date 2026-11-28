@@ -1,0 +1,32 @@
+{
+  "page": 303,
+  "title": "3-DAY FORECAST",
+  "updated": "2025-07-23T00:00:00Z",
+  "rows": [
+    { "text": " P303     3-DAY FORECAST    00:00:00", "fg": "white",  "bg": "blue"  },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ─── WED 23 JUL ────────────────── ", "fg": "cyan",   "bg": "black" },
+    { "text": "  Partly cloudy. High 21C. Low 13C.", "fg": "white",  "bg": "black" },
+    { "text": "  Wind: SW 15 mph. Rain: 10%.",       "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ─── THU 24 JUL ────────────────── ", "fg": "cyan",   "bg": "black" },
+    { "text": "  Overcast. High 17C. Low 11C.",      "fg": "white",  "bg": "black" },
+    { "text": "  Wind: W 20 mph. Rain: 60%.",        "fg": "white",  "bg": "black" },
+    { "text": "  Expect showers from 10:00.",        "fg": "yellow", "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ─── FRI 25 JUL ────────────────── ", "fg": "cyan",   "bg": "black" },
+    { "text": "  Brightening up. High 20C.",         "fg": "white",  "bg": "black" },
+    { "text": "  Low 12C. Wind: NW 10 mph.",         "fg": "white",  "bg": "black" },
+    { "text": "  Rain: 20%.",                        "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ─── OUTLOOK ───────────────────── ", "fg": "cyan",   "bg": "black" },
+    { "text": "  Weekend looks mainly dry with",     "fg": "white",  "bg": "black" },
+    { "text": "  sunny spells. Temps near 22C.",     "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " Weather from Open-Meteo.",           "fg": "white",  "bg": "black" },
+    { "text": " Updated hourly when online.",       "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " For today's detail see P302",       "fg": "cyan",   "bg": "black" },
+    { "text": " ◄ P302         P100         P400 ►", "fg": "cyan",   "bg": "black" }
+  ]
+}

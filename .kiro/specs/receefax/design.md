@@ -1,0 +1,218 @@
+# ReCeefax — Design
+
+Version: 0.1  
+Status: Draft
+
+---
+
+## 1  System overview
+
+ReCeefax is a fully static, offline-first Progressive Web App. There is no backend server
+and no runtime API calls from the browser. All content is pre-rendered into page JSON files
+at build time by a Node.js pipeline that fetches RSS feeds and Open-Meteo data, then passes
+each item through the Gemini free-tier editor agent. The browser loads these JSON files,
+renders them into a teletext-style frame, and serves everything from a service-worker cache.
+
+```
+┌────────────────────────────────────────────────────────────┐
+│  Build pipeline (Node.js, runs in CI or locally)           │
+│                                                            │
+│  RSS feeds ──► fetch-feeds.js ──► raw items                │
+│  Open-Meteo ──► fetch-weather.js ──► raw forecast          │
+│                      │                                     │
+│                      ▼                                     │
+│              gemini-editor.js  (Gemini free tier)          │
+│              ├─ rewrites to ≤38 chars/line                 │
+│              ├─ enforces mosaic palette                    │
+│              └─ outputs page JSON                          │
+│                      │                                     │
+│                      ▼                                     │
+│           data/pages/{NNN}.json  (static files)            │
+└────────────────────────────────────────────────────────────┘
+                       │
+          deployed as static site
+                       │
+┌──────────────────────▼─────────────────────────────────────┐
+│  Browser (PWA)                                             │
+│                                                            │
+│  index.html                                                │
+│  ├─ site/css/teletext.css     (mosaic theme)               │
+│  ├─ site/js/router.js         (page-number input)          │
+│  ├─ site/js/renderer.js       (JSON → DOM frame)           │
+│  ├─ site/js/speech.js         (Web Speech API)             │
+│  └─ site/sw.js                (service worker)             │
+└────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 2  Page JSON schema
+
+Each page is stored as `data/pages/{NNN}.json`.
+
+```jsonc
+{
+  "page":    302,          // integer 100–799
+  "title":   "WEATHER",   // ≤38 chars, uppercase
+  "updated": "2025-07-23T14:00:00Z",  // ISO 8601
+  "rows": [               // exactly 25 elements
+    {
+      "text":  "BBC WEATHER   WED 23 JUL  14:03",
+      "fg":    "cyan",    // mosaic palette colour name
+      "bg":    "black",
+      "bold":  false
+    }
+    // … 24 more rows …
+  ]
+}
+```
+
+Constraints enforced by the build pipeline and checked by PBT:
+- `rows` length = 25
+- Every `rows[n].text` padded with spaces to exactly 40 characters
+- Printable characters per row ≤ 38 (cols 0 and 39 are reserved border space)
+- `fg` and `bg` values are members of `MOSAIC_PALETTE`
+- File size ≤ 10 KB
+
+---
+
+## 3  Mosaic palette
+
+The eight classic CRT teletext colours are expressed as CSS custom properties:
+
+```css
+--cf-black:   #000000;
+--cf-white:   #ffffff;
+--cf-red:     #ff0000;
+--cf-green:   #00ff00;
+--cf-yellow:  #ffff00;
+--cf-blue:    #0000ff;
+--cf-magenta: #ff00ff;
+--cf-cyan:    #00ffff;
+```
+
+These are the only colours used anywhere in the UI. No other colour values are permitted.
+Contrast check (WCAG AA at ≥ 4.5:1 against `#000000` background):
+- White 21:1 ✓, Yellow 19.6:1 ✓, Cyan 15.3:1 ✓, Green 15.3:1 ✓
+- Red 5.25:1 ✓, Magenta 6.3:1 ✓, Blue 2.4:1 ✗ — blue used only for backgrounds/borders, never body text
+
+---
+
+## 4  Frame renderer
+
+`site/js/renderer.js` receives a page JSON object and builds a DOM fragment:
+
+1. Clear the `#frame` container.
+2. For each of the 25 rows, create a `<div class="cf-row">` element.
+3. Set `data-fg` and `data-bg` attributes; the CSS maps these to `var(--cf-{colour})`.
+4. Set the text content to exactly the 40-character padded string.
+5. Append to `#frame`.
+6. Update the ARIA live region `#page-announce` with `"Page {NNN}: {title}"`.
+
+The renderer is pure (same input → same output) to satisfy PBT-002.
+
+---
+
+## 5  Router
+
+`site/js/router.js` manages page-number entry and navigation:
+
+- Maintains a 1–3 digit input buffer.
+- On digit keypress: append digit. When buffer reaches 3 digits, call `loadPage(number)`.
+- On Escape: clear buffer.
+- `loadPage(n)` fetches `data/pages/{n}.json` from the service-worker cache (or network),
+  then calls `renderer.render(pageData)`.
+- `loadPage` falls back to `data/pages/404.json` if the requested number is not found.
+- Previous/next buttons increment/decrement through the ordered page number list.
+- Updates `location.hash` to `#NNN` so back/forward navigation works.
+
+---
+
+## 6  Service worker
+
+`site/sw.js` uses a two-strategy approach:
+
+| Asset type | Strategy | Detail |
+|-----------|----------|--------|
+| HTML, CSS, JS, manifest | Cache-first | Pre-cached on install |
+| `data/pages/*.json` | Stale-while-revalidate | Pre-cached on install; refreshed in background |
+
+Cache name versioned as `receefax-v1`. On activation, the worker deletes old cache versions.
+Install event pre-caches all assets listed in `site/cache-manifest.json` (generated at build time).
+
+---
+
+## 7  Read-aloud
+
+`site/js/speech.js` wraps `window.SpeechSynthesis`:
+
+- On activate: cancel any running utterance, extract plain text from all 25 rows, create one
+  `SpeechSynthesisUtterance` per row, and queue them.
+- On page navigation: call `speechSynthesis.cancel()`.
+- On deactivate button: `speechSynthesis.cancel()`.
+- Respects `prefers-reduced-motion`; if set, read-aloud button is still available but
+  no auto-read on navigation.
+
+---
+
+## 8  Build pipeline (future work, not in scaffold)
+
+The pipeline runs outside the browser. No pipeline code is delivered to the client.
+
+```
+npm run fetch   # fetch-feeds.js + fetch-weather.js → data/raw/
+npm run edit    # gemini-editor.js → data/pages/
+npm run build   # generates cache-manifest.json, copies to dist/
+```
+
+The Gemini API key lives only in the CI environment variable `GEMINI_API_KEY`;
+it is never written to any file in the repository.
+
+---
+
+## 9  Directory structure
+
+```
+receefax/
+├── .kiro/
+│   ├── specs/receefax/        ← this spec
+│   └── steering/              ← project steering docs
+├── data/
+│   ├── raw/                   ← transient fetch outputs (git-ignored)
+│   └── pages/                 ← committed page JSON files
+│       ├── 100.json
+│       ├── 302.json
+│       └── …
+├── site/
+│   ├── index.html
+│   ├── manifest.json
+│   ├── sw.js
+│   ├── css/
+│   │   └── teletext.css
+│   └── js/
+│       ├── router.js
+│       ├── renderer.js
+│       └── speech.js
+├── src/
+│   ├── fetch-feeds.js         ← build pipeline (future)
+│   ├── fetch-weather.js       ← build pipeline (future)
+│   └── gemini-editor.js       ← build pipeline (future)
+└── tests/
+    ├── pbt/                   ← property-based tests
+    └── unit/                  ← unit tests
+```
+
+---
+
+## 10  Technology choices
+
+| Concern | Choice | Rationale |
+|---------|--------|-----------|
+| Rendering | Vanilla JS, no framework | Keeps JS payload under 30 KB gzipped; no build step for client |
+| Styling | Single CSS file, CSS custom properties | Teletext aesthetic; no toolchain needed |
+| Offline | Native service worker | No library overhead |
+| Speech | Browser `SpeechSynthesis` | Zero dependency; works offline |
+| Testing | Vitest + fast-check | Property-based testing built in; fast |
+| Build | Node.js scripts | Minimal; only runs in CI |
+| Fonts | System monospace stack | No network request; authentic CRT feel |
+| Colour | 8-colour CRT palette | Authentic + simple to enforce |
