@@ -1,7 +1,7 @@
 {
   "page": 306,
   "title": "SPORT",
-  "updated": "2026-11-28T07:55:25.685Z",
+  "updated": "2026-11-28T09:32:59.250Z",
   "rows": [
     {
       "text": "  P306 SPORT                            ",
@@ -24,13 +24,7 @@
       "bg": "black"
     },
     {
-      "text": "  'It doesn't come from me' -           ",
-      "fg": "yellow",
-      "bg": "black",
-      "bold": true
-    },
-    {
-      "text": "  Eckert...                             ",
+      "text": "  'I was trying to be someone I...      ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -46,23 +40,28 @@
       "bg": "black"
     },
     {
-      "text": "   Southampton head coach Tonda Eckert  ",
+      "text": "   Freddie Steward says he has          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   stresses that taunts from the club   ",
+      "text": "   previously been distracted by        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   aimed at Championship opponents      ",
+      "text": "   comparisons with different sorts of  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Middlesbrough do not come from him.  ",
+      "text": "   players on previous England starts.  ",
       "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
       "bg": "black"
     },
     {

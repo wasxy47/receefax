@@ -13,7 +13,7 @@ Status: Draft
 | Frame | One 40-column × 25-row block of text that fills the viewport |
 | Line | One row of a frame; maximum 38 printable characters |
 | Mosaic palette | The eight CRT colours: black, white, red, green, yellow, blue, magenta, cyan |
-| AI editor | The Gemini free-tier agent that rewrites feed items |
+| AI editor | The Groq free-tier agent that rewrites feed items (model: qwen/qwen3.8-27b — llama-3.3-70b-versatile and llama-3.1-8b-instant unavailable on this key's free tier) |
 | Feed | An RSS/Atom feed or the Open-Meteo JSON API |
 | Service worker | The browser worker that intercepts fetches for offline support |
 
@@ -78,7 +78,7 @@ The system shall source news and sport content exclusively from free, unauthenti
 The system shall source weather data exclusively from the Open-Meteo API (no API key required).
 
 **REQ-022 — Ubiquitous**  
-The AI editor shall rewrite every feed item into plain English at a reading level no higher than Grade 8 (Flesch-Kincaid).
+The AI editor (Groq free tier, model qwen/qwen3.8-27b) shall rewrite every feed item into plain English at a reading level no higher than Grade 8 (Flesch-Kincaid). If the API key is absent or the call fails, the editor falls back to the existing rule-based text without crashing.
 
 **REQ-023 — Ubiquitous**  
 The AI editor shall ensure no generated line exceeds 38 characters.

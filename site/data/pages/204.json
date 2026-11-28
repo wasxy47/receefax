@@ -1,7 +1,7 @@
 {
   "page": 204,
   "title": "NEWS",
-  "updated": "2026-11-28T07:55:25.482Z",
+  "updated": "2026-11-28T09:34:40.637Z",
   "rows": [
     {
       "text": "  P204 NEWS                             ",
@@ -24,13 +24,7 @@
       "bg": "black"
     },
     {
-      "text": "  Two staff killed in Israeli           ",
-      "fg": "yellow",
-      "bg": "black",
-      "bold": true
-    },
-    {
-      "text": "  strike...                             ",
+      "text": "  Pharmacies get new powers to swap...  ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -46,43 +40,48 @@
       "bg": "black"
     },
     {
-      "text": "   The Israeli military says it         ",
+      "text": "   Pharmacy staff can swap medicines.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   targeted \"Hamas terrorists\" in the   ",
+      "text": "   This happens when stock runs out.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   strike which has been condemned by   ",
+      "text": "   They offer the same drug.            ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   the World Health Organization.       ",
+      "text": "   It may be a different strength.      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   Or a different form.                 ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   A capsule can replace a pill.        ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   The active drug stays the same.      ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   Patients get their treatment.        ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   No need to wait for stock.           ",
+      "fg": "white",
       "bg": "black"
     },
     {

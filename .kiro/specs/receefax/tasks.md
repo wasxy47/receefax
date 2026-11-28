@@ -59,10 +59,10 @@ Tasks are ordered by dependency. Each task lists the requirements it satisfies.
 
 - [ ] **T-031** Write `src/fetch-weather.js` — fetches Open-Meteo for a configured location, writes raw JSON to `data/raw/weather.json`
 
-- [ ] **T-032** Write `src/gemini-editor.js` — passes raw items to Gemini free-tier, enforces ≤38-char lines and mosaic palette, writes page JSON to `data/pages/`  
+- [ ] **T-032** Write `src/editor.js` — passes raw items to Groq free-tier (llama-3.3-70b-versatile), enforces ≤38-char lines and mosaic palette, writes page JSON to `site/data/pages/`. Falls back to rule-based text if key is absent or API call fails.  
   Satisfies: REQ-022, REQ-023, REQ-024, REQ-025
 
-- [ ] **T-033** Add `npm run fetch` and `npm run edit` scripts to `package.json`
+- [ ] **T-033** Add `npm run fetch`, `npm run edit`, and `npm run edit:news` scripts to `package.json`
 
 ---
 

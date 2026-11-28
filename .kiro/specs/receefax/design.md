@@ -10,8 +10,12 @@ Status: Draft
 ReCeefax is a fully static, offline-first Progressive Web App. There is no backend server
 and no runtime API calls from the browser. All content is pre-rendered into page JSON files
 at build time by a Node.js pipeline that fetches RSS feeds and Open-Meteo data, then passes
-each item through the Gemini free-tier editor agent. The browser loads these JSON files,
-renders them into a teletext-style frame, and serves everything from a service-worker cache.
+each item through the Groq free-tier editor agent (model: qwen/qwen3.8-27b — the
+originally-specified llama-3.3-70b-versatile and llama-3.1-8b-instant are not available
+on this key's free tier; openai/gpt-oss-120b is a reasoning model that bleeds
+chain-of-thought into output; qwen/qwen3.8-27b is the first clean chat model available). The browser loads these
+JSON files, renders them into a teletext-style frame, and serves everything from a
+service-worker cache.
 
 ```
 ┌────────────────────────────────────────────────────────────┐
@@ -21,7 +25,8 @@ renders them into a teletext-style frame, and serves everything from a service-w
 │  Open-Meteo ──► fetch-weather.js ──► raw forecast          │
 │                      │                                     │
 │                      ▼                                     │
-│              gemini-editor.js  (Gemini free tier)          │
+│              editor.js  (Groq free tier,                  │
+│              │           qwen/qwen3.8-27b)                 │
 │              ├─ rewrites to ≤38 chars/line                 │
 │              ├─ enforces mosaic palette                    │
 │              └─ outputs page JSON                          │
@@ -160,13 +165,24 @@ Install event pre-caches all assets listed in `site/cache-manifest.json` (genera
 The pipeline runs outside the browser. No pipeline code is delivered to the client.
 
 ```
-npm run fetch   # fetch-feeds.js + fetch-weather.js → data/raw/
-npm run edit    # gemini-editor.js → site/data/pages/
-npm run build   # generates cache-manifest.json, copies to dist/
+npm run fetch      # fetch-feeds.js + fetch-weather.js → data/raw/
+npm run edit:news  # editor.js → site/data/pages/ (news pages 201–206)
+npm run build      # generates cache-manifest.json, copies to dist/
 ```
 
-The Gemini API key lives only in the CI environment variable `GEMINI_API_KEY`;
-it is never written to any file in the repository.
+The editor uses the Groq Chat Completions API
+(`https://api.groq.com/openai/v1/chat/completions`) with model
+`qwen/qwen3.8-27b` (first available clean chat model on this key's free tier;
+preference order llama-3.3-70b-versatile → llama-3.1-8b-instant → openai/gpt-oss-120b
+was checked; first two unavailable, gpt-oss-120b is a reasoning model unsuitable
+for structured line output). The API key (`GROQ_API_KEY`) is read from a
+local `.env` file at build time only; it is never committed or served to
+the client. If the key is absent or the API call fails, the editor falls
+back to the existing rule-based text for that page and reports the
+failure without crashing.
+
+**Amendment (Day 2):** Provider changed from Google Gemini to Groq free tier.
+Rationale: higher free-tier rate limits and lower per-call latency.
 
 ---
 
@@ -220,3 +236,4 @@ receefax/
 | Build | Node.js scripts | Minimal; only runs in CI |
 | Fonts | System monospace stack | No network request; authentic CRT feel |
 | Colour | 8-colour CRT palette | Authentic + simple to enforce |
+| AI editor | Groq free tier, qwen/qwen3.8-27b | First available clean chat model on this key's free tier (Day 2 amendment) |

@@ -1,7 +1,7 @@
 {
   "page": 205,
   "title": "NEWS",
-  "updated": "2026-11-28T07:55:25.483Z",
+  "updated": "2026-11-28T09:34:43.812Z",
   "rows": [
     {
       "text": "  P205 NEWS                             ",
@@ -40,23 +40,23 @@
       "bg": "black"
     },
     {
-      "text": "   The government says its new          ",
+      "text": "   The government has a new school plan ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   cirriculum hopes to reverse          ",
+      "text": "   It aims to fix falling reading skill ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   declining literacy rates and combat  ",
+      "text": "   It also fights mindless phone use.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   \"mindless scrolling\".                ",
-      "fg": "white",
+      "text": "                                        ",
+      "fg": "black",
       "bg": "black"
     },
     {

@@ -1,7 +1,7 @@
 {
   "page": 206,
   "title": "NEWS",
-  "updated": "2026-11-28T07:55:25.484Z",
+  "updated": "2026-11-28T09:34:47.034Z",
   "rows": [
     {
       "text": "  P206 NEWS                             ",
@@ -40,33 +40,33 @@
       "bg": "black"
     },
     {
-      "text": "   The charity is now known as the      ",
+      "text": "   The charity has a new name.          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   1189808 Foundation, having dropped   ",
+      "text": "   It is now the 1189808 Foundation.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   the late fundraiser's name.          ",
+      "text": "   They dropped the late fundraiser's   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   name.                                ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   The group keeps its original mission ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   Fans still support the cause.        ",
+      "fg": "white",
       "bg": "black"
     },
     {

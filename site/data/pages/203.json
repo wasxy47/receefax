@@ -1,7 +1,7 @@
 {
   "page": 203,
   "title": "NEWS",
-  "updated": "2026-11-28T07:55:25.481Z",
+  "updated": "2026-11-28T09:34:37.377Z",
   "rows": [
     {
       "text": "  P203 NEWS                             ",
@@ -24,7 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Pharmacies get new powers to swap...  ",
+      "text": "  Two staff killed in Israeli           ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "  strike...                             ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -40,33 +46,28 @@
       "bg": "black"
     },
     {
-      "text": "   If a medicine is out of stock        ",
+      "text": "   The Israeli military says it hit     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   staff can offer the same drug in a   ",
+      "text": "   Hamas terrorists.                    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   different strength or form           ",
+      "text": "   The strike killed two staff members. ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   like a capsule instead of a pill.    ",
+      "text": "   The World Health Organization        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   condemned the attack.                ",
+      "fg": "white",
       "bg": "black"
     },
     {

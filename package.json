@@ -13,6 +13,7 @@
     "ingest:news": "node src/ingest-news.js",
     "ingest:all": "node src/ingest-weather.js && node src/ingest-news.js",
     "fetch": "node src/fetch-feeds.js && node src/fetch-weather.js",
+    "edit:news": "node src/editor.js",
     "edit": "node src/gemini-editor.js",
     "build": "node src/build.js",
     "test": "vitest run",
