@@ -107,7 +107,19 @@
                 type="button"
                 aria-label="Next page">NEXT ►</button>
 
+        <!-- Read-aloud toggle -->
+        <button id="cf-listen"
+                class="cf-controls__btn cf-controls__btn--listen"
+                type="button"
+                aria-label="Read page aloud"
+                aria-pressed="false">&#9654; LISTEN</button>
+
       </nav><!-- /.cf-controls -->
+
+      <!-- Offline badge — shown by CSS when body has .cf-is-offline -->
+      <div class="cf-offline-strip" aria-live="polite" aria-atomic="true">
+        <span class="cf-offline-badge" aria-label="You are offline">&#9632; OFFLINE</span>
+      </div>
 
     </div><!-- /.cf-layout -->
   </div><!-- /.cf-viewport -->

@@ -219,6 +219,36 @@ html, body {
 }
 
 /* ------------------------------------------------------------
+   Listen button — active state
+   ------------------------------------------------------------ */
+.cf-controls__btn--listen[aria-pressed="true"] {
+  background: var(--cf-red);
+  color: var(--cf-black);
+  border-color: var(--cf-red);
+}
+
+/* ------------------------------------------------------------
+   Offline strip — sits below the controls strip
+   ------------------------------------------------------------ */
+.cf-offline-strip {
+  width: 40ch;
+  height: 1.2em;
+  font-size: 0.75em;
+  font-family: var(--cf-font);
+  text-align: right;
+}
+
+.cf-offline-badge {
+  display: none;
+  color: var(--cf-red);
+  font-weight: bold;
+}
+
+body.cf-is-offline .cf-offline-badge {
+  display: inline;
+}
+
+/* ------------------------------------------------------------
    Offline indicator
    Injected into the header by the router when navigator is
    offline. Visible as a red badge in the top-right area.

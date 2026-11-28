@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "receefax": {
+      "command": "node",
+      "args": ["src/mcp-server.js"],
+      "cwd": "${workspaceFolder}",
+      "transport": "stdio",
+      "description": "ReCeefax MCP server — exposes ingest_weather, ingest_news, edit_news, audit_pages"
+    }
+  }
+}

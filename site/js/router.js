@@ -13,7 +13,7 @@
  */
 
 import { render, renderPlaceholder, extractPlainText } from './renderer.js';
-import { stop as stopSpeech } from './speech.js';
+import { stop as stopSpeech, toggle as toggleSpeech, isActive as isSpeechActive } from './speech.js';
 
 // ── Configuration ────────────────────────────────────────────
 
@@ -22,7 +22,13 @@ import { stop as stopSpeech } from './speech.js';
  * The build pipeline will regenerate this from data/pages/
  * in the future; for now it is hand-maintained.
  */
-const PAGE_LIST = [100, 101, 200, 201, 300, 302, 303, 400, 401, 500];
+const PAGE_LIST = [
+  100, 101,
+  200, 201, 202, 203, 204, 205, 206,
+  300, 301, 302, 303, 304, 305, 306, 307, 308,
+  400, 401,
+  500,
+];
 
 const DATA_ROOT = 'data/pages/';
 const CLOCK_INTERVAL_MS = 1000;
@@ -36,6 +42,7 @@ let digitTimer    = null;
 let frameEl       = null;
 let announceEl    = null;
 let digitDisplayEl = null;
+let listenBtn      = null;
 
 // ── Clock ────────────────────────────────────────────────────
 
@@ -91,6 +98,19 @@ function appendDigit(digit) {
   }
 }
 
+// ── Listen button ─────────────────────────────────────────────
+
+/**
+ * Sync the Listen button's label and aria-pressed state with
+ * the current speech state.
+ */
+function updateListenButton() {
+  if (!listenBtn) return;
+  const active = isSpeechActive();
+  listenBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  listenBtn.textContent = active ? '\u25A0 STOP' : '\u25BA LISTEN';
+}
+
 // ── Page loader ──────────────────────────────────────────────
 
 /**
@@ -101,6 +121,7 @@ function appendDigit(digit) {
  */
 async function loadPage(pageNum) {
   stopSpeech();
+  updateListenButton();
   renderPlaceholder('loading', pageNum, frameEl, announceEl);
   // tickClock will fill the clock span that renderPlaceholder just created
   tickClock();
@@ -132,6 +153,7 @@ async function loadPage(pageNum) {
   render(data, frameEl, announceEl);
   // Immediately stamp the clock into the freshly-rendered header
   tickClock();
+  updateListenButton();
 }
 
 // ── Navigation helpers ────────────────────────────────────────
@@ -219,6 +241,7 @@ export function init() {
   frameEl        = document.getElementById('cf-frame');
   announceEl     = document.getElementById('cf-announce');
   digitDisplayEl = document.getElementById('cf-digit-display');
+  listenBtn      = document.getElementById('cf-listen');
 
   // Prev / next buttons
   const prevBtn = document.getElementById('cf-prev');
@@ -229,6 +252,16 @@ export function init() {
   // Index button
   const indexBtn = document.getElementById('cf-index');
   if (indexBtn) indexBtn.addEventListener('click', () => { clearDigitBuffer(); loadPage(100); });
+
+  // Listen / stop button
+  if (listenBtn) {
+    listenBtn.addEventListener('click', () => {
+      const text = extractPlainText(frameEl);
+      toggleSpeech(text);
+      // Sync button state after a brief tick (SpeechSynthesis.speaking may lag)
+      setTimeout(updateListenButton, 50);
+    });
+  }
 
   // Keyboard
   document.addEventListener('keydown', onKeyDown);

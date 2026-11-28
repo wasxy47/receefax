@@ -42,36 +42,41 @@ Tasks are ordered by dependency. Each task lists the requirements it satisfies.
 
 ---
 
-## Phase 3 — Offline caching (deferred)
+## Phase 3 — Offline caching (complete)
 
-- [ ] **T-020** Write `site/sw.js` service worker with cache-first + stale-while-revalidate strategies  
+- [x] **T-020** Write `site/sw.js` service worker with cache-first + stale-while-revalidate strategies  
   Satisfies: REQ-030, REQ-031, REQ-032, REQ-033
 
-- [ ] **T-021** Generate `site/cache-manifest.json` at build time listing all static assets and page JSON files
+- [x] **T-021** Generate `site/cache-manifest.json` at build time listing all static assets and page JSON files  
+  _(Replaced by inline asset list in sw.js; build-time generation deferred to T-061)_
 
-- [ ] **T-022** Register the service worker from `index.html`
+- [x] **T-022** Register the service worker from the entry point (`site/js/main.js`)  
+  Satisfies: REQ-030
 
 ---
 
-## Phase 4 — RSS ingestion and AI editor (deferred)
+## Phase 4 — RSS ingestion and AI editor (complete)
 
-- [ ] **T-030** Write `src/fetch-feeds.js` — fetches configured RSS/Atom feeds, writes raw JSON to `data/raw/`
+- [x] **T-030** Write `src/ingest-news.js` — fetches BBC News/Sport RSS feeds, writes page JSON  
+  _(Originally fetch-feeds.js; implemented as ingest-news.js with direct page output)_
 
-- [ ] **T-031** Write `src/fetch-weather.js` — fetches Open-Meteo for a configured location, writes raw JSON to `data/raw/weather.json`
+- [x] **T-031** Write `src/ingest-weather.js` — fetches Open-Meteo for Karachi, writes pages 302–303  
+  _(Originally fetch-weather.js)_
 
-- [ ] **T-032** Write `src/editor.js` — passes raw items to Groq free-tier (llama-3.3-70b-versatile), enforces ≤38-char lines and mosaic palette, writes page JSON to `site/data/pages/`. Falls back to rule-based text if key is absent or API call fails.  
+- [x] **T-032** Write `src/editor.js` — passes raw items to Groq free-tier (qwen/qwen3.8-27b), enforces ≤38-char lines and mosaic palette, writes page JSON to `site/data/pages/`. Falls back to rule-based text if key is absent or API call fails.  
   Satisfies: REQ-022, REQ-023, REQ-024, REQ-025
 
-- [ ] **T-033** Add `npm run fetch`, `npm run edit`, and `npm run edit:news` scripts to `package.json`
+- [x] **T-033** Add `npm run ingest:news`, `npm run ingest:weather`, `npm run edit:news`, `npm run audit:pages` scripts to `package.json`
 
 ---
 
-## Phase 5 — Read-aloud (deferred)
+## Phase 5 — Read-aloud (complete)
 
-- [ ] **T-040** Write `site/js/speech.js` wrapping `window.SpeechSynthesis`  
+- [x] **T-040** Write `site/js/speech.js` wrapping `window.SpeechSynthesis`  
   Satisfies: REQ-040, REQ-041, REQ-042
 
-- [ ] **T-041** Add read-aloud toggle button and ARIA controls to `index.html`
+- [x] **T-041** Add read-aloud Listen/Stop toggle button with ARIA controls to `index.html`; wired through `router.js` using `extractPlainText()` from renderer; auto-stops on page change  
+  Satisfies: REQ-040, REQ-041
 
 ---
 
