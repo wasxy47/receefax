@@ -2,7 +2,15 @@
  * renderer.js — ReCeefax page renderer
  *
  * Pure module: given a page JSON object it builds DOM rows
- * inside #frame. No fetch, no side-effects beyond DOM writes.
+ * inside #cf-frame. No fetch, no side-effects beyond DOM writes.
+ *
+ * Clock integration:
+ *   Row 0 (header) is split into three named spans so the
+ *   router can update only the clock portion each second
+ *   without re-rendering the whole frame:
+ *     #cf-header-page   — left   e.g. " P302"
+ *     #cf-header-title  — centre e.g. "   WEATHER        "
+ *     #cf-header-clock  — right  e.g. "14:03:21"
  *
  * Module boundary: imports nothing.
  */
@@ -11,6 +19,12 @@
 
 const FRAME_COLS = 40;
 const FRAME_ROWS = 25;
+
+// Header column widths — must sum to FRAME_COLS (40)
+// " P302" = 5 chars, then spaces, title, spaces, clock "HH:MM:SS" = 8 chars
+const HDR_LEFT_W   = 5;   // " PNNN"
+const HDR_CLOCK_W  = 8;   // "HH:MM:SS"
+const HDR_TITLE_W  = FRAME_COLS - HDR_LEFT_W - HDR_CLOCK_W; // 27
 
 const MOSAIC_PALETTE = new Set([
   'black', 'white', 'red', 'green',
@@ -21,23 +35,19 @@ const MOSAIC_PALETTE = new Set([
 
 /**
  * Pad or truncate `text` to exactly `width` characters.
- * Uses space padding; never truncates silently in production
- * (the build pipeline must enforce ≤38 printable chars, but
- * the renderer still caps at FRAME_COLS for safety).
  *
  * @param {string} text
  * @param {number} width
  * @returns {string}
  */
-function padRow(text, width) {
+function padTo(text, width) {
   if (text.length >= width) return text.slice(0, width);
   return text + ' '.repeat(width - text.length);
 }
 
 /**
  * Validate a colour name against the mosaic palette.
- * Falls back to 'white' (fg) or 'black' (bg) rather than
- * throwing, so a malformed JSON doesn't blank the screen.
+ * Falls back gracefully so a bad JSON doesn't blank the screen.
  *
  * @param {string} colour
  * @param {'fg'|'bg'} role
@@ -49,33 +59,73 @@ function safeColour(colour, role) {
 }
 
 /**
- * Build a single <div class="cf-row"> element from a row
- * descriptor object.
+ * Build a plain <div class="cf-row"> for rows 1–24.
  *
  * @param {{ text: string, fg: string, bg: string, bold?: boolean }} rowData
- * @param {number} rowIndex  0 = header, 24 = footer
+ * @param {number} rowIndex
  * @returns {HTMLDivElement}
  */
-function buildRowElement(rowData, rowIndex) {
+function buildBodyRow(rowData, rowIndex) {
   const el = document.createElement('div');
   el.className = 'cf-row';
-
-  if (rowIndex === 0) el.classList.add('cf-row--header');
   if (rowIndex === FRAME_ROWS - 1) el.classList.add('cf-row--footer');
 
   el.dataset.fg = safeColour(rowData.fg ?? 'white', 'fg');
   el.dataset.bg = safeColour(rowData.bg ?? 'black', 'bg');
   if (rowData.bold) el.dataset.bold = 'true';
 
-  // Text content — padded to exactly FRAME_COLS characters.
-  el.textContent = padRow(rowData.text ?? '', FRAME_COLS);
+  el.textContent = padTo(rowData.text ?? '', FRAME_COLS);
+  return el;
+}
+
+/**
+ * Build row 0 as three named <span> elements so the clock
+ * can be updated each second without touching the other text.
+ *
+ * Layout (40 chars total):
+ *   " PNNN"  (5)  +  " title + spaces " (27)  +  "HH:MM:SS" (8)
+ *
+ * The page JSON row 0 text is intentionally ignored here —
+ * we extract page/title from the page data object itself,
+ * which is cleaner than parsing the pre-formatted string.
+ *
+ * @param {number} pageNum
+ * @param {string} title
+ * @returns {HTMLDivElement}
+ */
+function buildHeaderRow(pageNum, title) {
+  const el = document.createElement('div');
+  el.className = 'cf-row cf-row--header';
+  el.dataset.fg = 'white';
+  el.dataset.bg = 'blue';
+
+  // Left: " PNNN" — leading space is the border column
+  const leftSpan = document.createElement('span');
+  leftSpan.id = 'cf-header-page';
+  leftSpan.textContent = padTo(' P' + String(pageNum).padStart(3, '0'), HDR_LEFT_W);
+
+  // Centre: title padded to HDR_TITLE_W with a leading space for breathing room
+  const titleSpan = document.createElement('span');
+  titleSpan.id = 'cf-header-title';
+  // Centre the title text within the available space
+  const titleText = ' ' + (title ?? '').toUpperCase().slice(0, HDR_TITLE_W - 2);
+  titleSpan.textContent = padTo(titleText, HDR_TITLE_W);
+
+  // Right: live clock — initially blank, router fills it immediately
+  const clockSpan = document.createElement('span');
+  clockSpan.id = 'cf-header-clock';
+  clockSpan.textContent = '        '; // 8 spaces until first tick
+
+  el.appendChild(leftSpan);
+  el.appendChild(titleSpan);
+  el.appendChild(clockSpan);
 
   return el;
 }
 
 /**
- * Generate a placeholder row array for a loading or error
- * state so the frame always contains exactly 25 rows.
+ * Generate placeholder rows for loading/error states.
+ * Always produces exactly FRAME_ROWS rows.
  *
  * @param {'loading'|'error'|'notfound'} state
  * @param {number|string} pageNumber
@@ -85,31 +135,25 @@ function placeholderRows(state, pageNumber) {
   const rows = [];
   const num = String(pageNumber).padStart(3, '0');
 
-  // Row 0 — header
-  rows.push({
-    text: ` P${num}       RECEEFAX                `,
-    fg: 'white', bg: 'blue',
-  });
-
-  // Row 1 — spacer
-  rows.push({ text: '', fg: 'black', bg: 'black' });
-
-  // Status message rows
   const messages = {
-    loading:  ['cyan',  ' Loading page ' + num + '...'],
-    error:    ['red',   ' Could not load page ' + num + '.'],
-    notfound: ['yellow',' Page ' + num + ' does not exist.'],
+    loading:  ['cyan',   ' Loading page ' + num + '...'],
+    error:    ['red',    ' Could not load page ' + num + '.'],
+    notfound: ['yellow', ' Page ' + num + ' does not exist.'],
   };
   const [colour, msg] = messages[state] ?? messages.notfound;
 
+  // Row 0 — built by buildHeaderRow, not here
+  rows.push({ text: '', fg: 'black', bg: 'black' }); // placeholder, overridden
+  // Row 1 — spacer
+  rows.push({ text: '', fg: 'black', bg: 'black' });
+  // Rows 2–23 — message on row 4
   for (let i = 2; i < FRAME_ROWS - 1; i++) {
     rows.push({
       text: i === 4 ? msg : '',
-      fg: i === 4 ? colour : 'white',
-      bg: 'black',
+      fg:   i === 4 ? colour : 'white',
+      bg:   'black',
     });
   }
-
   // Row 24 — footer
   rows.push({ text: ' P100 INDEX', fg: 'cyan', bg: 'black' });
 
@@ -119,40 +163,40 @@ function placeholderRows(state, pageNumber) {
 // ── Public API ───────────────────────────────────────────────
 
 /**
- * Render a page JSON object into the #frame element.
- * Clears any previous content. Updates the ARIA live region.
+ * Render a page JSON object into the frame element.
+ * Row 0 is always built as a live-clock header.
+ * Updates the ARIA live region.
  *
- * @param {object} pageData  — validated page JSON
- * @param {HTMLElement} frameEl — the #frame container
- * @param {HTMLElement} announceEl — the #page-announce live region
+ * @param {object}      pageData   — validated page JSON
+ * @param {HTMLElement} frameEl    — the #cf-frame container
+ * @param {HTMLElement} announceEl — the ARIA live region
  */
 export function render(pageData, frameEl, announceEl) {
   if (!frameEl) return;
 
   frameEl.classList.remove('cf-frame--loading', 'cf-frame--error');
 
-  // Normalise rows — always produce exactly FRAME_ROWS rows.
   const rawRows = Array.isArray(pageData.rows) ? pageData.rows : [];
-  const rows = rawRows.slice(0, FRAME_ROWS);
-
-  // Pad to 25 rows with blank rows if the JSON is short.
+  const rows    = rawRows.slice(0, FRAME_ROWS);
   while (rows.length < FRAME_ROWS) {
     rows.push({ text: '', fg: 'white', bg: 'black' });
   }
 
-  // Build a document fragment to minimise reflows.
   const fragment = document.createDocumentFragment();
-  rows.forEach((rowData, i) => {
-    fragment.appendChild(buildRowElement(rowData, i));
-  });
+
+  // Row 0 — live-clock header (ignores the JSON's row 0 text)
+  fragment.appendChild(buildHeaderRow(pageData.page, pageData.title));
+
+  // Rows 1–24 — plain body rows
+  for (let i = 1; i < FRAME_ROWS; i++) {
+    fragment.appendChild(buildBodyRow(rows[i], i));
+  }
 
   frameEl.textContent = '';
   frameEl.appendChild(fragment);
 
-  // Announce page change to screen readers.
   if (announceEl) {
-    const title = (pageData.title ?? '').trim();
-    announceEl.textContent = `Page ${pageData.page}: ${title}`;
+    announceEl.textContent = `Page ${pageData.page}: ${(pageData.title ?? '').trim()}`;
   }
 }
 
@@ -171,27 +215,23 @@ export function renderPlaceholder(state, pageNumber, frameEl, announceEl) {
   if (state === 'loading') frameEl.classList.add('cf-frame--loading');
   if (state === 'error')   frameEl.classList.add('cf-frame--error');
 
-  const fakeData = {
-    page: pageNumber,
-    title: state.toUpperCase(),
-    rows: placeholderRows(state, pageNumber),
-  };
-
-  render(fakeData, frameEl, announceEl);
+  render(
+    { page: pageNumber, title: state.toUpperCase(), rows: placeholderRows(state, pageNumber) },
+    frameEl,
+    announceEl,
+  );
 }
 
 /**
- * Extract the plain text of all 25 rows as a single string,
- * suitable for passing to SpeechSynthesis. Strips leading/
- * trailing spaces from each row and joins with newlines.
+ * Extract the plain text of all 25 rows, suitable for
+ * SpeechSynthesis. Strips leading/trailing spaces per row.
  *
  * @param {HTMLElement} frameEl
  * @returns {string}
  */
 export function extractPlainText(frameEl) {
   if (!frameEl) return '';
-  const rowEls = frameEl.querySelectorAll('.cf-row');
-  return Array.from(rowEls)
+  return Array.from(frameEl.querySelectorAll('.cf-row'))
     .map(el => el.textContent.trim())
     .filter(Boolean)
     .join('\n');

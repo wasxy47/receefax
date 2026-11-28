@@ -1,0 +1,32 @@
+{
+  "page": 201,
+  "title": "TOP STORY",
+  "updated": "2025-07-23T00:00:00Z",
+  "rows": [
+    { "text": " P201     TOP STORY        00:00:00", "fg": "white",  "bg": "blue"  },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ─── TOP STORY ─────────────────── ", "fg": "cyan",   "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " RECEEFAX LAUNCHES FOR STUDENTS",    "fg": "yellow", "bg": "black", "bold": true  },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " A new offline-first news service",  "fg": "white",  "bg": "black" },
+    { "text": " has launched for students and",     "fg": "white",  "bg": "black" },
+    { "text": " elderly users with low or no",      "fg": "white",  "bg": "black" },
+    { "text": " internet access.",                  "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ReCeefax uses the 1970s teletext", "fg": "white",  "bg": "black" },
+    { "text": " format to show news, weather,",    "fg": "white",  "bg": "black" },
+    { "text": " sport and campus notices.",         "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " Each page holds up to 25 lines.",  "fg": "white",  "bg": "black" },
+    { "text": " Plain language. No jargon.",        "fg": "white",  "bg": "black" },
+    { "text": " Works without the internet.",       "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " Built for Kiroween 2025.",          "fg": "cyan",   "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ─── MORE NEWS ─────────────────── ", "fg": "cyan",  "bg": "black" },
+    { "text": " See P200 for the full list.",       "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ◄ P200         P100         P202 ►", "fg": "cyan",  "bg": "black" }
+  ]
+}

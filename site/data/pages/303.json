@@ -1,32 +1,132 @@
 {
   "page": 303,
   "title": "3-DAY FORECAST",
-  "updated": "2025-07-23T00:00:00Z",
+  "updated": "2026-11-28T07:30:37.856Z",
   "rows": [
-    { "text": " P303     3-DAY FORECAST    00:00:00", "fg": "white",  "bg": "blue"  },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── WED 23 JUL ────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Partly cloudy. High 21C. Low 13C.", "fg": "white",  "bg": "black" },
-    { "text": "  Wind: SW 15 mph. Rain: 10%.",       "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── THU 24 JUL ────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Overcast. High 17C. Low 11C.",      "fg": "white",  "bg": "black" },
-    { "text": "  Wind: W 20 mph. Rain: 60%.",        "fg": "white",  "bg": "black" },
-    { "text": "  Expect showers from 10:00.",        "fg": "yellow", "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── FRI 25 JUL ────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Brightening up. High 20C.",         "fg": "white",  "bg": "black" },
-    { "text": "  Low 12C. Wind: NW 10 mph.",         "fg": "white",  "bg": "black" },
-    { "text": "  Rain: 20%.",                        "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── OUTLOOK ───────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Weekend looks mainly dry with",     "fg": "white",  "bg": "black" },
-    { "text": "  sunny spells. Temps near 22C.",     "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " Weather from Open-Meteo.",           "fg": "white",  "bg": "black" },
-    { "text": " Updated hourly when online.",       "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " For today's detail see P302",       "fg": "cyan",   "bg": "black" },
-    { "text": " ◄ P302         P100         P400 ►", "fg": "cyan",   "bg": "black" }
+    {
+      "text": " P303     3-DAY FORECAST    00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── SUN 29 NOV ─────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Clear sky                            ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   High: 30C  Low: 21C                  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "   Wind max: 15 km/h  Rain: 0%          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── MON 30 NOV ─────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Mainly clear                         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   High: 30C  Low: 21C                  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "   Wind max: 13 km/h  Rain: 0%          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── TUE 1 DEC ──────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Mainly clear                         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   High: 30C  Low: 19C                  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "   Wind max: 12 km/h  Rain: 0%          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── OUTLOOK ────────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Mainly clear likely.                 ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Karachi. Source: Open-Meteo.         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "  Updated: 2026-11-28 07:30 UTC         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "  For today in detail see P302          ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P302         P100         P400 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
   ]
 }

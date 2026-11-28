@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "npx serve site -p 3000",
+    "ingest:weather": "node src/ingest-weather.js",
     "fetch": "node src/fetch-feeds.js && node src/fetch-weather.js",
     "edit": "node src/gemini-editor.js",
     "build": "node src/build.js",

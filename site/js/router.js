@@ -35,8 +35,6 @@ let digitBuffer   = '';
 let digitTimer    = null;
 let frameEl       = null;
 let announceEl    = null;
-let headerPageEl  = null;
-let headerTitleEl = null;
 let digitDisplayEl = null;
 
 // ── Clock ────────────────────────────────────────────────────
@@ -46,7 +44,9 @@ function padTwo(n) {
 }
 
 function tickClock() {
-  const clockEl = document.getElementById('cf-clock');
+  // Target the span that renderer.js injects into row 0 of every page.
+  // Falls back silently if the frame hasn't rendered yet.
+  const clockEl = document.getElementById('cf-header-clock');
   if (!clockEl) return;
   const now = new Date();
   clockEl.textContent =
@@ -94,18 +94,6 @@ function appendDigit(digit) {
 // ── Page loader ──────────────────────────────────────────────
 
 /**
- * Update the header row (row 0) with the current page number
- * and title. The header is part of the frame and is rendered
- * by the full render() call, but we also re-stamp it after
- * the clock or online-state changes without re-fetching.
- */
-function stampHeader(pageNum, title) {
-  if (!headerPageEl || !headerTitleEl) return;
-  headerPageEl.textContent  = 'P' + String(pageNum).padStart(3, '0');
-  headerTitleEl.textContent = (title ?? '').toUpperCase().slice(0, 20);
-}
-
-/**
  * Fetch and display a page by number.
  * Falls back to 404.json if the number is not found.
  *
@@ -114,7 +102,8 @@ function stampHeader(pageNum, title) {
 async function loadPage(pageNum) {
   stopSpeech();
   renderPlaceholder('loading', pageNum, frameEl, announceEl);
-  stampHeader(pageNum, 'LOADING...');
+  // tickClock will fill the clock span that renderPlaceholder just created
+  tickClock();
 
   // Update hash so back/forward works
   history.replaceState(null, '', '#' + String(pageNum).padStart(3, '0'));
@@ -135,13 +124,14 @@ async function loadPage(pageNum) {
     data = await response.json();
   } catch (err) {
     renderPlaceholder('error', pageNum, frameEl, announceEl);
-    stampHeader(pageNum, 'ERROR');
+    tickClock();
     return;
   }
 
   currentPage = data.page ?? pageNum;
   render(data, frameEl, announceEl);
-  stampHeader(currentPage, data.title);
+  // Immediately stamp the clock into the freshly-rendered header
+  tickClock();
 }
 
 // ── Navigation helpers ────────────────────────────────────────
@@ -228,8 +218,6 @@ function handleHash() {
 export function init() {
   frameEl        = document.getElementById('cf-frame');
   announceEl     = document.getElementById('cf-announce');
-  headerPageEl   = document.getElementById('cf-header-page');
-  headerTitleEl  = document.getElementById('cf-header-title');
   digitDisplayEl = document.getElementById('cf-digit-display');
 
   // Prev / next buttons

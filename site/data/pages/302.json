@@ -1,32 +1,133 @@
 {
   "page": 302,
   "title": "WEATHER",
-  "updated": "2025-07-23T00:00:00Z",
+  "updated": "2026-11-28T07:30:37.856Z",
   "rows": [
-    { "text": " P302     WEATHER           00:00:00", "fg": "white",  "bg": "blue"  },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── TODAY ─────────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " LONDON            WED 23 JUL",       "fg": "yellow", "bg": "black", "bold": true  },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "  ░░   Partly cloudy",                "fg": "white",  "bg": "black" },
-    { "text": "  ▒▒   TEMP: 18C",                   "fg": "yellow", "bg": "black" },
-    { "text": "       WIND: SW 15 MPH",              "fg": "white",  "bg": "black" },
-    { "text": "       RAIN: 10% chance",             "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── THIS AFTERNOON ────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Sunny spells. High 21C.",            "fg": "yellow", "bg": "black" },
-    { "text": "  Wind drops to 10 mph by 17:00.",    "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── THIS EVENING ──────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Cloud returns. Low 13C.",            "fg": "white",  "bg": "black" },
-    { "text": "  Small risk of light rain after",    "fg": "white",  "bg": "black" },
-    { "text": "  22:00.",                             "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " Weather from Open-Meteo.",            "fg": "white",  "bg": "black" },
-    { "text": " Updated hourly when online.",        "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " For 3-day forecast see P303",        "fg": "cyan",   "bg": "black" },
-    { "text": " ◄ P300         P100         P303 ►", "fg": "cyan",   "bg": "black" }
+    {
+      "text": " P302     WEATHER           00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── TODAY ──────────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " KARACHI          SAT 28 NOV            ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "   \\  |  /           Clear sky          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "    \\.|./            Feels 28C          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   TEMP: 30C   HIGH: 31C  LOW: 20C      ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "   WIND: E 7 km/h                       ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   RAIN CHANCE: 0%                      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── THIS AFTERNOON ─────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Clear sky. Avg 31C.                  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Rain chance: 0%.                     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── THIS EVENING ───────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Avg 26C. Rain chance 0%.             ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "  Weather: Open-Meteo (open-meteo.com)  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "  Updated: 2026-11-28 07:30 UTC         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "  For 3-day forecast see P303           ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P300         P100         P303 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
   ]
 }
