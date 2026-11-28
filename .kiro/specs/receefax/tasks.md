@@ -80,23 +80,31 @@ Tasks are ordered by dependency. Each task lists the requirements it satisfies.
 
 ---
 
-## Phase 6 — Property-based tests (deferred)
+## Phase 6 — Property-based tests (complete)
 
-- [ ] **T-050** Set up Vitest + fast-check in `tests/pbt/`
+- [x] **T-050** Set up Vitest in `tests/pbt/` with a custom seeded PRNG (no fast-check dependency); `npm test` runs the full suite  
+  Satisfies: REQ-070
 
-- [ ] **T-051** Implement PBT-001: every generated line ≤ 38 chars
+- [x] **T-051** Implement PBT-001 (`line-length.test.js`): every output line from `wrapText()` is ≤38 chars for arbitrary inputs, whitespace-only inputs, and force-split long tokens — 3 000 cases  
+  Satisfies: REQ-002
 
-- [ ] **T-052** Implement PBT-002: rendered HTML identical offline and online
+- [x] **T-052** Implement PBT-002 (`word-wrap.test.js`): `wrapText()` never splits a word (for word-only inputs), all sentence-wrapped lines ≤38 chars, wrapping is idempotent — 3 000 cases  
+  Satisfies: REQ-002
 
-- [ ] **T-053** Implement PBT-003: no page JSON exceeds 10 KB
+- [x] **T-053** Implement PBT-003 (`page-numbers.test.js`): every page number is in 100–799, no duplicates, all P{NNN} cross-references resolve to real files, router PAGE_LIST matches disk — exhaustive over 22 pages + 108 refs  
+  Satisfies: REQ-003, REQ-004
 
-- [ ] **T-054** Implement PBT-004: page numbers unique, 100–799
+- [x] **T-054** Implement PBT-004 (`page-size.test.js`): every committed page JSON is under 10 KB and structurally valid; generated page JSON also stays under budget — 22 + 1 000 cases  
+  Satisfies: REQ-005
 
-- [ ] **T-055** Implement PBT-005: mosaic palette colours only
+- [x] **T-055** Implement PBT-005 (`palette.test.js`): `validateLines()` correctly accepts rewrites that keep all numeric tokens and rejects those that drop them; all committed pages use only the 8 mosaic colours — 2 000 + 550 row cases  
+  Satisfies: REQ-022, REQ-053
 
-- [ ] **T-056** Implement PBT-006: frame exactly 40×25
+- [x] **T-056** Implement PBT-006 (`offline-parity.test.js`): rendering the same page JSON twice produces identical output (no hidden state); mutation of one row changes output; all committed pages are render-idempotent — 2 000 + 22 cases  
+  Satisfies: REQ-031, REQ-061
 
-- [ ] **T-057** Implement PBT-007: no external resource references in page content
+- [x] **T-057** Implement PBT-007 (`frame-dimensions.test.js`) + PBT-008 (`no-external-refs.test.js`): every page has exactly 25 rows and no row text exceeds 40 chars; `padTo(x,40)` always returns exactly 40 chars; router digit-buffer resolves known pages to themselves and unknown pages to 404, never grows beyond 3 digits; no client file references an external domain — 4 000 + 29-file scan cases  
+  Satisfies: REQ-001, REQ-010, REQ-011, REQ-060
 
 ---
 
