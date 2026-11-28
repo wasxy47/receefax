@@ -27,7 +27,7 @@ renders them into a teletext-style frame, and serves everything from a service-w
 │              └─ outputs page JSON                          │
 │                      │                                     │
 │                      ▼                                     │
-│           data/pages/{NNN}.json  (static files)            │
+│       site/data/pages/{NNN}.json  (static files)            │
 └────────────────────────────────────────────────────────────┘
                        │
           deployed as static site
@@ -48,7 +48,7 @@ renders them into a teletext-style frame, and serves everything from a service-w
 
 ## 2  Page JSON schema
 
-Each page is stored as `data/pages/{NNN}.json`.
+Each page is stored as `site/data/pages/{NNN}.json` — inside the served directory so the static server can reach it at `/data/pages/{NNN}.json`.
 
 ```jsonc
 {
@@ -120,7 +120,7 @@ The renderer is pure (same input → same output) to satisfy PBT-002.
 - Maintains a 1–3 digit input buffer.
 - On digit keypress: append digit. When buffer reaches 3 digits, call `loadPage(number)`.
 - On Escape: clear buffer.
-- `loadPage(n)` fetches `data/pages/{n}.json` from the service-worker cache (or network),
+- `loadPage(n)` fetches `data/pages/{n}.json` (relative to site root) from the service-worker cache (or network),
   then calls `renderer.render(pageData)`.
 - `loadPage` falls back to `data/pages/404.json` if the requested number is not found.
 - Previous/next buttons increment/decrement through the ordered page number list.
@@ -135,7 +135,7 @@ The renderer is pure (same input → same output) to satisfy PBT-002.
 | Asset type | Strategy | Detail |
 |-----------|----------|--------|
 | HTML, CSS, JS, manifest | Cache-first | Pre-cached on install |
-| `data/pages/*.json` | Stale-while-revalidate | Pre-cached on install; refreshed in background |
+| `data/pages/*.json` (at `/data/pages/`) | Stale-while-revalidate | Pre-cached on install; refreshed in background |
 
 Cache name versioned as `receefax-v1`. On activation, the worker deletes old cache versions.
 Install event pre-caches all assets listed in `site/cache-manifest.json` (generated at build time).
@@ -161,7 +161,7 @@ The pipeline runs outside the browser. No pipeline code is delivered to the clie
 
 ```
 npm run fetch   # fetch-feeds.js + fetch-weather.js → data/raw/
-npm run edit    # gemini-editor.js → data/pages/
+npm run edit    # gemini-editor.js → site/data/pages/
 npm run build   # generates cache-manifest.json, copies to dist/
 ```
 
@@ -178,15 +178,19 @@ receefax/
 │   ├── specs/receefax/        ← this spec
 │   └── steering/              ← project steering docs
 ├── data/
-│   ├── raw/                   ← transient fetch outputs (git-ignored)
-│   └── pages/                 ← committed page JSON files
-│       ├── 100.json
-│       ├── 302.json
-│       └── …
-├── site/
+│   └── raw/                   ← transient fetch outputs (git-ignored)
+├── site/                      ← everything served to browsers
 │   ├── index.html
 │   ├── manifest.json
 │   ├── sw.js
+│   ├── data/
+│   │   └── pages/             ← committed page JSON (single source of truth)
+│   │       ├── 100.json
+│   │       ├── 302.json
+│   │       └── …
+│   ├── icons/
+│   │   ├── icon-192.png
+│   │   └── icon-512.png
 │   ├── css/
 │   │   └── teletext.css
 │   └── js/

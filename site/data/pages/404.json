@@ -1,0 +1,32 @@
+{
+  "page": 404,
+  "title": "NOT FOUND",
+  "updated": "2025-07-23T00:00:00Z",
+  "rows": [
+    { "text": " P404     NOT FOUND         00:00:00", "fg": "white",  "bg": "blue"  },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ┌──────────────────────────────────┐", "fg": "red",    "bg": "black" },
+    { "text": " │                                 │", "fg": "red",    "bg": "black" },
+    { "text": " │   PAGE NOT FOUND                │", "fg": "yellow", "bg": "black", "bold": true },
+    { "text": " │                                 │", "fg": "red",    "bg": "black" },
+    { "text": " │   That page does not exist.     │", "fg": "white",  "bg": "black" },
+    { "text": " │                                 │", "fg": "red",    "bg": "black" },
+    { "text": " │   Type a 3-digit page number    │", "fg": "white",  "bg": "black" },
+    { "text": " │   or press Home for the index.  │", "fg": "white",  "bg": "black" },
+    { "text": " │                                 │", "fg": "red",    "bg": "black" },
+    { "text": " └──────────────────────────────────┘", "fg": "red",    "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " Try these pages:",                  "fg": "cyan",   "bg": "black" },
+    { "text": "  P100  Index",                     "fg": "white",  "bg": "black" },
+    { "text": "  P302  Weather",                   "fg": "white",  "bg": "black" },
+    { "text": "  P401  Campus Notices",            "fg": "white",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": "",                                                    "fg": "black",  "bg": "black" },
+    { "text": " ◄ P100         P100         P100 ►", "fg": "cyan",   "bg": "black" }
+  ]
+}

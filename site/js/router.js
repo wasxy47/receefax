@@ -24,7 +24,7 @@ import { stop as stopSpeech } from './speech.js';
  */
 const PAGE_LIST = [100, 101, 200, 201, 300, 302, 303, 400, 401, 500];
 
-const DATA_ROOT = '../data/pages/';
+const DATA_ROOT = 'data/pages/';
 const CLOCK_INTERVAL_MS = 1000;
 const DIGIT_TIMEOUT_MS  = 3000;  // reset buffer if idle
 

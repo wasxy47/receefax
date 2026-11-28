@@ -16,18 +16,22 @@ receefax/
 │       └── teletext-style.md
 │
 ├── data/
-│   ├── raw/                    ← git-ignored, transient
-│   └── pages/                  ← committed page JSON
-│       ├── 100.json
-│       ├── 302.json
-│       ├── 401.json
-│       └── 404.json
+│   └── raw/                    ← git-ignored, transient
 │
 ├── site/                       ← everything served to browsers
 │   ├── index.html              ← single HTML file
 │   ├── manifest.json           ← PWA manifest
 │   ├── sw.js                   ← service worker
 │   ├── cache-manifest.json     ← generated at build time
+│   ├── data/
+│   │   └── pages/              ← page JSON (single source of truth)
+│   │       ├── 100.json
+│   │       ├── 302.json
+│   │       ├── 401.json
+│   │       └── 404.json
+│   ├── icons/
+│   │   ├── icon-192.png
+│   │   └── icon-512.png
 │   ├── css/
 │   │   └── teletext.css
 │   └── js/
@@ -67,8 +71,9 @@ receefax/
 - `src/` contains only Node.js pipeline scripts.
   Nothing in `src/` is ever fetched by the browser.
 - `data/raw/` is git-ignored; it holds transient fetch output.
-- `data/pages/` is committed; it holds the latest pre-rendered
-  page JSON that powers the static site.
+- `site/data/pages/` is committed; it is the single source of truth for
+  page JSON. The dev server and deployed site both serve it at
+  `/data/pages/{NNN}.json`. Nothing reads page JSON from outside `site/`.
 - `tests/` mirrors the module structure it tests.
 
 ## One HTML file
