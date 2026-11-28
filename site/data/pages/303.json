@@ -1,7 +1,7 @@
 {
   "page": 303,
   "title": "3-DAY FORECAST",
-  "updated": "2026-11-28T07:30:37.856Z",
+  "updated": "2026-11-28T07:55:24.692Z",
   "rows": [
     {
       "text": " P303     3-DAY FORECAST    00:00:00    ",
@@ -44,7 +44,7 @@
       "bg": "black"
     },
     {
-      "text": "   Mainly clear                         ",
+      "text": "   Partly cloudy                        ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": "  Updated: 2026-11-28 07:30 UTC         ",
+      "text": "  Updated: 2026-11-28 07:55 UTC         ",
       "fg": "white",
       "bg": "black"
     },

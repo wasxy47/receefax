@@ -1,32 +1,132 @@
 {
   "page": 300,
   "title": "SPORT",
-  "updated": "2025-07-23T00:00:00Z",
+  "updated": "2026-11-28T07:55:25.672Z",
   "rows": [
-    { "text": " P300     SPORT             00:00:00", "fg": "white",  "bg": "blue"  },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── SPORT INDEX ───────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " P301  Football results",              "fg": "white",  "bg": "black" },
-    { "text": " P302  Weather (linked from sport)",   "fg": "white",  "bg": "black" },
-    { "text": " P303  Sport news",                    "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── TODAY'S SCORES ────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " Sport scores load here when the",    "fg": "white",  "bg": "black" },
-    { "text": " RSS pipeline is running.",            "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── FOOTBALL ──────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Team A        1 - 2  Team B",        "fg": "cyan",   "bg": "black" },
-    { "text": "  Team C        0 - 0  Team D",        "fg": "cyan",   "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── CRICKET ───────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": " Scores pending.",                     "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ◄ P200         P100         P302 ►",  "fg": "cyan",   "bg": "black" }
+    {
+      "text": "  P300 SPORT                            ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── SPORT HEADLINES ────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " P301  'You're not welcome here' - f... ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " P304  How a football team rebuilt a... ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " P305  Are these three brothers Brit... ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " P306  'It doesn't come from me' - E... ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " P307  Decline of deities - the long... ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " P308  Farrell senses 'shift' as Ire... ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── MORE ───────────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "  Updated hourly when online.           ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "  For news see P200                     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "  For weather see P302                  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P200         P100         P302 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
   ]
 }

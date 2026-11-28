@@ -1,32 +1,133 @@
 {
   "page": 201,
-  "title": "TOP STORY",
-  "updated": "2025-07-23T00:00:00Z",
+  "title": "NEWS",
+  "updated": "2026-11-28T07:55:25.478Z",
   "rows": [
-    { "text": " P201     TOP STORY        00:00:00", "fg": "white",  "bg": "blue"  },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── TOP STORY ─────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " RECEEFAX LAUNCHES FOR STUDENTS",    "fg": "yellow", "bg": "black", "bold": true  },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " A new offline-first news service",  "fg": "white",  "bg": "black" },
-    { "text": " has launched for students and",     "fg": "white",  "bg": "black" },
-    { "text": " elderly users with low or no",      "fg": "white",  "bg": "black" },
-    { "text": " internet access.",                  "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ReCeefax uses the 1970s teletext", "fg": "white",  "bg": "black" },
-    { "text": " format to show news, weather,",    "fg": "white",  "bg": "black" },
-    { "text": " sport and campus notices.",         "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " Each page holds up to 25 lines.",  "fg": "white",  "bg": "black" },
-    { "text": " Plain language. No jargon.",        "fg": "white",  "bg": "black" },
-    { "text": " Works without the internet.",       "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " Built for Kiroween 2025.",          "fg": "cyan",   "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── MORE NEWS ─────────────────── ", "fg": "cyan",  "bg": "black" },
-    { "text": " See P200 for the full list.",       "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ◄ P200         P100         P202 ►", "fg": "cyan",  "bg": "black" }
+    {
+      "text": "  P201 NEWS                             ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── NEWS ───────────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "  Pensions and benefits services...     ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "  SAT 28 NOV                            ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "   Experts say the Department for Work  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   and Pensions may have been hit by    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   hackers but the government has not   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   confirmed that.                      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P200         P100         P202 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
   ]
 }
