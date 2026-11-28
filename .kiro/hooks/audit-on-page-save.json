@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Audit pages on save",
+      "trigger": "PostFileSave",
+      "description": "Runs the page auditor whenever a file under site/data/pages/ is saved, so line-length, cut-off, missing-ref, and size violations are caught immediately.",
+      "matcher": "site/data/pages/.*\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node src/audit-pages.js",
+        "timeout": 30
+      }
+    }
+  ]
+}

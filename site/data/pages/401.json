@@ -26,7 +26,7 @@
     { "text": "",                                                    "fg": "black",  "bg": "black" },
     { "text": " Updated by campus comms team.",     "fg": "white",  "bg": "black" },
     { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " For events see P402",               "fg": "cyan",   "bg": "black" },
+    { "text": " For entertainment see P500",         "fg": "cyan",   "bg": "black" },
     { "text": " ◄ P400         P100         P500 ►", "fg": "cyan",   "bg": "black" }
   ]
 }

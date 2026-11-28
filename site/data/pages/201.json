@@ -60,17 +60,12 @@
       "bg": "black"
     },
     {
-      "text": "   The government has not confirmed thi ",
+      "text": "   The government has not confirmed     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   No official statement has been made  ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   yet.                                 ",
+      "text": "   this. No official statement yet.     ",
       "fg": "white",
       "bg": "black"
     },
@@ -90,7 +85,12 @@
       "bg": "black"
     },
     {
-      "text": "   The DWP handles pensions and benefit ",
+      "text": "   The DWP handles pensions and         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   benefits for millions of people.     ",
       "fg": "white",
       "bg": "black"
     },
