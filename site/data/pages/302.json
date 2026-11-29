@@ -14,13 +14,33 @@
       "bg": "black"
     },
     {
-      "text": " ─── TODAY ──────────────────────────── ",
-      "fg": "cyan",
+      "text": "  ▒    ▓█████▓    ▒       TODAY         ",
+      "fg": "yellow",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "     ███████████                        ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "  ▒▒ ███████████ ▒▒                     ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "           ██████     █████             ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "      ████████████████████████          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "       ██████████████████████           ",
+      "fg": "white",
       "bg": "black"
     },
     {
@@ -30,17 +50,7 @@
       "bold": true
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "   \\  |  /           Clear sky          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "    \\.|./            Feels 28C          ",
+      "text": "   Clear sky. Feels 28C.                ",
       "fg": "white",
       "bg": "black"
     },
@@ -70,12 +80,7 @@
       "bg": "black"
     },
     {
-      "text": "   Clear sky. Avg 31C.                  ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   Rain chance: 0%.                     ",
+      "text": "   Clear sky. Avg 31C. Rain chance: 0%. ",
       "fg": "white",
       "bg": "black"
     },
@@ -100,11 +105,6 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
       "text": "  Weather: Open-Meteo (open-meteo.com)  ",
       "fg": "white",
       "bg": "black"
@@ -115,13 +115,13 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "  For 3-day forecast see P303           ",
+      "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": "  For 3-day forecast see P303           ",
-      "fg": "cyan",
+      "text": "                                        ",
+      "fg": "black",
       "bg": "black"
     },
     {

@@ -14,13 +14,48 @@
       "bg": "black"
     },
     {
-      "text": " ─── SPORT HEADLINES ────────────────── ",
-      "fg": "cyan",
-      "bg": "black"
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "green"
+    },
+    {
+      "text": "    ▓███▓     ███ ███ ███ ██  ███       ",
+      "fg": "black",
+      "bg": "green"
+    },
+    {
+      "text": "   ██ █ ██    █   █ █ █ █ █ █  █        ",
+      "fg": "black",
+      "bg": "green"
+    },
+    {
+      "text": "   █ ███ █    ███ ███ █ █ ██   █        ",
+      "fg": "black",
+      "bg": "green"
+    },
+    {
+      "text": "   ██ █ ██      █ █   █ █ █ █  █        ",
+      "fg": "black",
+      "bg": "green"
+    },
+    {
+      "text": "    ▓███▓     ███ █   ███ █ █  █        ",
+      "fg": "black",
+      "bg": "green"
     },
     {
       "text": "                                        ",
       "fg": "black",
+      "bg": "green"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── SPORT HEADLINES ────────────────── ",
+      "fg": "cyan",
       "bg": "black"
     },
     {
@@ -59,11 +94,6 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
       "text": " ─── MORE ───────────────────────────── ",
       "fg": "cyan",
       "bg": "black"
@@ -74,11 +104,6 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
       "text": "  For news see P200                     ",
       "fg": "white",
       "bg": "black"
@@ -86,31 +111,6 @@
     {
       "text": "  For weather see P302                  ",
       "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
       "bg": "black"
     },
     {

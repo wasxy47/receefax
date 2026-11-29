@@ -14,13 +14,43 @@
       "bg": "black"
     },
     {
-      "text": " ─── TOP STORIES ────────────────────── ",
+      "text": "     ░██░░                              ",
       "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   ░████░░██     █  █ ███ █   █ ███     ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "  ░░░███░████    ██ █ █   █   █ █       ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "  ░░░░██░░██░    █ ██ ██  █ █ █ ███     ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "  ░░░░░█░░█░░    █  █ █   ██ ██   █     ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   ░░░░█░░░░     █  █ ███ █   █ ███     ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "     ░░░░░                              ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " ─── TOP STORIES ────────────────────── ",
+      "fg": "cyan",
       "bg": "black"
     },
     {
@@ -59,11 +89,6 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
       "text": " ─── LATEST ─────────────────────────── ",
       "fg": "cyan",
       "bg": "black"
@@ -71,11 +96,6 @@
     {
       "text": "  Updated hourly when online.           ",
       "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
       "bg": "black"
     },
     {
@@ -91,26 +111,6 @@
     {
       "text": "  For campus news see P401              ",
       "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
       "bg": "black"
     },
     {
