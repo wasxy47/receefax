@@ -10,8 +10,9 @@ import { init } from './router.js';
 // ── Service worker registration ───────────────────────────────
 
 if ('serviceWorker' in navigator) {
-  // sw.js lives at the site root so its scope covers everything.
-  navigator.serviceWorker.register('/sw.js', { scope: '/' })
+  // sw.js sits next to index.html. Relative URL + scope so the site works
+  // from the domain root and from a subpath such as /receefax/.
+  navigator.serviceWorker.register('./sw.js', { scope: './' })
     .then(function (reg) {
       // If a waiting SW is found (new version), tell it to activate immediately.
       if (reg.waiting) {

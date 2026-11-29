@@ -12,46 +12,49 @@
  * No external libraries. No ES module syntax (broadest SW support).
  */
 
-var CACHE_NAME = 'receefax-v1';
+var CACHE_NAME = 'receefax-v2';
+
+// All asset paths are relative to this script's location, so the site works
+// at the domain root and under a subpath such as /receefax/.
 
 // App shell — served cache-first, never stale
 var SHELL_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/css/teletext.css',
-  '/js/main.js',
-  '/js/router.js',
-  '/js/renderer.js',
-  '/js/speech.js',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  './',
+  './index.html',
+  './manifest.json',
+  './css/teletext.css',
+  './js/main.js',
+  './js/router.js',
+  './js/renderer.js',
+  './js/speech.js',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
 ];
 
 // Page data — stale-while-revalidate
 var PAGE_ASSETS = [
-  '/data/pages/100.json',
-  '/data/pages/101.json',
-  '/data/pages/200.json',
-  '/data/pages/201.json',
-  '/data/pages/202.json',
-  '/data/pages/203.json',
-  '/data/pages/204.json',
-  '/data/pages/205.json',
-  '/data/pages/206.json',
-  '/data/pages/300.json',
-  '/data/pages/301.json',
-  '/data/pages/302.json',
-  '/data/pages/303.json',
-  '/data/pages/304.json',
-  '/data/pages/305.json',
-  '/data/pages/306.json',
-  '/data/pages/307.json',
-  '/data/pages/308.json',
-  '/data/pages/400.json',
-  '/data/pages/401.json',
-  '/data/pages/404.json',
-  '/data/pages/500.json',
+  './data/pages/100.json',
+  './data/pages/101.json',
+  './data/pages/200.json',
+  './data/pages/201.json',
+  './data/pages/202.json',
+  './data/pages/203.json',
+  './data/pages/204.json',
+  './data/pages/205.json',
+  './data/pages/206.json',
+  './data/pages/300.json',
+  './data/pages/301.json',
+  './data/pages/302.json',
+  './data/pages/303.json',
+  './data/pages/304.json',
+  './data/pages/305.json',
+  './data/pages/306.json',
+  './data/pages/307.json',
+  './data/pages/308.json',
+  './data/pages/400.json',
+  './data/pages/401.json',
+  './data/pages/404.json',
+  './data/pages/500.json',
 ];
 
 var ALL_PRECACHE = SHELL_ASSETS.concat(PAGE_ASSETS);
@@ -107,7 +110,8 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  var isPageJson = url.pathname.startsWith('/data/pages/') &&
+  var pagesPath = new URL('data/pages/', self.registration.scope).pathname;
+  var isPageJson = url.pathname.startsWith(pagesPath) &&
                    url.pathname.endsWith('.json');
 
   if (isPageJson) {
@@ -138,7 +142,7 @@ function cacheFirst(request) {
         // Network failed and nothing cached — return a simple offline page
         // for navigation requests, nothing for sub-resources.
         if (request.mode === 'navigate') {
-          return cache.match('/index.html');
+          return cache.match('./index.html');
         }
         return new Response('', { status: 503, statusText: 'Offline' });
       });

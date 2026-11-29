@@ -2,8 +2,8 @@
   "name": "ReCeefax",
   "short_name": "ReCeefax",
   "description": "1970s teletext reborn as an AI-curated offline-first PWA.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
   "theme_color": "#0000ff",
@@ -28,17 +28,17 @@
   "shortcuts": [
     {
       "name": "Weather",
-      "url": "/#302",
+      "url": "./#302",
       "description": "Today's weather forecast"
     },
     {
       "name": "Campus Notices",
-      "url": "/#401",
+      "url": "./#401",
       "description": "Campus and community notices"
     },
     {
       "name": "News",
-      "url": "/#200",
+      "url": "./#200",
       "description": "National news headlines"
     }
   ]
