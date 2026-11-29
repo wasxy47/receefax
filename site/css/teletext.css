@@ -23,6 +23,24 @@
   --cf-cols:      40;
   --cf-font:      "Courier New", Courier, monospace;
   --cf-scanline-opacity: 0.08;
+
+  /* ── Screen fit ─────────────────────────────────────────────
+     The frame font size is the largest value at which the whole
+     stack (frame + controls strip + offline strip) fits inside
+     the visible viewport, with no scrolling and no browser zoom.
+
+     Frame height = 25 rows x 1.2em line height  = 30em
+     Frame width  = 40ch, about 24em in a monospace font; 25 is
+                    used so wider fallback fonts still fit.
+     Below-frame  = the controls and offline strips use a fixed
+                    0.75rem font: 0.3rem margin + about 1rem
+                    controls + 0.9rem offline strip, about 2.2rem.
+                    3rem is reserved, which leaves some space
+                    around the stack. */
+  --cf-frame-h-em: 30;
+  --cf-frame-w-em: 25;
+  --cf-below-frame: 3rem;
+  --cf-gutter: 1vmin;
 }
 
 /* ------------------------------------------------------------
@@ -51,6 +69,8 @@ html, body {
   justify-content: center;
   width: 100vw;
   height: 100vh;
+  /* dvh = the visible height on phones, without the URL bar */
+  height: 100dvh;
   background: var(--cf-black);
 }
 
@@ -63,10 +83,20 @@ html, body {
 .cf-frame {
   /* 40 chars wide at current font size */
   width: 40ch;
-  /* 25 lines tall; line-height 1 so rows pack flush */
+  /* 25 lines tall at a 1.2em line height */
   height: calc(25 * 1.2em);
-  font-size: clamp(0.7rem, min(2.5vw, 3.8vh), 2.4rem);
+  /* Fit to the viewport height or width, whichever is smaller.
+     The vh line is a fallback for browsers without dvh. */
+  font-size: min(
+    calc((100vh - var(--cf-below-frame) - 2 * var(--cf-gutter)) / var(--cf-frame-h-em)),
+    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
+  );
+  font-size: min(
+    calc((100dvh - var(--cf-below-frame) - 2 * var(--cf-gutter)) / var(--cf-frame-h-em)),
+    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
+  );
   line-height: 1.2;
+  flex-shrink: 0;
   position: relative;
   /* Prevent any text wrapping or overflow */
   white-space: pre;
@@ -305,19 +335,8 @@ body.cf-is-offline .cf-offline-badge {
 
 /* ------------------------------------------------------------
    Responsive scaling
-   On very small screens the frame shrinks to fit.
-   On large screens we cap at a comfortable size.
-   The clamp() on .cf-frame font-size handles this, but
-   these breakpoints add extra safety.
+   The min() on .cf-frame font-size (see "Screen fit" in :root)
+   covers every screen size, so there are no breakpoints. The old
+   breakpoints set sizes from the width alone, which pushed the
+   controls off the bottom of short screens.
    ------------------------------------------------------------ */
-@media (max-width: 480px) {
-  .cf-frame {
-    font-size: clamp(0.55rem, 2.4vw, 1rem);
-  }
-}
-
-@media (min-width: 1600px) {
-  .cf-frame {
-    font-size: clamp(1.4rem, 2.5vw, 2.4rem);
-  }
-}
