@@ -279,6 +279,24 @@ body.cf-search-open {
 }
 
 /* ------------------------------------------------------------
+   Wide screens: stretch the whole layout column (frame, controls,
+   Fastext row, panels) 1.2x sideways, like teletext on an old 4:3
+   television. Only on landscape screens 1024px wide and up; phones and
+   narrow windows are unchanged. The transform does not change layout
+   size, so the width limit in the fit formula is raised by 1.2
+   (25em → 30em) to keep the stretched column inside the viewport.
+   ------------------------------------------------------------ */
+@media (min-width: 1024px) and (orientation: landscape) {
+  :root {
+    --cf-frame-w-em: 30;
+  }
+  .cf-layout {
+    transform: scaleX(1.2);
+    transform-origin: top center;
+  }
+}
+
+/* ------------------------------------------------------------
    Controls strip — below the frame, keyboard entry display.
    0.75em of the frame size; stretches to the frame width.
    Two rows: moving between pages, then tools.

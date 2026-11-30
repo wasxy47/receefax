@@ -288,19 +288,26 @@ export function markLocalCity(frameEl, city) {
 
 /**
  * Pick the rows to read aloud. Concealed rows are skipped while the
- * page is hidden and included once it is revealed. Pure: takes plain
+ * page is hidden and included once it is revealed. Rows that speak as
+ * nothing (blank rows, mosaic art) become one empty line, which marks
+ * a block boundary for speech pauses; runs of them collapse to one,
+ * and none are kept at the start or end. Pure: takes plain
  * { text, concealed } objects, so it can be tested without a DOM.
  *
  * @param {Array<{ text: string, concealed?: boolean }>} rows
  * @param {boolean} revealed
- * @returns {string} newline-separated speakable rows
+ * @returns {string} newline-separated speakable rows, '' between blocks
  */
 export function speakableRows(rows, revealed) {
-  return rows
-    .filter(r => revealed || !r.concealed)
-    .map(r => speakableText(r.text))
-    .filter(Boolean)
-    .join('\n');
+  const out = [];
+  for (const r of rows) {
+    if (r.concealed && !revealed) continue;
+    const t = speakableText(r.text);
+    if (t) out.push(t);
+    else if (out.length && out[out.length - 1] !== '') out.push('');
+  }
+  while (out.length && out[out.length - 1] === '') out.pop();
+  return out.join('\n');
 }
 
 /**

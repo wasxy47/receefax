@@ -253,44 +253,120 @@ if (supported()) {
   }
 }
 
-// ── Public API ───────────────────────────────────────────────
+// ── Speech chunks ────────────────────────────────────────────
+
+// The header clock ("14:03:21") at the end of row 0 is not spoken.
+const HEADER_CLOCK = /\s*\b\d{1,2}:\d{2}(?::\d{2})?\s*$/;
 
 /**
- * Read `text` aloud from the beginning.
- * Cancels any in-progress utterance first.
+ * Join the spoken lines of one block into one utterance. A line that
+ * starts in lower case continues the sentence above, so it joins with
+ * a space; otherwise a line with no closing punctuation gets a full
+ * stop, so list items ("Top stories", "Page 201 ...") are read as
+ * separate phrases instead of one run-on sentence.
+ */
+function joinBlock(lines) {
+  let out = '';
+  lines.forEach((line, i) => {
+    if (i === 0) { out = line; return; }
+    const continues = /^[a-z]/.test(line);
+    const closed = /[.!?:;,]$/.test(out);
+    out += (continues || closed ? ' ' : '. ') + line;
+  });
+  return out;
+}
+
+/**
+ * Split page text into the chunks read aloud, one utterance each, so
+ * the voice pauses between them:
+ *   1. the header: page number and title (the clock is dropped)
+ *   2. one chunk per block of rows, where blank rows separate blocks
+ * Each chunk goes through normalizeForSpeech() unchanged. The footer
+ * navigation row is normally its own block (row 23 is blank), and is
+ * always the last line of the last chunk, so normalizeForSpeech()
+ * still reads its arrows as "previous" and "next".
+ * Pure: no window, no speech engine.
  *
- * @param {string} text — newline-separated rows
+ * @param {string} text — from extractPlainText(): rows, '' between blocks
+ * @returns {string[]} chunks in speaking order; [] for an empty page
+ */
+export function buildSpeechChunks(text) {
+  const lines = String(text ?? '').split('\n').map(l => l.trim());
+  while (lines.length && lines[0] === '') lines.shift();
+  if (lines.length === 0) return [];
+
+  const blocks = [[lines.shift().replace(HEADER_CLOCK, '')]];
+  let current = [];
+  for (const line of lines) {
+    if (line === '') {
+      if (current.length) blocks.push(current);
+      current = [];
+    } else {
+      current.push(line);
+    }
+  }
+  if (current.length) blocks.push(current);
+
+  return blocks
+    .map(block => normalizeForSpeech(block.join('\n')).split('\n').filter(Boolean))
+    .filter(spoken => spoken.length)
+    .map(joinBlock);
+}
+
+// ── Public API ───────────────────────────────────────────────
+
+export const SPEECH_RATE = 0.92;
+
+// Bumped by every speak() and stop(); utterances from an older run
+// never start the next chunk, so nothing old is ever left queued.
+let _run = 0;
+
+/**
+ * Read `text` aloud from the beginning, as a queue of chunks (see
+ * buildSpeechChunks). Only one chunk is handed to the engine at a time;
+ * the next starts when it ends, which gives a natural pause between
+ * blocks. Cancels any speech in progress first.
+ *
+ * @param {string} text — rows from extractPlainText(), '' between blocks
  */
 export function speak(text) {
   if (!supported()) return;
+  const run = ++_run;
   window.speechSynthesis.cancel();
   if (!_voice) refreshVoice();
 
-  const lines = normalizeForSpeech(text)
-    .split('\n')
-    .map(l => l.trim())
-    .filter(Boolean);
+  const chunks = buildSpeechChunks(text);
+  if (chunks.length === 0) { _active = false; return; }
+  _active = true;
 
-  lines.forEach(line => {
-    const utterance = new SpeechSynthesisUtterance(line);
+  const next = i => {
+    if (run !== _run) return;                 // stopped, or a newer page started
+    if (i >= chunks.length) { _active = false; return; }
+    const utterance = new SpeechSynthesisUtterance(chunks[i]);
     if (_voice) {
       utterance.voice = _voice;
       utterance.lang  = _voice.lang;
     } else {
       utterance.lang = 'en-GB';
     }
-    utterance.rate = 0.95;
+    utterance.rate = SPEECH_RATE;
+    utterance.onend = () => next(i + 1);
+    utterance.onerror = e => {
+      // cancel() reports "interrupted" / "canceled": that run is over
+      if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+      next(i + 1);
+    };
     window.speechSynthesis.speak(utterance);
-  });
-
-  _active = true;
+  };
+  next(0);
 }
 
 /**
- * Stop any in-progress speech.
+ * Stop any in-progress speech and drop the rest of the queue.
  */
 export function stop() {
   if (!supported()) return;
+  _run++;
   window.speechSynthesis.cancel();
   _active = false;
 }
@@ -316,5 +392,8 @@ export function toggle(text) {
  * @returns {boolean}
  */
 export function isActive() {
-  return _active && supported() && window.speechSynthesis.speaking;
+  // _active is cleared when the last chunk ends or on stop(). The
+  // engine's own "speaking" flag is false in the gaps between chunks,
+  // so it is not used here.
+  return _active && supported();
 }
