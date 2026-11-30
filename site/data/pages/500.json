@@ -27,6 +27,6 @@
     { "text": "",                                                    "fg": "black",  "bg": "black" },
     { "text": "",                                                    "fg": "black",  "bg": "black" },
     { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ◄ P401         P100         P100 ►", "fg": "cyan",   "bg": "black" }
+    { "text": " ◄ P403         P100         P100 ►", "fg": "cyan",   "bg": "black" }
   ]
 }

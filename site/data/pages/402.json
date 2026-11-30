@@ -1,0 +1,133 @@
+{
+  "page": 402,
+  "title": "EXAM TIMETABLE",
+  "updated": "2026-11-30T09:36:04Z",
+  "rows": [
+    {
+      "text": " P402     EXAM TIMETABLE    00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " SAMPLE TIMETABLE -- FICTIONAL CAMPUS   ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": " ─── EXAM WEEK: 7 TO 11 DEC ──────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " DAY        TIME   SUBJECT    ROOM      ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": " MON 7 DEC  09:30  Maths      Hall A    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " MON 7 DEC  14:00  English    Hall B    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " TUE 8 DEC  09:30  Biology    Lab 2     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " TUE 8 DEC  14:00  History    Hall A    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " WED 9 DEC  09:30  Physics    Lab 1     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " WED 9 DEC  14:00  Economics  Hall B    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " THU 10 DEC 09:30  Chemistry  Lab 2     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " THU 10 DEC 14:00  Geography  Hall A    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " FRI 11 DEC 09:30  Computing  Room 12   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── ON THE DAY ──────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Arrive 15 minutes before the start.    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Take your student card and a pen.      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Switch off your phone. Put it away.    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Ill on the day? Tell the exams office  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " before the exam starts.                ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Notices: P401   Library: P403          ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Sample text. This campus is not real.  ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P401         P100         P403 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "page": 403,
+  "title": "LIBRARY AND STUDY",
+  "updated": "2026-11-30T09:36:04Z",
+  "rows": [
+    {
+      "text": " P403     LIBRARY AND STUDY 00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " SAMPLE GUIDE -- FICTIONAL CAMPUS       ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": " ─── OPENING HOURS ───────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " MON to FRI   08:00 to 22:00            ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " SAT and SUN  10:00 to 18:00            ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Exam week    08:00 to 23:30            ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── STUDY SPACES ────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Floor 1  Group rooms. You may talk.    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Floor 2  Quiet study. No phone calls.  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Floor 3  Silent study. No talking.     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Book a group room at the front desk.   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── FREE TO USE ─────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Floor 1 has 40 computers, 2 printers.  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Wifi works in every room.              ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Borrow a laptop for up to 4 hours.     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── NEED HELP? ──────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Ask at the front desk on Floor 1.      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Notices: P401   Exams: P402            ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Sample text. This campus is not real.  ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P402         P100         P500 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
+  ]
+}

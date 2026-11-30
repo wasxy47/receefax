@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "teletext",
+  "version": "1.0.0",
+  "description": "Write and check 1970s-style teletext pages: 40-column grid, 38-character lines, mosaic colours and plain language.",
+  "author": {
+    "name": "wasxy47",
+    "url": "https://github.com/wasxy47"
+  },
+  "keywords": ["teletext", "ceefax", "receefax", "page json", "mosaic", "40 column", "38 character"],
+  "homepage": "https://wasxy47.github.io/receefax/",
+  "repository": "https://github.com/wasxy47/receefax"
+}

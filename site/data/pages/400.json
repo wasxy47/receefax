@@ -14,6 +14,8 @@
     { "text": "",                                        "fg": "black",     "bg": "black" },
     { "text": " ─── CAMPUS & COMMUNITY ────────── ",     "fg": "cyan",      "bg": "black" },
     { "text": " P401  Notices & announcements    ",      "fg": "white",     "bg": "black" },
+    { "text": " P402  Exam timetable             ",      "fg": "white",     "bg": "black" },
+    { "text": " P403  Library and study spaces   ",      "fg": "white",     "bg": "black" },
     { "text": " P101  Help and how to use        ",      "fg": "white",     "bg": "black" },
     { "text": " P500  Entertainment index        ",      "fg": "white",     "bg": "black" },
     { "text": "",                                        "fg": "black",     "bg": "black" },
@@ -23,9 +25,7 @@
     { "text": " ─── CAMPUS NOTICES ────────────── ",     "fg": "cyan",      "bg": "black" },
     { "text": " See P401 for all notices.        ",      "fg": "white",     "bg": "black" },
     { "text": "",                                        "fg": "black",     "bg": "black" },
-    { "text": "",                                        "fg": "black",     "bg": "black" },
-    { "text": "",                                        "fg": "black",     "bg": "black" },
-    { "text": "",                                        "fg": "black",     "bg": "black" },
+    { "text": " Sample content. Fictional campus.",      "fg": "magenta",   "bg": "black" },
     { "text": "",                                        "fg": "black",     "bg": "black" },
     { "text": " ◄ P303         P100         P401 ►",     "fg": "cyan",      "bg": "black" }
   ]
