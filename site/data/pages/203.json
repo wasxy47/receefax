@@ -1,7 +1,7 @@
 {
   "page": 203,
   "title": "NEWS",
-  "updated": "2026-11-28T09:34:37.377Z",
+  "updated": "2026-11-30T09:19:20.264Z",
   "rows": [
     {
       "text": "  P203 NEWS                             ",
@@ -24,19 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Two staff killed in Israeli           ",
+      "text": "  'Once-in-a-generation' curriculum...  ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  strike...                             ",
-      "fg": "yellow",
-      "bg": "black",
-      "bold": true
-    },
-    {
-      "text": "  SAT 28 NOV                            ",
+      "text": "  MON 30 NOV                            ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -46,33 +40,38 @@
       "bg": "black"
     },
     {
-      "text": "   The Israeli military says it hit     ",
+      "text": "   Andy Burnham is the Prime Minister.  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Hamas terrorists.                    ",
+      "text": "   He talks about schools in England.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The strike killed two staff members. ",
+      "text": "   He says the system is unfair.        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The World Health Organization        ",
+      "text": "   It is built for some people.         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   condemned the attack.                ",
+      "text": "   It does not work for everyone.       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   He calls this a big problem.         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   He wants to fix the curriculum.      ",
+      "fg": "white",
       "bg": "black"
     },
     {

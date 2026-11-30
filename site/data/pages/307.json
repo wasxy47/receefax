@@ -1,7 +1,7 @@
 {
   "page": 307,
   "title": "SPORT",
-  "updated": "2026-11-28T09:32:59.250Z",
+  "updated": "2026-11-30T09:19:12.933Z",
   "rows": [
     {
       "text": "  P307 SPORT                            ",
@@ -24,19 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  'It doesn't come from me' -           ",
+      "text": "  Russell's bad luck continues as...    ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  Eckert...                             ",
-      "fg": "yellow",
-      "bg": "black",
-      "bold": true
-    },
-    {
-      "text": "  SAT 28 NOV                            ",
+      "text": "  MON 30 NOV                            ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -46,28 +40,33 @@
       "bg": "black"
     },
     {
-      "text": "   Southampton head coach Tonda Eckert  ",
+      "text": "   Fate                                 ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   stresses that taunts from the club   ",
+      "text": "   destiny - whatever you want to call  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   aimed at Championship opponents      ",
+      "text": "   it - intervened again for George     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Middlesbrough do not come from him.  ",
+      "text": "   Russell just when it looked like     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   things might finally go this way at  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   a grand prix.                        ",
+      "fg": "white",
       "bg": "black"
     },
     {

@@ -13,6 +13,7 @@
 import { writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { weatherHeader } from './headers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PAGES_DIR = join(__dirname, '..', 'site', 'data', 'pages');
@@ -209,7 +210,6 @@ function build302(data) {
   const dayMin = Math.round(data.daily.temperature_2m_min[0]);
 
   const dateLabel = fmtDate(todayStr);
-  const icon = weatherIcon(wcode);
 
   // Log fetched values
   console.log('\n── 302.json (TODAY) ──────────────────────');
@@ -223,58 +223,58 @@ function build302(data) {
   console.log(`  Evening   : ${evTemp}C, rain ${evRain}%`);
 
   // ── Compose rows (25 total) ───────────────────────────────
-  // Row 0: header (injected by renderer — text ignored but must be present)
-  const rows = [
+  // Afternoon summary on one line when it fits, else two lines.
+  const afDesc = `  ${weatherDesc(afWcode)}. Avg ${afTemp}C.`;
+  const afRainText = `Rain chance: ${afRain}%.`;
+  const afternoonRows = (afDesc.length + 1 + afRainText.length) <= 38
+    ? [row(`${afDesc} ${afRainText}`, 'white')]
+    : [row(afDesc, 'white'), row(`  ${afRainText}`, 'white')];
+
+  const top = [
     // 0: header placeholder (renderer rebuilds from page+title)
     { text: col(' P302     WEATHER           00:00:00', 40), fg: 'white', bg: 'blue' },
     // 1: spacer
     blankRow(),
-    // 2: divider
-    divider('TODAY', 'cyan'),
-    // 3: blank
-    blankRow(),
-    // 4: city + date
+    // 2-7: mosaic sun and cloud art with "TODAY" label
+    ...weatherHeader(),
+    // 8: city + date
     row(`KARACHI          ${dateLabel}`, 'yellow', 'black', true),
-    // 5: blank
-    blankRow(),
-    // 6-7: weather icon rows
-    row((icon[0] ?? '').padEnd(20) + `${desc}`, 'white'),
-    row((icon[1] ?? '').padEnd(20) + `Feels ${feels}C`, 'white'),
-    // 8: temperature
+    // 9: condition
+    row(`  ${desc}. Feels ${feels}C.`, 'white'),
+    // 10: temperature
     row(`  TEMP: ${temp}C   HIGH: ${dayMax}C  LOW: ${dayMin}C`, 'yellow'),
-    // 9: wind
+    // 11: wind
     row(`  WIND: ${windDir} ${wind} km/h`, 'white'),
-    // 10: rain
+    // 12: rain
     row(`  RAIN CHANCE: ${rain}%`, 'white'),
-    // 11: blank
+    // 13: blank
     blankRow(),
-    // 12: afternoon header
+    // 14: afternoon header, then 1 or 2 summary rows
     divider('THIS AFTERNOON', 'cyan'),
-    // 13: afternoon desc
-    row(`  ${weatherDesc(afWcode)}. Avg ${afTemp}C.`, 'white'),
-    // 14: afternoon rain
-    row(`  Rain chance: ${afRain}%.`, 'white'),
-    // 15: blank
+    ...afternoonRows,
     blankRow(),
-    // 16: evening header
     divider('THIS EVENING', 'cyan'),
-    // 17: evening desc
     row(`  Avg ${evTemp}C. Rain chance ${evRain}%.`, 'white'),
-    // 18: blank
-    blankRow(),
-    // 19: blank
-    blankRow(),
-    // 20: source
-    row(' Weather: Open-Meteo (open-meteo.com)', 'white'),
-    // 21: updated
-    row(` Updated: ${nowStamp().slice(0, 16).replace('T', ' ')} UTC`, 'white'),
-    // 22: blank
-    blankRow(),
-    // 23: forecast link
-    row(' For 3-day forecast see P303', 'cyan'),
-    // 24: footer
-    row('◄ P300         P100         P303 ►', 'cyan'),
   ];
+
+  const bottom = [
+    row(' Weather: Open-Meteo (open-meteo.com)', 'white'),
+    row(` Updated: ${nowStamp().slice(0, 16).replace('T', ' ')} UTC`, 'white'),
+    row(' For 3-day forecast see P303', 'cyan'),
+    blankRow(),
+  ];
+
+  const footer = row('◄ P300         P100         P303 ►', 'cyan');
+
+  // Blank filler between the two blocks keeps the page at 25 rows
+  const filler = Array.from(
+    { length: Math.max(0, 24 - top.length - bottom.length) },
+    blankRow
+  );
+  const rows = [...top, ...filler, ...bottom, footer];
+  if (rows.length !== 25) {
+    throw new Error(`P302 has ${rows.length} rows, expected 25`);
+  }
 
   return {
     page: 302,

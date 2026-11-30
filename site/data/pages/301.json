@@ -1,7 +1,7 @@
 {
   "page": 301,
   "title": "SPORT",
-  "updated": "2026-11-28T09:32:59.246Z",
+  "updated": "2026-11-30T09:19:12.929Z",
   "rows": [
     {
       "text": "  P301 SPORT                            ",
@@ -24,13 +24,19 @@
       "bg": "black"
     },
     {
-      "text": "  'You're not welcome here' - fans...   ",
+      "text": "  Blatant handball? Foul? Hair          ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  SAT 28 NOV                            ",
+      "text": "  pull?...                              ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "  MON 30 NOV                            ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,33 +46,28 @@
       "bg": "black"
     },
     {
-      "text": "   Chelsea defender Wesley Fofana is    ",
+      "text": "   Manchester City will make an         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   booed by his own fans during the     ",
+      "text": "   official complaint about a number    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Premier League defeat at Nottingham  ",
+      "text": "   of key decisions in their draw at    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Forest after a controversial         ",
+      "text": "   Arsenal.                             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   interview.                           ",
+      "text": "   Were they right?                     ",
       "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
       "bg": "black"
     },
     {

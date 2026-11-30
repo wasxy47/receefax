@@ -32,6 +32,38 @@ const GROQ_MODEL    = 'qwen/qwen3.8-27b';
 const NEWS_PAGES    = [201, 202, 203, 204, 205, 206];
 const MAX_RETRIES   = 2;        // attempts per page before fallback
 const REQUEST_TIMEOUT_MS = 20000;
+// Body rows are " " + "  " + text, padded to 40. 35 chars of text
+// leaves at least 1 trailing space inside the 38-char content area.
+const BODY_WIDTH    = 35;
+
+/**
+ * Word-wrap `text` to lines of at most `width` chars. A single word
+ * longer than `width` is split across lines rather than dropped.
+ *
+ * @param {string} text
+ * @param {number} width
+ * @returns {string[]}
+ */
+function wrapWords(text, width) {
+  const lines = [];
+  let current = '';
+  for (let word of text.split(/\s+/).filter(Boolean)) {
+    while (word.length > width) {
+      if (current) { lines.push(current); current = ''; }
+      lines.push(word.slice(0, width));
+      word = word.slice(width);
+    }
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= width) {
+      current = candidate;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
 
 const MOSAIC_PALETTE = new Set([
   'black', 'white', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan',
@@ -367,31 +399,15 @@ async function editPage(pageNum, apiKey) {
 
     // Parse lines from reply.
     // Strip bullet/dash prefixes the model may add; keep all non-empty lines.
-    // Soft-wrap any line between 39–76 chars at the last word boundary so a
-    // single slightly-too-long sentence doesn't reject the whole rewrite.
+    // rebuildPage indents body rows by 2, so word-wrap every line to
+    // BODY_WIDTH at word boundaries. Nothing is ever truncated, and each
+    // row keeps a trailing space so the auditor can tell it ended cleanly.
     const rawLines = reply
       .split('\n')
       .map(l => l.replace(/^[\s\-*•]+/, '').replace(/\s{2,}/g, ' ').trim())
       .filter(l => l.length > 0);
 
-    const lines = [];
-    for (const raw of rawLines) {
-      if (raw.length <= 38) {
-        lines.push(raw);
-      } else if (raw.length <= 76) {
-        // Split at last space within 38 chars
-        const cut = raw.slice(0, 38);
-        const sp  = cut.lastIndexOf(' ');
-        if (sp > 8) {
-          lines.push(raw.slice(0, sp).trimEnd());
-          const rest = raw.slice(sp + 1).trimStart();
-          if (rest) lines.push(rest.slice(0, 38));
-        } else {
-          lines.push(raw.slice(0, 38)); // force-truncate last resort
-        }
-      }
-      // Lines > 76 chars are silently dropped (should never happen with qwen)
-    }
+    const lines = rawLines.flatMap(raw => wrapWords(raw, BODY_WIDTH));
 
     const result = validateLines(lines, mustKeep);
     if (result.ok) {
@@ -426,9 +442,8 @@ async function main() {
     return;
   }
 
-  // Redact key in log — show first 8 chars only
-  const keyPreview = GROQ_KEY.slice(0, 8) + '...';
-  console.log(`API key loaded (${keyPreview})\n`);
+  // Never log any part of the key
+  console.log('API key loaded.\n');
 
   const results = [];
   for (let idx = 0; idx < NEWS_PAGES.length; idx++) {

@@ -25,21 +25,25 @@
   --cf-scanline-opacity: 0.08;
 
   /* ── Screen fit ─────────────────────────────────────────────
-     The frame font size is the largest value at which the whole
+     .cf-layout gets the largest font size at which the whole
      stack (frame + controls strip + offline strip) fits inside
      the visible viewport, with no scrolling and no browser zoom.
+     The frame uses that size; the controls and offline strips use
+     0.75em of it, so they scale with the frame. Every height is in
+     em of that size, so the fit formula divides by the total:
 
-     Frame height = 25 rows x 1.2em line height  = 30em
+     Frame height = 25 rows x 1.2em line height          = 30em
+     Below-frame  = controls margin 0.4 x 0.75     = 0.3em
+                  + controls row 1.2 x 0.75        = 0.9em
+                    (plus 2px of button border)
+                  + offline strip 1.2 x 0.75       = 0.9em
+                  = 2.1em + 2px. 2.5em is reserved; the spare
+                    0.4em covers the border and leaves a margin.
      Frame width  = 40ch, about 24em in a monospace font; 25 is
-                    used so wider fallback fonts still fit.
-     Below-frame  = the controls and offline strips use a fixed
-                    0.75rem font: 0.3rem margin + about 1rem
-                    controls + 0.9rem offline strip, about 2.2rem.
-                    3rem is reserved, which leaves some space
-                    around the stack. */
+                    used so wider fallback fonts still fit. */
   --cf-frame-h-em: 30;
   --cf-frame-w-em: 25;
-  --cf-below-frame: 3rem;
+  --cf-below-frame-em: 2.5;
   --cf-gutter: 1vmin;
 }
 
@@ -85,16 +89,7 @@ html, body {
   width: 40ch;
   /* 25 lines tall at a 1.2em line height */
   height: calc(25 * 1.2em);
-  /* Fit to the viewport height or width, whichever is smaller.
-     The vh line is a fallback for browsers without dvh. */
-  font-size: min(
-    calc((100vh - var(--cf-below-frame) - 2 * var(--cf-gutter)) / var(--cf-frame-h-em)),
-    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
-  );
-  font-size: min(
-    calc((100dvh - var(--cf-below-frame) - 2 * var(--cf-gutter)) / var(--cf-frame-h-em)),
-    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
-  );
+  /* Font size comes from .cf-layout (see "Screen fit" in :root) */
   line-height: 1.2;
   flex-shrink: 0;
   position: relative;
@@ -202,18 +197,31 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  /* Shared base size for the frame and the strips below it.
+     Fit to the viewport height or width, whichever is smaller.
+     The vh line is a fallback for browsers without dvh. */
+  font-size: min(
+    calc((100vh - 2 * var(--cf-gutter)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
+    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
+  );
+  font-size: min(
+    calc((100dvh - 2 * var(--cf-gutter)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
+    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
+  );
 }
 
 /* ------------------------------------------------------------
-   Controls strip — below the frame, keyboard entry display
+   Controls strip — below the frame, keyboard entry display.
+   0.75em of the frame size; stretches to the frame width.
    ------------------------------------------------------------ */
 .cf-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 40ch;
+  align-self: stretch;
   margin-top: 0.4em;
   font-size: 0.75em;
+  line-height: 1.2;
   font-family: var(--cf-font);
   color: var(--cf-white);
   background: var(--cf-black);
@@ -261,9 +269,10 @@ html, body {
    Offline strip — sits below the controls strip
    ------------------------------------------------------------ */
 .cf-offline-strip {
-  width: 40ch;
+  align-self: stretch;
   height: 1.2em;
   font-size: 0.75em;
+  line-height: 1.2;
   font-family: var(--cf-font);
   text-align: right;
 }

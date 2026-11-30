@@ -1,7 +1,7 @@
 {
   "page": 206,
   "title": "NEWS",
-  "updated": "2026-11-28T09:34:47.034Z",
+  "updated": "2026-11-30T09:19:29.995Z",
   "rows": [
     {
       "text": "  P206 NEWS                             ",
@@ -24,13 +24,19 @@
       "bg": "black"
     },
     {
-      "text": "  Charity founded in Captain Tom's...   ",
+      "text": "  Blatant handball? Foul? Hair          ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  SAT 28 NOV                            ",
+      "text": "  pull?...                              ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "  MON 30 NOV                            ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,58 +46,53 @@
       "bg": "black"
     },
     {
-      "text": "   The charity has a new name.          ",
+      "text": "   City will file a formal complaint.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It is now the 1189808 Foundation.    ",
+      "text": "   They dispute key calls in the draw.  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They dropped the late fundraiser's   ",
+      "text": "   The match ended in a tie at          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   name.                                ",
+      "text": "   Arsenal.                             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The group keeps its original mission ",
+      "text": "   Fans question the referee's          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Fans still support the cause.        ",
+      "text": "   choices.                             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   Was it a clear handball?             ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   Did a foul go unpunished?            ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   Was there a hair pull?               ",
+      "fg": "white",
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
+      "text": "   City seeks a review of the game.     ",
+      "fg": "white",
       "bg": "black"
     },
     {

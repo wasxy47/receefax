@@ -1,7 +1,7 @@
 {
   "page": 303,
   "title": "3-DAY FORECAST",
-  "updated": "2026-11-28T07:55:24.692Z",
+  "updated": "2026-11-30T09:19:11.995Z",
   "rows": [
     {
       "text": " P303     3-DAY FORECAST    00:00:00    ",
@@ -14,67 +14,17 @@
       "bg": "black"
     },
     {
-      "text": " ─── SUN 29 NOV ─────────────────────── ",
-      "fg": "cyan",
-      "bg": "black"
-    },
-    {
-      "text": "   Clear sky                            ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   High: 30C  Low: 21C                  ",
-      "fg": "yellow",
-      "bg": "black"
-    },
-    {
-      "text": "   Wind max: 15 km/h  Rain: 0%          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " ─── MON 30 NOV ─────────────────────── ",
-      "fg": "cyan",
-      "bg": "black"
-    },
-    {
-      "text": "   Partly cloudy                        ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   High: 30C  Low: 21C                  ",
-      "fg": "yellow",
-      "bg": "black"
-    },
-    {
-      "text": "   Wind max: 13 km/h  Rain: 0%          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
       "text": " ─── TUE 1 DEC ──────────────────────── ",
       "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": "   Mainly clear                         ",
+      "text": "   Overcast                             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   High: 30C  Low: 19C                  ",
+      "text": "   High: 30C  Low: 20C                  ",
       "fg": "yellow",
       "bg": "black"
     },
@@ -89,12 +39,62 @@
       "bg": "black"
     },
     {
+      "text": " ─── WED 2 DEC ──────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Partly cloudy                        ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   High: 29C  Low: 19C                  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "   Wind max: 11 km/h  Rain: 0%          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── THU 3 DEC ──────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Overcast                             ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   High: 29C  Low: 18C                  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "   Wind max: 10 km/h  Rain: 0%          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
       "text": " ─── OUTLOOK ────────────────────────── ",
       "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": "   Mainly clear likely.                 ",
+      "text": "   Overcast likely.                     ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": "  Updated: 2026-11-28 07:55 UTC         ",
+      "text": "  Updated: 2026-11-30 09:19 UTC         ",
       "fg": "white",
       "bg": "black"
     },

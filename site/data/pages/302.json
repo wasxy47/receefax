@@ -1,7 +1,7 @@
 {
   "page": 302,
   "title": "WEATHER",
-  "updated": "2026-11-28T07:55:24.692Z",
+  "updated": "2026-11-30T09:19:11.994Z",
   "rows": [
     {
       "text": " P302     WEATHER           00:00:00    ",
@@ -44,7 +44,7 @@
       "bg": "black"
     },
     {
-      "text": " KARACHI          SAT 28 NOV            ",
+      "text": " KARACHI          MON 30 NOV            ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -55,12 +55,12 @@
       "bg": "black"
     },
     {
-      "text": "   TEMP: 30C   HIGH: 31C  LOW: 20C      ",
+      "text": "   TEMP: 31C   HIGH: 31C  LOW: 21C      ",
       "fg": "yellow",
       "bg": "black"
     },
     {
-      "text": "   WIND: E 7 km/h                       ",
+      "text": "   WIND: NE 12 km/h                     ",
       "fg": "white",
       "bg": "black"
     },
@@ -80,7 +80,7 @@
       "bg": "black"
     },
     {
-      "text": "   Clear sky. Avg 31C. Rain chance: 0%. ",
+      "text": "   Clear sky. Avg 30C. Rain chance: 0%. ",
       "fg": "white",
       "bg": "black"
     },
@@ -95,7 +95,7 @@
       "bg": "black"
     },
     {
-      "text": "   Avg 26C. Rain chance 0%.             ",
+      "text": "   Avg 25C. Rain chance 0%.             ",
       "fg": "white",
       "bg": "black"
     },
@@ -110,7 +110,7 @@
       "bg": "black"
     },
     {
-      "text": "  Updated: 2026-11-28 07:55 UTC         ",
+      "text": "  Updated: 2026-11-30 09:19 UTC         ",
       "fg": "white",
       "bg": "black"
     },

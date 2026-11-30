@@ -223,8 +223,33 @@ export function renderPlaceholder(state, pageNumber, frameEl, announceEl) {
 }
 
 /**
+ * Decorative glyphs that must never be spoken:
+ *   U+2500–U+257F  box drawing (divider rules such as ───)
+ *   U+2580–U+259F  block elements (mosaic art: █ ▓ ▒ ░ and half blocks)
+ * Arrows (◄ ►) are kept; they mark prev/next in footers.
+ */
+const DECORATIVE_GLYPHS = /[\u2500-\u259F]/g;
+
+/**
+ * Turn one displayed row into text for speech: drop decorative
+ * glyphs, collapse the gaps they leave, trim. Returns '' for rows
+ * that held only art.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function speakableText(text) {
+  return String(text ?? '')
+    .replace(DECORATIVE_GLYPHS, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
  * Extract the plain text of all 25 rows, suitable for
- * SpeechSynthesis. Strips leading/trailing spaces per row.
+ * SpeechSynthesis. Decorative block and box-drawing glyphs are
+ * removed (see speakableText); rows left empty are skipped.
+ * The displayed frame is not changed.
  *
  * @param {HTMLElement} frameEl
  * @returns {string}
@@ -232,7 +257,7 @@ export function renderPlaceholder(state, pageNumber, frameEl, announceEl) {
 export function extractPlainText(frameEl) {
   if (!frameEl) return '';
   return Array.from(frameEl.querySelectorAll('.cf-row'))
-    .map(el => el.textContent.trim())
+    .map(el => speakableText(el.textContent))
     .filter(Boolean)
     .join('\n');
 }

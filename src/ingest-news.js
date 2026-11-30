@@ -22,6 +22,7 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { newsIndexHeader, sportIndexHeader } from './headers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PAGES_DIR = join(__dirname, '..', 'site', 'data', 'pages');
@@ -197,8 +198,8 @@ function shortenHeadline(title) {
 /**
  * Rewrite a feed description to plain language using rule-based
  * shortening only (no AI). Produces an array of text lines each
- * fitting within 36 chars (content width; 2 chars indent added
- * by the caller when building rows).
+ * fitting within 35 chars (content width; 2 chars indent added
+ * by the caller when building rows, leaving 1 trailing space).
  *
  * Rules:
  *   1. Strip any "Read more at bbc.co.uk" sentences.
@@ -214,7 +215,9 @@ function shortenHeadline(title) {
  * @returns {string[]}  — array of content strings, each <= 36 chars
  */
 function rewriteDescription(description) {
-  const CONTENT_WIDTH = 36; // 2-char indent added by caller
+  // 2-char indent added by caller. 35 keeps a trailing space in the
+  // 38-char content area, so a full-width row always signals a cut.
+  const CONTENT_WIDTH = 35;
   const MAX_LINES = 12;
 
   let text = description
@@ -308,8 +311,8 @@ function buildNewsIndex(items) {
   const rows = [
     headerPlaceholder(200, 'NATIONAL NEWS'),
     blankRow(),
-    divider('TOP STORIES'),
-    blankRow(),
+    ...newsIndexHeader(),          // rows 2-8: mosaic art
+    divider('TOP STORIES'),        // row 9
   ];
 
   // Each headline entry: "P2NN  <shortened headline>"
@@ -324,17 +327,14 @@ function buildNewsIndex(items) {
       : short.slice(0, avail - 3) + '...';
 
     rows.push(row(prefix + headline, 'white'));
-    // Continuation line if headline still doesn't fit in one row (belt-and-braces)
-    // wordWrap with 32 and indent guarantees it always fits above, so no extra row needed
   });
 
-  // Fill any spare rows from fewer than 6 items
-  while (rows.length < 11) rows.push(blankRow());
+  // Keep 6 headline slots (rows 10-15) even with fewer items
+  while (rows.length < 16) rows.push(blankRow());
 
   rows.push(blankRow());
   rows.push(divider('LATEST'));
   rows.push(row(' Updated hourly when online.', 'white'));
-  rows.push(blankRow());
   rows.push(row(' For sport see P300', 'white'));
   rows.push(row(' For weather see P302', 'white'));
   rows.push(row(' For campus news see P401', 'white'));
@@ -396,8 +396,8 @@ function buildSportIndex(items, pageNums) {
   const rows = [
     headerPlaceholder(300, 'SPORT'),
     blankRow(),
-    divider('SPORT HEADLINES'),
-    blankRow(),
+    ...sportIndexHeader(),         // rows 2-9: mosaic art with spacing
+    divider('SPORT HEADLINES'),    // row 10
   ];
 
   top6.forEach((item, i) => {
@@ -411,12 +411,12 @@ function buildSportIndex(items, pageNums) {
     rows.push(row(prefix + headline, 'white'));
   });
 
-  while (rows.length < 11) rows.push(blankRow());
+  // Keep 6 headline slots (rows 11-16) even with fewer items
+  while (rows.length < 17) rows.push(blankRow());
 
   rows.push(blankRow());
   rows.push(divider('MORE'));
   rows.push(row(' Updated hourly when online.', 'white'));
-  rows.push(blankRow());
   rows.push(row(' For news see P200', 'white'));
   rows.push(row(' For weather see P302', 'white'));
 

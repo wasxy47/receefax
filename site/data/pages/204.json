@@ -1,7 +1,7 @@
 {
   "page": 204,
   "title": "NEWS",
-  "updated": "2026-11-28T09:34:40.637Z",
+  "updated": "2026-11-30T09:19:23.487Z",
   "rows": [
     {
       "text": "  P204 NEWS                             ",
@@ -24,13 +24,19 @@
       "bg": "black"
     },
     {
-      "text": "  Pharmacies get new powers to swap...  ",
+      "text": "  Chancellor to advise households       ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  SAT 28 NOV                            ",
+      "text": "  to...                                 ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "  MON 30 NOV                            ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,53 +46,48 @@
       "bg": "black"
     },
     {
-      "text": "   Pharmacy staff can swap medicines.   ",
+      "text": "   John Healey spoke out on the issue.  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   This happens when stock runs out.    ",
+      "text": "   It is a rare move by the             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They offer the same drug.            ",
+      "text": "   Chancellor.                          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It may be a different strength.      ",
+      "text": "   He acts before a big price rise.     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Or a different form.                 ",
+      "text": "   The price cap goes up in January.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   A capsule can replace a pill.        ",
+      "text": "   Households will feel the change.     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The active drug stays the same.      ",
+      "text": "   He wants to warn people now.         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Patients get their treatment.        ",
+      "text": "   The increase is substantial.         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   No need to wait for stock.           ",
+      "text": "   Families need to prepare.            ",
       "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
       "bg": "black"
     },
     {
