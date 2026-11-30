@@ -78,7 +78,7 @@ describe('normalizeForSpeech: units and symbols', () => {
     expect(say('About 3 KB')).toBe('About 3 kilobytes');
     expect(say('1 KB')).toBe('1 kilobyte');
     expect(say('1 web page: about 2,000 KB')).toBe('1 web page: about two thousand kilobytes');
-    expect(say('TEMP: 30C')).toBe('Temp: 30 degrees Celsius');
+    expect(say('TEMP: 30C')).toBe('Temperature: 30 degrees Celsius');
     expect(say('Low 21°C')).toBe('Low 21 degrees Celsius');
     expect(say('RAIN CHANCE: 40%')).toBe('Rain chance: 40 percent');
     expect(say('WIND: NE 12 km/h')).toBe('Wind: north east 12 kilometres per hour');
@@ -119,6 +119,29 @@ describe('normalizeForSpeech: capitals', () => {
   it('does not capitalise a row that continues the previous sentence', () => {
     expect(say('Press the button to hear\nthe page read out loud.'))
       .toBe('Press the button to hear\nthe page read out loud.');
+  });
+});
+
+describe('normalizeForSpeech: short words and ISO dates', () => {
+  it('expands Temp and Avg', () => {
+    expect(say('TEMP: 30C')).toBe('Temperature: 30 degrees Celsius');
+    expect(say('Temp 12C')).toBe('Temperature 12 degrees Celsius');
+    expect(say('Clear sky. Avg 31C.')).toBe('Clear sky. Average 31 degrees Celsius.');
+    expect(say('Avg 25C. Rain chance 0%.')).toBe('Average 25 degrees Celsius. Rain chance 0 percent.');
+  });
+
+  it('leaves words that only contain temp or avg alone', () => {
+    expect(say('Temple and tempo')).toBe('Temple and tempo');
+  });
+
+  it('reads ISO dates as day, month and year', () => {
+    expect(say('2026-11-30')).toBe('30 November 2026');
+    expect(say('Updated: 2026-11-30 09:17 UTC')).toBe('Updated: 30 November 2026 9:17 AM UTC');
+    expect(say('Due 2027-01-05')).toBe('Due 5 January 2027');
+  });
+
+  it('leaves impossible ISO-like dates unchanged', () => {
+    expect(say('Code 2026-13-40')).toBe('Code 2026-13-40');
   });
 });
 

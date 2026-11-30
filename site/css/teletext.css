@@ -26,24 +26,38 @@
 
   /* ── Screen fit ─────────────────────────────────────────────
      .cf-layout gets the largest font size at which the whole
-     stack (frame + controls strip + offline strip) fits inside
-     the visible viewport, with no scrolling and no browser zoom.
-     The frame uses that size; the controls and offline strips use
-     0.75em of it, so they scale with the frame. Every height is in
-     em of that size, so the fit formula divides by the total:
+     stack (frame, controls strip, Fastext colour row, keypad when
+     open, offline strip) fits inside the visible viewport, with no
+     scrolling and no browser zoom. The frame uses that size; every
+     row below it is sized in em of it, so the fit formula divides
+     the height by the total em, after taking off fixed px borders.
 
-     Frame height = 25 rows x 1.2em line height          = 30em
-     Below-frame  = controls margin 0.4 x 0.75     = 0.3em
-                  + controls row 1.2 x 0.75        = 0.9em
-                    (plus 2px of button border)
-                  + offline strip 1.2 x 0.75       = 0.9em
-                  = 2.1em + 2px. 2.5em is reserved; the spare
-                    0.4em covers the border and leaves a margin.
+     Frame height   = 25 rows x 1.2em line height       = 30em
+     Controls strip = margin 0.4 x 0.75 = 0.3em
+                    + row 1.2 x 0.75    = 0.9em          = 1.2em  (+2px border)
+     Fastext row    = margin 0.4 x 0.75 = 0.3em
+                    + button (1.2 + 2 x 0.3) x 0.75      = 1.65em (+4px border)
+     Offline strip  = 1.2 x 0.75                         = 0.9em
+     Closed total   = 3.75em + 6px.  Reserved: 4.1em + 10px.
+     Keypad (open)  = margin 0.3 x 0.9 = 0.27em
+                    + 2 rows of (1.2 + 2 x 0.25) x 0.9
+                    + 1 gap of 0.2 x 0.9                 = 3.51em (+4px border)
+     Open total     = 7.26em + 10px. Reserved: 7.6em + 10px.
+
+     Portrait screens are limited by width, not height, so they have
+     spare height. There the Fastext buttons and keys get taller
+     padding (0.6em) for easier tapping, and the reserve grows to
+     match: closed 4.2em (4.6 reserved), open 8.97em (9.4 reserved).
+
      Frame width  = 40ch, about 24em in a monospace font; 25 is
                     used so wider fallback fonts still fit. */
   --cf-frame-h-em: 30;
   --cf-frame-w-em: 25;
-  --cf-below-frame-em: 2.5;
+  --cf-below-frame-em: 4.1;
+  --cf-below-frame-open-em: 7.6;
+  --cf-below-frame-px: 10px;
+  --cf-fast-pad: 0.3em;
+  --cf-key-pad: 0.25em;
   --cf-gutter: 1vmin;
 }
 
@@ -201,13 +215,28 @@ html, body {
      Fit to the viewport height or width, whichever is smaller.
      The vh line is a fallback for browsers without dvh. */
   font-size: min(
-    calc((100vh - 2 * var(--cf-gutter)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
+    calc((100vh - 2 * var(--cf-gutter) - var(--cf-below-frame-px)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
     calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
   );
   font-size: min(
-    calc((100dvh - 2 * var(--cf-gutter)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
+    calc((100dvh - 2 * var(--cf-gutter) - var(--cf-below-frame-px)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
     calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
   );
+}
+
+/* Taller tap targets where the screen has spare height (see Screen fit) */
+@media (orientation: portrait) {
+  :root {
+    --cf-below-frame-em: 4.6;
+    --cf-below-frame-open-em: 9.4;
+    --cf-fast-pad: 0.6em;
+    --cf-key-pad: 0.6em;
+  }
+}
+
+/* Keypad open: reserve its rows so the frame shrinks to make room */
+body.cf-keypad-open {
+  --cf-below-frame-em: var(--cf-below-frame-open-em);
 }
 
 /* ------------------------------------------------------------
@@ -263,6 +292,113 @@ html, body {
   background: var(--cf-red);
   color: var(--cf-black);
   border-color: var(--cf-red);
+}
+
+/* ------------------------------------------------------------
+   Fastext colour buttons — four chunky shortcuts under the
+   controls strip, like a teletext remote. Solid mosaic colours;
+   text colour picked for contrast (black on red, green, yellow;
+   white on blue). Hover/focus swaps to coloured text on black,
+   keeping the same coloured border so the size never changes.
+   ------------------------------------------------------------ */
+.cf-fastext {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4em;
+  align-self: stretch;
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  font-family: var(--cf-font);
+}
+
+.cf-fastext__btn {
+  font-family: var(--cf-font);
+  font-size: inherit;
+  font-weight: bold;
+  line-height: 1.2;
+  padding: var(--cf-fast-pad) 0;
+  border: 2px solid;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cf-fastext__btn--red    { background: var(--cf-red);    border-color: var(--cf-red);    color: var(--cf-black); }
+.cf-fastext__btn--green  { background: var(--cf-green);  border-color: var(--cf-green);  color: var(--cf-black); }
+.cf-fastext__btn--yellow { background: var(--cf-yellow); border-color: var(--cf-yellow); color: var(--cf-black); }
+.cf-fastext__btn--blue   { background: var(--cf-blue);   border-color: var(--cf-blue);   color: var(--cf-white); }
+
+.cf-fastext__btn:hover,
+.cf-fastext__btn:focus {
+  background: var(--cf-black);
+  outline: none;
+}
+.cf-fastext__btn--red:hover,    .cf-fastext__btn--red:focus    { color: var(--cf-red); }
+.cf-fastext__btn--green:hover,  .cf-fastext__btn--green:focus  { color: var(--cf-green); }
+.cf-fastext__btn--yellow:hover, .cf-fastext__btn--yellow:focus { color: var(--cf-yellow); }
+/* Blue text fails contrast on black, so blue hovers to white text */
+.cf-fastext__btn--blue:hover,   .cf-fastext__btn--blue:focus   { color: var(--cf-white); }
+
+.cf-fastext__btn:focus-visible {
+  outline: 2px solid var(--cf-white);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   On-screen keypad — 2 rows of 6: 1-6, then 7 8 9 0 and CLEAR
+   (two columns wide). Hidden until KEYPAD is pressed.
+   ------------------------------------------------------------ */
+.cf-keypad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.2em;
+  align-self: stretch;
+  margin-top: 0.3em;
+  font-size: 0.9em;
+  font-family: var(--cf-font);
+}
+
+.cf-keypad[hidden] {
+  display: none;
+}
+
+.cf-keypad__key {
+  background: var(--cf-black);
+  color: var(--cf-white);
+  border: 1px solid var(--cf-white);
+  font-family: var(--cf-font);
+  font-size: inherit;
+  font-weight: bold;
+  line-height: 1.2;
+  padding: var(--cf-key-pad) 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cf-keypad__key--clear {
+  grid-column: span 2;
+  color: var(--cf-cyan);
+  border-color: var(--cf-cyan);
+}
+
+.cf-keypad__key:hover,
+.cf-keypad__key:focus {
+  background: var(--cf-white);
+  color: var(--cf-black);
+  outline: none;
+}
+
+.cf-keypad__key:focus-visible {
+  outline: 2px solid var(--cf-cyan);
+  outline-offset: 2px;
+}
+
+/* KEYPAD toggle — shown pressed while the keypad is open */
+#cf-keypad-toggle[aria-expanded="true"] {
+  background: var(--cf-yellow);
+  color: var(--cf-black);
+  border-color: var(--cf-yellow);
 }
 
 /* ------------------------------------------------------------

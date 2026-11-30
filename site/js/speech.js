@@ -35,6 +35,7 @@ const MONTHS = {
   MAY: 'May', JUN: 'June', JUL: 'July', AUG: 'August',
   SEP: 'September', OCT: 'October', NOV: 'November', DEC: 'December',
 };
+const MONTH_NAMES = Object.values(MONTHS);   // January ... December, in order
 const COMPASS = {
   N: 'north', NE: 'north east', E: 'east', SE: 'south east',
   S: 'south', SW: 'south west', W: 'west', NW: 'north west',
@@ -137,6 +138,18 @@ function normalizeLine(line, isFooter) {
     .replace(/(\d)\s?%/g, '$1 percent')
     .replace(/\s&\s/g, ' and ')
     .replace(/\s+--\s+/g, ', ');
+
+  // ISO dates: 2026-11-30 → "30 November 2026"
+  s = s.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (all, y, m, d) => {
+    const month = MONTH_NAMES[Number(m) - 1];
+    const day = Number(d);
+    return month && day >= 1 && day <= 31 ? `${day} ${month} ${y}` : all;
+  });
+
+  // Short words: Temp → temperature, Avg → average
+  s = s
+    .replace(/\b(?:TEMP|Temp|temp)\b/g, 'temperature')
+    .replace(/\b(?:AVG|Avg|avg)\b/g, 'average');
 
   // Comma numbers: 2,000 → "two thousand"
   s = s.replace(/\b\d{1,3}(?:,\d{3})+\b/g, n => numberToWords(Number(n.replace(/,/g, ''))));

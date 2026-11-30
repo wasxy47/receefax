@@ -253,6 +253,37 @@ export function init() {
   const indexBtn = document.getElementById('cf-index');
   if (indexBtn) indexBtn.addEventListener('click', () => { clearDigitBuffer(); loadPage(100); });
 
+  // Fastext colour buttons: each carries its target page in data-fastext
+  document.querySelectorAll('[data-fastext]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      clearDigitBuffer();
+      loadPage(Number(btn.dataset.fastext));
+    });
+  });
+
+  // On-screen keypad. Digits feed appendDigit(), the same path as the
+  // physical keyboard; CLEAR does what Escape does. "click" fires for
+  // mouse, touch and keyboard activation alike.
+  const keypadEl     = document.getElementById('cf-keypad');
+  const keypadToggle = document.getElementById('cf-keypad-toggle');
+  if (keypadEl && keypadToggle) {
+    keypadToggle.addEventListener('click', () => {
+      const open = keypadEl.hidden;           // hidden now → opening
+      keypadEl.hidden = !open;
+      keypadToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('cf-keypad-open', open);
+    });
+    keypadEl.addEventListener('click', e => {
+      const key = e.target.closest('[data-key]');
+      if (!key) return;
+      if (key.dataset.key === 'clear') {
+        clearDigitBuffer();
+      } else {
+        appendDigit(key.dataset.key);
+      }
+    });
+  }
+
   // Listen / stop button
   if (listenBtn) {
     listenBtn.addEventListener('click', () => {

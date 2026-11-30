@@ -114,7 +114,43 @@
                 aria-label="Read page aloud"
                 aria-pressed="false">&#9654; LISTEN</button>
 
+        <!-- On-screen keypad toggle -->
+        <button id="cf-keypad-toggle"
+                class="cf-controls__btn"
+                type="button"
+                aria-controls="cf-keypad"
+                aria-expanded="false">KEYPAD</button>
+
       </nav><!-- /.cf-controls -->
+
+      <!-- ── Fastext colour buttons ───────────────────────────── -->
+      <nav class="cf-fastext" aria-label="Section shortcuts">
+        <button class="cf-fastext__btn cf-fastext__btn--red" type="button"
+                data-fastext="200" aria-label="Red button: news, page 200">NEWS</button>
+        <button class="cf-fastext__btn cf-fastext__btn--green" type="button"
+                data-fastext="300" aria-label="Green button: sport, page 300">SPORT</button>
+        <button class="cf-fastext__btn cf-fastext__btn--yellow" type="button"
+                data-fastext="302" aria-label="Yellow button: weather, page 302">WEATHER</button>
+        <button class="cf-fastext__btn cf-fastext__btn--blue" type="button"
+                data-fastext="400" aria-label="Blue button: campus, page 400">CAMPUS</button>
+      </nav>
+
+      <!-- ── On-screen keypad (hidden until KEYPAD is pressed) ──── -->
+      <div id="cf-keypad" class="cf-keypad" role="group"
+           aria-label="Page number keypad" hidden>
+        <button class="cf-keypad__key" type="button" data-key="1">1</button>
+        <button class="cf-keypad__key" type="button" data-key="2">2</button>
+        <button class="cf-keypad__key" type="button" data-key="3">3</button>
+        <button class="cf-keypad__key" type="button" data-key="4">4</button>
+        <button class="cf-keypad__key" type="button" data-key="5">5</button>
+        <button class="cf-keypad__key" type="button" data-key="6">6</button>
+        <button class="cf-keypad__key" type="button" data-key="7">7</button>
+        <button class="cf-keypad__key" type="button" data-key="8">8</button>
+        <button class="cf-keypad__key" type="button" data-key="9">9</button>
+        <button class="cf-keypad__key" type="button" data-key="0">0</button>
+        <button class="cf-keypad__key cf-keypad__key--clear" type="button"
+                data-key="clear" aria-label="Clear page number">CLEAR</button>
+      </div>
 
       <!-- Offline badge — shown by CSS when body has .cf-is-offline -->
       <div class="cf-offline-strip" aria-live="polite" aria-atomic="true">
