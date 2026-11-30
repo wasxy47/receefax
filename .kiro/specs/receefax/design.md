@@ -21,18 +21,18 @@ service-worker cache.
 ┌────────────────────────────────────────────────────────────┐
 │  Build pipeline (Node.js, runs in CI or locally)           │
 │                                                            │
-│  RSS feeds ──► fetch-feeds.js ──► raw items                │
-│  Open-Meteo ──► fetch-weather.js ──► raw forecast          │
+│  RSS feeds  ──► ingest-news.js    ──► news + sport pages   │
+│  Open-Meteo ──► ingest-weather.js ──► P302, P303           │
 │                      │                                     │
 │                      ▼                                     │
-│              editor.js  (Groq free tier,                  │
+│              editor.js  (Groq free tier,                   │
 │              │           qwen/qwen3.8-27b)                 │
-│              ├─ rewrites to ≤38 chars/line                 │
+│              ├─ rewrites P201-P206 to ≤38 chars/line       │
 │              ├─ enforces mosaic palette                    │
 │              └─ outputs page JSON                          │
 │                      │                                     │
 │                      ▼                                     │
-│       site/data/pages/{NNN}.json  (static files)            │
+│       site/data/pages/{NNN}.json  (static files)           │
 └────────────────────────────────────────────────────────────┘
                        │
           deployed as static site
@@ -160,14 +160,19 @@ Install event pre-caches all assets listed in `site/cache-manifest.json` (genera
 
 ---
 
-## 8  Build pipeline (future work, not in scaffold)
+## 8  Build pipeline
 
 The pipeline runs outside the browser. No pipeline code is delivered to the client.
+These are the real commands in `package.json`:
 
 ```
-npm run fetch      # fetch-feeds.js + fetch-weather.js → data/raw/
-npm run edit:news  # editor.js → site/data/pages/ (news pages 201–206)
-npm run build      # generates cache-manifest.json, copies to dist/
+npm run ingest:news     # ingest-news.js → P200-P206, P300, P301, P304-P308
+npm run ingest:weather  # ingest-weather.js → P302, P303
+npm run ingest:all      # both ingest scripts, weather first
+npm run edit:news       # editor.js → site/data/pages/ (news pages 201–206)
+npm run audit:pages     # audit-pages.js, read-only checks on every page
+npm test                # Vitest property-based and unit tests
+npm start               # serves site/ locally on port 3000
 ```
 
 The editor uses the Groq Chat Completions API
@@ -214,10 +219,14 @@ receefax/
 │       ├── router.js
 │       ├── renderer.js
 │       └── speech.js
-├── src/
-│   ├── fetch-feeds.js         ← build pipeline (future)
-│   ├── fetch-weather.js       ← build pipeline (future)
-│   └── editor.js              ← AI editor (Groq, qwen/qwen3.8-27b)
+├── src/                       ← build pipeline only (not served)
+│   ├── ingest-news.js         ← BBC News + Sport RSS → P200s, P300s
+│   ├── ingest-weather.js      ← Open-Meteo → P302, P303
+│   ├── headers.js             ← mosaic art rows for P200, P300, P302
+│   ├── editor.js              ← AI editor (Groq, qwen/qwen3.8-27b)
+│   ├── audit-pages.js         ← read-only page auditor
+│   ├── mcp-server.js          ← MCP server (4 pipeline tools)
+│   └── gen-icons.js           ← generates the PWA icons
 └── tests/
     ├── pbt/                   ← property-based tests
     └── unit/                  ← unit tests

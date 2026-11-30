@@ -11,7 +11,7 @@
     { "text": "    █ █ █   █   █   █   █   █ █ █ █",     "fg": "yellow",    "bg": "blue" },
     { "text": "    █ █ ███ ███ ███ ███ █   █ █ █ █",     "fg": "yellow",    "bg": "blue" },
     { "text": " Teletext reborn for everyone",           "fg": "cyan",      "bg": "black" },
-    { "text": "",                                        "fg": "black",     "bg": "black" },
+    { "text": " TYPE A PAGE NUMBER TO OPEN A PAGE",      "fg": "yellow",    "bg": "black", "bold": true },
     { "text": " ─── PAGES ───────────────────────────",  "fg": "cyan",      "bg": "black" },
     { "text": " P200 National news  P201 Top story",     "fg": "white",     "bg": "black" },
     { "text": " P300 Sport          P302 Weather today", "fg": "white",     "bg": "black" },

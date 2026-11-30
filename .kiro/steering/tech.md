@@ -55,13 +55,16 @@ src/*.js              — build pipeline only, never served
 - Tests run with `npm test`
 - CI must pass all tests before deployment
 
-## Build outputs (future)
+## Pipeline commands
 
 ```
-npm run fetch   # writes data/raw/
-npm run edit    # same as edit:news: Groq rewrite of P201-P206
-npm run build   # assembles dist/, writes cache-manifest.json
-npm test        # runs all tests
+npm run ingest:news     # BBC News + Sport RSS → P200-P206, P300s
+npm run ingest:weather  # Open-Meteo → P302, P303
+npm run ingest:all      # both ingest scripts
+npm run edit:news       # Groq rewrite of P201-P206 (edit is an alias)
+npm run audit:pages     # read-only page audit
+npm test                # runs all tests
+npm start               # serves site/ on port 3000
 ```
 
 ## Security checklist
