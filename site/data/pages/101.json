@@ -23,7 +23,7 @@
     { "text": " After your first visit, all pages",      "fg": "white",     "bg": "black" },
     { "text": " work without the internet.",             "fg": "white",     "bg": "black" },
     { "text": " 1 ReCeefax page: about 3 KB.",           "fg": "cyan",      "bg": "black" },
-    { "text": " 1 news web page: about 2,000 KB.",       "fg": "cyan",      "bg": "black" },
+    { "text": " 1 web page: about 2,000 KB.",       "fg": "cyan",      "bg": "black" },
     { "text": " That is about 700 times less data.",     "fg": "cyan",      "bg": "black" },
     { "text": " Pages update when you are online.",      "fg": "white",     "bg": "black" },
     { "text": "",                                        "fg": "black",     "bg": "black" },

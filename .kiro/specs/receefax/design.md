@@ -181,7 +181,8 @@ the client. If the key is absent or the API call fails, the editor falls
 back to the existing rule-based text for that page and reports the
 failure without crashing.
 
-**Amendment (Day 2):** Provider changed from Google Gemini to Groq free tier.
+**Amendment (Day 2):** The editor provider is the Groq free tier
+(model `qwen/qwen3.8-27b`), called from `src/editor.js`.
 Rationale: higher free-tier rate limits and lower per-call latency.
 
 ---
@@ -216,7 +217,7 @@ receefax/
 ├── src/
 │   ├── fetch-feeds.js         ← build pipeline (future)
 │   ├── fetch-weather.js       ← build pipeline (future)
-│   └── gemini-editor.js       ← build pipeline (future)
+│   └── editor.js              ← AI editor (Groq, qwen/qwen3.8-27b)
 └── tests/
     ├── pbt/                   ← property-based tests
     └── unit/                  ← unit tests

@@ -42,7 +42,7 @@ receefax/
 ├── src/                        ← build pipeline only (not served)
 │   ├── fetch-feeds.js
 │   ├── fetch-weather.js
-│   └── gemini-editor.js
+│   └── editor.js               ← AI editor (Groq, qwen/qwen3.8-27b)
 │
 ├── tests/
 │   ├── pbt/                    ← property-based tests
