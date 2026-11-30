@@ -15,7 +15,7 @@
     "fetch": "node src/fetch-feeds.js && node src/fetch-weather.js",
     "edit:news": "node src/editor.js",
     "audit:pages": "node src/audit-pages.js",
-    "edit": "node src/gemini-editor.js",
+    "edit": "node src/editor.js",
     "build": "node src/build.js",
     "test": "vitest run",
     "test:watch": "vitest"

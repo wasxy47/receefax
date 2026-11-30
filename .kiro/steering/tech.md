@@ -11,7 +11,7 @@
 | Build pipeline | Node.js scripts (no bundler for client) |
 | Testing | Vitest + fast-check |
 | Deployment | Static hosting (GitHub Pages) |
-| AI editor | Google Gemini free tier (server/CI only) |
+| AI editor | Groq Chat Completions API, model `qwen/qwen3.8-27b`, via `src/editor.js` (local pipeline only, never in the browser) |
 | Weather | Open-Meteo (no API key) |
 | News | Free RSS/Atom feeds (no key) |
 
@@ -59,7 +59,7 @@ src/*.js              — build pipeline only, never served
 
 ```
 npm run fetch   # writes data/raw/
-npm run edit    # writes data/pages/
+npm run edit    # same as edit:news: Groq rewrite of P201-P206
 npm run build   # assembles dist/, writes cache-manifest.json
 npm test        # runs all tests
 ```
@@ -68,5 +68,7 @@ npm test        # runs all tests
 
 - CSP header: `default-src 'self'; connect-src api.open-meteo.com`
 - No secrets in git history
-- GEMINI_API_KEY in CI environment only
+- `GROQ_API_KEY` is read by `src/editor.js` from the environment
+  variable, or from a local git-ignored `.env` file. Never commit
+  it, log it, or put it in any client-side file.
 - RSS proxy (if needed) runs server-side, not in the browser
