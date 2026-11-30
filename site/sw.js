@@ -12,7 +12,7 @@
  * No external libraries. No ES module syntax (broadest SW support).
  */
 
-var CACHE_NAME = 'receefax-v5';
+var CACHE_NAME = 'receefax-v6';
 
 // All asset paths are relative to this script's location, so the site works
 // at the domain root and under a subpath such as /receefax/.
@@ -57,6 +57,8 @@ var PAGE_ASSETS = [
   './data/pages/403.json',
   './data/pages/404.json',
   './data/pages/500.json',
+  './data/pages/501.json',
+  './data/pages/502.json',
 ];
 
 var ALL_PRECACHE = SHELL_ASSETS.concat(PAGE_ASSETS);

@@ -1,0 +1,133 @@
+{
+  "page": 502,
+  "title": "RADIO TONIGHT",
+  "updated": "2026-11-30T12:04:37Z",
+  "rows": [
+    {
+      "text": " P502     RADIO TONIGHT     00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " SAMPLE LISTINGS -- NOT A REAL SCHEDULE ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── MUSIC STATION ───────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " 18:00 Drive Time   20:00 Jazz Night    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 22:00 Quiet Hours                      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── DRAMA STATION ───────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " 18:30 Short Story  19:15 The Mill      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 21:00 Mystery Hour 22:45 Poetry        ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── TALK STATION ────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " 18:00 Phone-In     19:00 Book Club     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 20:00 Science Talk 22:00 Late Debate   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── PICK OF THE NIGHT ───────────────  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": " 21:00  MYSTERY HOUR  Drama Station     ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": " A lighthouse keeper hears a voice      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " on the radio. Part 1 of 3.             ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Highlights: P500   TV: P501            ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Sample text. Not real broadcasts.      ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P501         P100         P100 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
+  ]
+}

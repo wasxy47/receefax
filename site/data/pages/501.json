@@ -1,0 +1,132 @@
+{
+  "page": 501,
+  "title": "TV TONIGHT",
+  "updated": "2026-11-30T12:04:37Z",
+  "rows": [
+    {
+      "text": " P501     TV TONIGHT        00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " SAMPLE LISTINGS -- NOT A REAL SCHEDULE ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── CHANNEL 1 ───────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " 18:00 News         18:30 Quiz Time     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 19:00 Soap Street  20:00 Coast         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 21:00 Late News    22:00 Talk Tonight  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " ─── CHANNEL 2 ───────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " 18:00 Cartoons     18:30 Cook It       ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 19:00 Nature Watch 20:00 Big Laughs    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 21:00 History Hour 22:30 Live Music    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " ─── FILM CHANNEL ────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " 18:00 The Lost Map 20:00 Night Train   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 22:00 Old Harbour  23:30 Short Films   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " All films have subtitles.              ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " ─── SPORT CHANNEL ───────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " 18:00 Sport News   18:30 Football      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 20:30 Tennis       22:00 Highlights    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " 23:00 Golf Review  23:30 Sport News    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Highlights: P500   Radio: P502         ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Sample text. Not real broadcasts.      ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P500         P100         P502 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
+  ]
+}

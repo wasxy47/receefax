@@ -1,32 +1,135 @@
 {
   "page": 500,
   "title": "ENTERTAINMENT",
-  "updated": "2025-07-23T00:00:00Z",
+  "updated": "2026-11-30T12:04:05Z",
   "rows": [
-    { "text": " P500     ENTERTAINMENT     00:00:00", "fg": "white",  "bg": "blue"  },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── WHAT'S ON ──────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " Entertainment content will load",   "fg": "white",  "bg": "black" },
-    { "text": " here when the RSS pipeline is",     "fg": "white",  "bg": "black" },
-    { "text": " active.",                           "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── TV PICKS ──────────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  20:00  BBC ONE   Drama",           "fg": "white",  "bg": "black" },
-    { "text": "  20:30  ITV      News",             "fg": "white",  "bg": "black" },
-    { "text": "  21:00  BBC TWO  Documentary",      "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ─── FILMS THIS WEEK ────────────── ", "fg": "cyan",   "bg": "black" },
-    { "text": "  Cinema listings load here.",       "fg": "white",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": "",                                                    "fg": "black",  "bg": "black" },
-    { "text": " ◄ P403         P100         P100 ►", "fg": "cyan",   "bg": "black" }
+    {
+      "text": " P500     ENTERTAINMENT     00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " SAMPLE LISTINGS -- NOT A REAL SCHEDULE ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": " ─── WHAT'S ON ───────────────────────  ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " P501  TV tonight, 18:00 to 23:30       ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " P502  Radio tonight                    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── TONIGHT'S HIGHLIGHTS ────────────  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": " 20:00  COAST  Channel 1                ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": " A storm cuts off a small seaside       ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " town. Part 2 of 6.                     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " 20:00  NIGHT TRAIN  Film Channel       ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": " A thriller on one long journey         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " through the mountains.                 ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " 21:00  MYSTERY HOUR  Drama Station     ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": " A new radio play in 3 parts.           ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Full TV guide: P501  Radio: P502       ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Sample text. Not real broadcasts.      ",
+      "fg": "magenta",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P403         P100         P501 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
   ]
 }

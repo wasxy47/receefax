@@ -62,7 +62,7 @@ never in client code. The browser only loads static files.
 | **MCP server** | `src/mcp-server.js` (`receefax`), with no dependencies and 4 tools: `ingest_weather`, `ingest_news`, `edit_news` and `audit_pages` |
 | **Hook** | `.kiro/hooks/audit-on-page-save.json` runs the page audit every time a page JSON file is saved |
 | **Power** | `.kiro/powers/teletext/` (`plugin.json`, `skills/teletext/SKILL.md`, and `POWER.md` for the legacy format) teaches any Kiro agent the grid, the 38-character rule, the colours, the block graphics, plain language and the checks |
-| **Property-based tests** | 8 files in `tests/pbt/` with 31 tests and 19,167 generated cases per run. They cover line length, page size, page numbers, palette, frame size, offline parity, word wrap and external references. Two unit test files in `tests/unit/` add 16 more tests, for 47 in total. |
+| **Property-based tests** | 8 files in `tests/pbt/` with 31 tests and 19,181 generated cases per run. They cover line length, page size, page numbers, palette, frame size, offline parity, word wrap and external references. Four unit test files in `tests/unit/` add 47 more tests (headers, renderer, router and speech), for 78 in total. |
 
 ## Pages
 
@@ -72,15 +72,17 @@ never in client code. The browser only loads static files.
 | 200 to 206 | National news index and top 6 stories |
 | 300 to 308 | Sport index and stories, weather today (302) and 3-day forecast (303) |
 | 400 to 403 | Campus index, notices, exam timetable, library and study spaces |
-| 500 | Entertainment |
+| 500 to 502 | Entertainment index, TV tonight and radio tonight |
 | 404 | Page not found |
 
-The current build has 24 pages, with an average page JSON size of
-2,949 bytes (2.88 KB). 2,000 KB divided by 2.88 KB is about 695,
+The current build has 26 pages, with an average page JSON size of
+2,973 bytes (2.90 KB). 2,000 KB divided by 2.90 KB is about 689,
 which rounds to "about 700 times less data".
 
 **Campus pages 400 to 403 are sample content for a fictional campus.
-They describe no real university.**
+They describe no real university.** **Entertainment pages 500 to 502
+are sample listings on made-up channels and stations. They are not
+real broadcast schedules.**
 
 ## Run it locally
 
