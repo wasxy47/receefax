@@ -12,7 +12,7 @@
  * No external libraries. No ES module syntax (broadest SW support).
  */
 
-var CACHE_NAME = 'receefax-v3';
+var CACHE_NAME = 'receefax-v4';
 
 // All asset paths are relative to this script's location, so the site works
 // at the domain root and under a subpath such as /receefax/.
