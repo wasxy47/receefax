@@ -23,7 +23,12 @@ const engine = {
   speak(u) { this.queue.push(u); },
   cancel() { this.cancels++; },
   resume() {},
-  getVoices() { return [{ name: 'Google UK English Female', lang: 'en-GB' }]; },
+  getVoices() {
+    return [
+      { name: 'Google UK English Female', lang: 'en-GB' },
+      { name: 'Microsoft Christopher Online (Natural) - English (United States)', lang: 'en-US' },
+    ];
+  },
   addEventListener() {},
 };
 class FakeUtterance { constructor(text) { this.text = text; } }
@@ -112,6 +117,13 @@ describe('speak() queue', () => {
     expect(speech.SPEECH_RATE).toBe(0.92);
     finishLast();
     expect(engine.queue.map(u => u.text)).toEqual(['Page 302 weather', 'Today']);
+  });
+
+  it('uses the fixed voice, with the language following that voice', () => {
+    speech.speak(PAGE_TEXT);
+    const u = engine.queue[0];
+    expect(u.voice.name).toBe('Microsoft Christopher Online (Natural) - English (United States)');
+    expect(u.lang).toBe('en-US');
   });
 
   it('speaks every chunk in order, then is no longer active', () => {

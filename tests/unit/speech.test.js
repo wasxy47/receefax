@@ -162,36 +162,81 @@ describe('normalizeForSpeech: committed pages', () => {
 describe('pickVoice', () => {
   const v = (name, lang, isDefault = false) => ({ name, lang, default: isDefault });
 
-  it('prefers a Google UK English voice', () => {
-    const voices = [
-      v('Microsoft Libby Online (Natural)', 'en-GB'),
-      v('Google US English', 'en-US'),
-      v('Google UK English Female', 'en-GB'),
-    ];
-    expect(pickVoice(voices).name).toBe('Google UK English Female');
+  // Real names, as Chrome and Edge report them on Windows
+  const GOOGLE_MALE   = v('Google UK English Male', 'en-GB');
+  const GOOGLE_FEMALE = v('Google UK English Female', 'en-GB');
+  const RYAN          = v('Microsoft Ryan Online (Natural) - English (United Kingdom)', 'en-GB');
+  const CHRISTOPHER   = v('Microsoft Christopher Online (Natural) - English (United States)', 'en-US');
+  const SONIA         = v('Microsoft Sonia Online (Natural) - English (United Kingdom)', 'en-GB');
+  const OTHER_MALE    = v('Acme Natural Male Voice', 'en-AU');
+  const name = list => pickVoice(list)?.name;
+
+  describe('fixed priority', () => {
+    it('1. picks "Google UK English Male" over everything else', () => {
+      expect(name([SONIA, CHRISTOPHER, RYAN, GOOGLE_FEMALE, OTHER_MALE, GOOGLE_MALE])).toBe(GOOGLE_MALE.name);
+    });
+
+    it('2. then Ryan Natural (en-GB male)', () => {
+      expect(name([SONIA, CHRISTOPHER, GOOGLE_FEMALE, OTHER_MALE, RYAN])).toBe(RYAN.name);
+    });
+
+    it('3. then Christopher Natural (en-US male), when only later voices exist', () => {
+      expect(name([SONIA, GOOGLE_FEMALE, OTHER_MALE, CHRISTOPHER])).toBe(CHRISTOPHER.name);
+    });
+
+    it('4. then any voice with both "Natural" and "Male" in its name', () => {
+      expect(name([SONIA, GOOGLE_FEMALE, OTHER_MALE])).toBe(OTHER_MALE.name);
+    });
+
+    it('does not treat "Female" as "Male"', () => {
+      expect(name([v('Acme Natural Female Voice', 'en-GB'), GOOGLE_FEMALE])).toBe(GOOGLE_FEMALE.name);
+    });
+
+    it('needs both words: Ryan without Natural is not step 2', () => {
+      expect(name([v('Ryan Classic', 'en-GB'), SONIA])).toBe(SONIA.name);
+    });
+
+    it('steps 2-4 use English voices only', () => {
+      expect(name([v('Microsoft Ryan Online (Natural) - Deutsch', 'de-DE'), GOOGLE_FEMALE])).toBe(GOOGLE_FEMALE.name);
+    });
+
+    it('5. with none of the four, falls back to the previous order', () => {
+      expect(name([SONIA, v('Google US English', 'en-US'), GOOGLE_FEMALE])).toBe(GOOGLE_FEMALE.name);
+    });
   });
 
-  it('then any Google English voice, then a Natural voice', () => {
-    expect(pickVoice([v('Natural X', 'en-GB'), v('Google US English', 'en-US')]).name)
-      .toBe('Google US English');
-    expect(pickVoice([v('Basic', 'en-GB'), v('Microsoft Sonia Online (Natural)', 'en-GB')]).name)
-      .toBe('Microsoft Sonia Online (Natural)');
-  });
+  describe('previous order (step 5)', () => {
+    it('prefers a Google UK English voice', () => {
+      const voices = [
+        v('Microsoft Libby Online (Natural)', 'en-GB'),
+        v('Google US English', 'en-US'),
+        v('Google UK English Female', 'en-GB'),
+      ];
+      expect(pickVoice(voices).name).toBe('Google UK English Female');
+    });
 
-  it('prefers British English within a tier', () => {
-    expect(pickVoice([
-      v('Microsoft William Online (Natural) - English (Australia)', 'en-AU'),
-      v('Microsoft Sonia Online (Natural) - English (United Kingdom)', 'en-GB'),
-    ]).lang).toBe('en-GB');
-  });
+    it('then any Google English voice, then a Natural voice', () => {
+      expect(pickVoice([v('Natural X', 'en-GB'), v('Google US English', 'en-US')]).name)
+        .toBe('Google US English');
+      expect(pickVoice([v('Basic', 'en-GB'), v('Microsoft Sonia Online (Natural)', 'en-GB')]).name)
+        .toBe('Microsoft Sonia Online (Natural)');
+    });
 
-  it('ignores non-English Google voices', () => {
-    expect(pickVoice([v('Google Deutsch', 'de-DE'), v('Default', 'en-US', true)]).name)
-      .toBe('Default');
-  });
+    it('prefers British English within a tier', () => {
+      expect(pickVoice([
+        v('Microsoft William Online (Natural) - English (Australia)', 'en-AU'),
+        v('Microsoft Sonia Online (Natural) - English (United Kingdom)', 'en-GB'),
+      ]).lang).toBe('en-GB');
+    });
 
-  it('falls back to the browser default, or null when no voices loaded', () => {
-    expect(pickVoice([v('A', 'fr-FR'), v('B', 'en-US', true)]).name).toBe('B');
-    expect(pickVoice([])).toBeNull();
+    it('ignores non-English Google voices', () => {
+      expect(pickVoice([v('Google Deutsch', 'de-DE'), v('Default', 'en-US', true)]).name)
+        .toBe('Default');
+    });
+
+    it('falls back to the browser default, or null when no voices loaded', () => {
+      expect(pickVoice([v('A', 'fr-FR'), v('B', 'en-US', true)]).name).toBe('B');
+      expect(pickVoice([])).toBeNull();
+    });
   });
 });

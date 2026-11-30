@@ -211,24 +211,34 @@ export function normalizeForSpeech(text) {
 // ── Voice choice ─────────────────────────────────────────────
 
 /**
- * Pick the best English voice. Preference order:
- *   1. a Google UK English voice
- *   2. any Google English voice
- *   3. any English voice with "Natural" in its name
- *   4. the browser default voice
- * Within tiers 2 and 3, en-GB voices win over other English voices.
- * Returns null when no voices are known yet.
+ * Pick the read-aloud voice. The developer has fixed this choice for
+ * all users; there is no setting. Priority:
+ *   1. the voice named exactly "Google UK English Male"
+ *   2. Microsoft's en-GB natural male: name contains "Ryan" and "Natural"
+ *   3. Microsoft's en-US natural male: name contains "Christopher" and "Natural"
+ *   4. any voice whose name contains both "Natural" and "Male"
+ *      ("Male" as a whole word, so "Female" does not match)
+ *   5. the previous automatic order: a Google UK English voice, any
+ *      Google English voice, any English "Natural" voice (en-GB first
+ *      within these), then the browser default
+ * Steps 2-5 consider English voices only, so a non-English voice never
+ * reads the English pages. Returns null when no voices are known yet.
  *
  * @param {SpeechSynthesisVoice[]} voices
  * @returns {SpeechSynthesisVoice|null}
  */
 export function pickVoice(voices) {
   const list = Array.from(voices ?? []);
-  // Within each tier, British English voices come first (the old en-GB default)
+  const named = (v, ...words) => words.every(w => new RegExp(`\\b${w}\\b`, 'i').test(v.name ?? ''));
+  // British English first within each tier (the old en-GB default)
   const english = list
     .filter(v => /^en([-_]|$)/i.test(v.lang ?? ''))
     .sort((a, b) => Number(/^en[-_]GB$/i.test(b.lang)) - Number(/^en[-_]GB$/i.test(a.lang)));
-  return english.find(v => /google uk english/i.test(v.name))
+  return list.find(v => v.name === 'Google UK English Male')
+      ?? english.find(v => named(v, 'Ryan', 'Natural'))
+      ?? english.find(v => named(v, 'Christopher', 'Natural'))
+      ?? english.find(v => named(v, 'Natural', 'Male'))
+      ?? english.find(v => /google uk english/i.test(v.name))
       ?? english.find(v => /google/i.test(v.name))
       ?? english.find(v => /natural/i.test(v.name))
       ?? list.find(v => v.default)
