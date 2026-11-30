@@ -1,0 +1,138 @@
+{
+  "page": 600,
+  "title": "TELETEXT QUIZ",
+  "updated": "2026-11-30T13:15:07Z",
+  "rows": [
+    {
+      "text": " P600     TELETEXT QUIZ     00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Tap the page or press R for answers.   ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " 1. Which planet is closest to the Sun? ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "    A Venus   B Mercury   C Mars        ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "    ANSWER: B, Mercury                  ",
+      "fg": "green",
+      "bg": "black",
+      "conceal": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " 2. How many days are in a leap year?   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "    A 364   B 365   C 366               ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "    ANSWER: C, 366 days                 ",
+      "fg": "green",
+      "bg": "black",
+      "conceal": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " 3. What is the largest ocean on Earth? ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "    A Pacific   B Atlantic   C Indian   ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "    ANSWER: A, the Pacific              ",
+      "fg": "green",
+      "bg": "black",
+      "conceal": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " 4. How many sides does a hexagon have? ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "    A 5   B 6   C 8                     ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "    ANSWER: B, 6 sides                  ",
+      "fg": "green",
+      "bg": "black",
+      "conceal": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " 5. Where are the pyramids of Giza?     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "    A Egypt   B Mexico   C Peru         ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "    ANSWER: A, Egypt                    ",
+      "fg": "green",
+      "bg": "black",
+      "conceal": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P502         P100         P100 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
+  ]
+}

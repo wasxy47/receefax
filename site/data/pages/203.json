@@ -1,7 +1,7 @@
 {
   "page": 203,
   "title": "NEWS",
-  "updated": "2026-11-30T09:19:20.264Z",
+  "updated": "2026-11-30T13:15:28.391Z",
   "rows": [
     {
       "text": "  P203 NEWS                             ",
@@ -24,7 +24,7 @@
       "bg": "black"
     },
     {
-      "text": "  'Once-in-a-generation' curriculum...  ",
+      "text": "  Observer editor-in-chief defends...   ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -40,37 +40,37 @@
       "bg": "black"
     },
     {
-      "text": "   Andy Burnham is the Prime Minister.  ",
+      "text": "   Observer boss James Harding spoke    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He talks about schools in England.   ",
+      "text": "   out.                                 ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He says the system is unfair.        ",
+      "text": "   He defended the recent interview.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It is built for some people.         ",
+      "text": "   He also defended the podcast.        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It does not work for everyone.       ",
+      "text": "   He said it is not a rehab exercise.  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He calls this a big problem.         ",
+      "text": "   He rejected the criticism.           ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He wants to fix the curriculum.      ",
+      "text": "   He stood by the decision.            ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,9 +115,10 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -129,5 +130,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:16.888Z"
+  }
 }

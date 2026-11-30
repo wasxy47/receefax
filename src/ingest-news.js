@@ -23,6 +23,10 @@ import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { newsIndexHeader, sportIndexHeader } from './headers.js';
+import { stampSource, placeProvenance } from './provenance.js';
+
+// Name shown on the provenance line of every page this script writes
+const SOURCE_NAME = 'BBC';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PAGES_DIR = join(__dirname, '..', 'site', 'data', 'pages');
@@ -489,12 +493,22 @@ function validate(page) {
  * If the page already exists and writing would produce zero rows,
  * the existing file is preserved.
  *
+ * Every page is stamped with the source and fetch time, and gets its
+ * provenance line on row 22 (see provenance.js).
+ *
  * @param {object} page
  * @param {string} filePath
+ * @param {Date}   fetched — when the feed behind this page was fetched
  */
-function writePage(page, filePath) {
+function writePage(page, filePath, fetched) {
   if (!page.rows || page.rows.length === 0) {
     console.warn(`  SKIP ${filePath} — no rows generated, keeping existing file.`);
+    return;
+  }
+  try {
+    placeProvenance(stampSource(page, SOURCE_NAME, fetched));
+  } catch (err) {
+    console.error(`  ABORT ${filePath} — ${err.message}, keeping existing file.`);
     return;
   }
   const violations = validate(page);
@@ -536,8 +550,10 @@ async function main() {
   // ── NEWS ────────────────────────────────────────────────────
   console.log('\nFetching BBC News RSS...');
   let newsItems = [];
+  let newsFetched = null;
   try {
     const xml  = await fetchFeed(FEEDS.news);
+    newsFetched = new Date();
     newsItems  = parseRss(xml);
     console.log(`  Parsed ${newsItems.length} news items.`);
   } catch (err) {
@@ -556,7 +572,7 @@ async function main() {
     });
 
     // P200 index
-    writePage(buildNewsIndex(top6), join(PAGES_DIR, '200.json'));
+    writePage(buildNewsIndex(top6), join(PAGES_DIR, '200.json'), newsFetched);
 
     // P201–P206 story pages
     top6.forEach((item, i) => {
@@ -565,7 +581,8 @@ async function main() {
       const nextPage = i === 5 ? 300 : 202 + i;
       writePage(
         buildStoryPage(item, pageNum, prevPage, nextPage),
-        join(PAGES_DIR, `${pageNum}.json`)
+        join(PAGES_DIR, `${pageNum}.json`),
+        newsFetched
       );
     });
   }
@@ -573,8 +590,10 @@ async function main() {
   // ── SPORT ───────────────────────────────────────────────────
   console.log('\nFetching BBC Sport RSS...');
   let sportItems = [];
+  let sportFetched = null;
   try {
     const xml   = await fetchFeed(FEEDS.sport);
+    sportFetched = new Date();
     sportItems  = parseRss(xml);
     console.log(`  Parsed ${sportItems.length} sport items.`);
   } catch (err) {
@@ -597,7 +616,7 @@ async function main() {
     });
 
     // P300 index
-    writePage(buildSportIndex(top6, sportPageNums), join(PAGES_DIR, '300.json'));
+    writePage(buildSportIndex(top6, sportPageNums), join(PAGES_DIR, '300.json'), sportFetched);
 
     // Sport story pages
     top6.forEach((item, i) => {
@@ -606,7 +625,8 @@ async function main() {
       const nextPage = i === 5 ? 400 : sportPageNums[i + 1];
       writePage(
         buildSportStoryPage(item, pageNum, prevPage, nextPage),
-        join(PAGES_DIR, `${pageNum}.json`)
+        join(PAGES_DIR, `${pageNum}.json`),
+        sportFetched
       );
     });
   }

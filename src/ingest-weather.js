@@ -1,6 +1,10 @@
 /**
  * ingest-weather.js — fetch Karachi weather from Open-Meteo
- * and write site/data/pages/302.json (today) and 303.json (3-day).
+ * and write site/data/pages/302.json (today) and 303.json (3-day),
+ * then fetch current weather for 6 world cities, each in its own
+ * timezone, and write 310.json (world weather). Every page is stamped
+ * with its source and fetch time (see provenance.js). If the world
+ * fetch fails, 302 and 303 are still written and 310 is left as is.
  *
  * No API key required. No secrets. Node >= 20 (native fetch).
  *
@@ -14,6 +18,10 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { weatherHeader } from './headers.js';
+import { stampSource, placeProvenance } from './provenance.js';
+
+// Name shown on the provenance line of every page this script writes
+const SOURCE_NAME = 'Open-Meteo';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PAGES_DIR = join(__dirname, '..', 'site', 'data', 'pages');
@@ -257,10 +265,11 @@ function build302(data) {
     row(`  Avg ${evTemp}C. Rain chance ${evRain}%.`, 'white'),
   ];
 
+  // Rows 20-23. Row 22 is filled by placeProvenance() in main().
   const bottom = [
-    row(' Weather: Open-Meteo (open-meteo.com)', 'white'),
-    row(` Updated: ${nowStamp().slice(0, 16).replace('T', ' ')} UTC`, 'white'),
     row(' For 3-day forecast see P303', 'cyan'),
+    row(' World weather now: P310', 'cyan'),
+    blankRow(),
     blankRow(),
   ];
 
@@ -344,14 +353,13 @@ function build303(data) {
     row(`  Karachi. Source: Open-Meteo.`, 'white'),
     // 20: blank
     blankRow(),
-    // 21: blank
-    blankRow(),
-    // 22: updated
-    row(` Updated: ${nowStamp().slice(0, 16).replace('T', ' ')} UTC`, 'white'),
-    // 23: today link
+    // 21: today link
     row(' For today in detail see P302', 'cyan'),
+    // 22: provenance line (placeProvenance in main), 23: blank
+    blankRow(),
+    blankRow(),
     // 24: footer
-    row('◄ P302         P100         P400 ►', 'cyan'),
+    row('◄ P302         P100         P310 ►', 'cyan'),
   ];
 
   return {
@@ -362,16 +370,122 @@ function build303(data) {
   };
 }
 
+// ── World weather (page 310) ─────────────────────────────────
+// Each city is fetched with its own timezone, so current.time is the
+// city's local time of the reading.
+const CITIES = [
+  { name: 'Karachi',  lat: 24.8608, lon:   67.0011, tz: 'Asia/Karachi' },
+  { name: 'Seattle',  lat: 47.6062, lon: -122.3321, tz: 'America/Los_Angeles' },
+  { name: 'London',   lat: 51.5072, lon:   -0.1276, tz: 'Europe/London' },
+  { name: 'New York', lat: 40.7128, lon:  -74.0060, tz: 'America/New_York' },
+  { name: 'Dubai',    lat: 25.2048, lon:   55.2708, tz: 'Asia/Dubai' },
+  { name: 'Tokyo',    lat: 35.6762, lon:  139.6503, tz: 'Asia/Tokyo' },
+];
+
+function cityUrl(c) {
+  return `https://api.open-meteo.com/v1/forecast` +
+    `?latitude=${c.lat}&longitude=${c.lon}` +
+    `&current=temperature_2m,weather_code` +
+    `&timezone=${encodeURIComponent(c.tz)}`;
+}
+
+/** Short condition (13 chars or fewer) for the P310 table. */
+function shortDesc(code) {
+  if (code === 0) return 'Clear';
+  if (code === 1) return 'Mainly clear';
+  if (code === 2) return 'Some cloud';
+  if (code === 3) return 'Cloudy';
+  if (code === 45 || code === 48) return 'Fog';
+  if (code >= 51 && code <= 57) return 'Drizzle';
+  if (code >= 61 && code <= 67) return 'Rain';
+  if (code >= 71 && code <= 77) return 'Snow';
+  if (code >= 80 && code <= 82) return 'Showers';
+  if (code === 85 || code === 86) return 'Snow showers';
+  if (code >= 95) return 'Thunderstorm';
+  return 'Unknown';
+}
+
+async function fetchWorld() {
+  return Promise.all(CITIES.map(async c => {
+    const res = await fetch(cityUrl(c));
+    if (!res.ok) throw new Error(`${c.name}: HTTP ${res.status}`);
+    const json = await res.json();
+    const cur = json.current;
+    if (!cur || typeof cur.time !== 'string' || typeof cur.temperature_2m !== 'number') {
+      throw new Error(`${c.name}: unexpected response`);
+    }
+    return {
+      name: c.name,
+      local: cur.time.slice(11, 16),            // "2026-11-30T14:15" → "14:15"
+      temp: Math.round(cur.temperature_2m),
+      cond: shortDesc(cur.weather_code),
+    };
+  }));
+}
+
+// ── Build 310.json (world weather) ───────────────────────────
+function build310(cities) {
+  console.log('\n── 310.json (WORLD WEATHER) ──────────────');
+  cities.forEach(c => console.log(`  ${c.name.padEnd(9)} ${c.local}  ${c.temp}C  ${c.cond}`));
+
+  // CITY (10) + TIME (7) + TEMP (6) + WEATHER (up to 13) = 36 chars
+  const line = (a, b, c, d) => `${a.padEnd(10)}${b.padEnd(7)}${c.padEnd(6)}${d}`;
+  const cityRows = [];
+  cities.forEach((c, i) => {
+    if (i > 0) cityRows.push(blankRow());
+    cityRows.push(row(line(c.name, c.local, `${c.temp}C`, c.cond), 'white'));
+  });
+
+  const rows = [
+    { text: col(' P310     WORLD WEATHER     00:00:00', 40), fg: 'white', bg: 'blue' },
+    blankRow(),
+    divider('WORLD WEATHER NOW', 'cyan'),
+    blankRow(),
+    row(line('CITY', 'TIME', 'TEMP', 'WEATHER'), 'yellow', 'black', true),
+    blankRow(),
+    ...cityRows,                                     // rows 6-16
+    blankRow(),
+    row('Times are local, at the last update.', 'white'),
+    row('Temperatures are in Celsius.', 'white'),
+    blankRow(),
+    row('Karachi in detail: P302', 'cyan'),
+    blankRow(),                                      // 22: provenance line
+    blankRow(),                                      // 23
+    row('◄ P303         P100         P400 ►', 'cyan'),
+  ];
+  if (rows.length !== 25) throw new Error(`P310 has ${rows.length} rows, expected 25`);
+
+  return { page: 310, title: 'WORLD WEATHER', updated: nowStamp(), rows };
+}
+
+/** Validate the 38-char rule and write a page. Returns false on failure. */
+function writeChecked(page) {
+  for (const r of page.rows) {
+    if (r.text.length > 40 || r.text.slice(1, 39).trimEnd().length > 38) {
+      console.error(`ABORT P${page.page}: row over 38 chars: "${r.text}"`);
+      return false;
+    }
+  }
+  const json = JSON.stringify(page, null, 2) + '\n';
+  const path = join(PAGES_DIR, `${page.page}.json`);
+  writeFileSync(path, json);
+  console.log(`Wrote ${path} (${json.length} bytes)`);
+  if (json.length > 10240) console.warn(`WARN: P${page.page} exceeds the 10 KB size budget.`);
+  return true;
+}
+
 // ── Main ──────────────────────────────────────────────────────
 async function main() {
   console.log('Fetching Karachi weather from Open-Meteo...');
   console.log(`URL: ${API_URL}\n`);
 
   let data;
+  let fetched;
   try {
     const res = await fetch(API_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
     data = await res.json();
+    fetched = new Date();
   } catch (err) {
     console.error('Fetch failed:', err.message);
     process.exit(1);
@@ -379,38 +493,24 @@ async function main() {
 
   mkdirSync(PAGES_DIR, { recursive: true });
 
-  const page302 = build302(data);
-  const page303 = build303(data);
+  // Today and 3-day pages: stamp the source and fetch time, then the
+  // provenance line goes on row 22 of each.
+  const page302 = placeProvenance(stampSource(build302(data), SOURCE_NAME, fetched));
+  const page303 = placeProvenance(stampSource(build303(data), SOURCE_NAME, fetched));
+  console.log('');
+  if (!writeChecked(page302) || !writeChecked(page303)) process.exit(1);
 
-  // Validate 38-char rule before writing
-  let violations = 0;
-  for (const page of [page302, page303]) {
-    for (const r of page.rows) {
-      // text is 40 chars total; content in cols 1-38
-      const content = r.text.slice(1, 39);
-      if (content.length > 38) {
-        console.warn(`WARN: row exceeds 38 chars in P${page.page}: "${r.text}"`);
-        violations++;
-      }
-    }
-  }
-  if (violations > 0) {
-    console.error(`\n${violations} line(s) exceeded 38 chars. Aborting.`);
-    process.exit(1);
-  }
-
-  const path302 = join(PAGES_DIR, '302.json');
-  const path303 = join(PAGES_DIR, '303.json');
-  writeFileSync(path302, JSON.stringify(page302, null, 2) + '\n');
-  writeFileSync(path303, JSON.stringify(page303, null, 2) + '\n');
-
-  const size302 = JSON.stringify(page302).length;
-  const size303 = JSON.stringify(page303).length;
-  console.log(`\nWrote ${path302} (${size302} bytes)`);
-  console.log(`Wrote ${path303} (${size303} bytes)`);
-
-  if (size302 > 10240 || size303 > 10240) {
-    console.warn('WARN: a page exceeds the 10 KB size budget.');
+  // World weather: a failure here leaves the existing P310 untouched
+  console.log('\nFetching world weather from Open-Meteo...');
+  try {
+    const cities = await fetchWorld();
+    const page310 = placeProvenance(stampSource(build310(cities), SOURCE_NAME, new Date()));
+    console.log('');
+    if (!writeChecked(page310)) process.exitCode = 1;
+  } catch (err) {
+    console.error(`World weather fetch failed: ${err.message}`);
+    console.error('Existing P310 left unchanged.');
+    process.exitCode = 1;
   }
 
   console.log('\nDone.');

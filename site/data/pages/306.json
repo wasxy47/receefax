@@ -1,7 +1,7 @@
 {
   "page": 306,
   "title": "SPORT",
-  "updated": "2026-11-30T09:19:12.932Z",
+  "updated": "2026-11-30T13:15:17.061Z",
   "rows": [
     {
       "text": "  P306 SPORT                            ",
@@ -24,7 +24,7 @@
       "bg": "black"
     },
     {
-      "text": "  Trio shortlisted for Young Sports...  ",
+      "text": "  Jordie Barrett named world player...  ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -40,22 +40,17 @@
       "bg": "black"
     },
     {
-      "text": "   Erin Boothman                        ",
+      "text": "   New Zealand centre Jordie Barrett    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Mia Brookes and Filip Nowacki are    ",
+      "text": "   is named World Rugby's men's 15s     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   shortlisted for BBC Young Sports     ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   Personality of the Year.             ",
+      "text": "   player of the year.                  ",
       "fg": "white",
       "bg": "black"
     },
@@ -118,6 +113,12 @@
       "text": "                                        ",
       "fg": "black",
       "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -129,5 +130,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:17.054Z"
+  }
 }

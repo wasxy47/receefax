@@ -1,7 +1,7 @@
 {
   "page": 206,
   "title": "NEWS",
-  "updated": "2026-11-30T09:19:29.995Z",
+  "updated": "2026-11-30T13:15:38.052Z",
   "rows": [
     {
       "text": "  P206 NEWS                             ",
@@ -51,47 +51,42 @@
       "bg": "black"
     },
     {
-      "text": "   They dispute key calls in the draw.  ",
+      "text": "   It covers key calls in the draw.     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The match ended in a tie at          ",
+      "text": "   The match was played at Arsenal.     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Arsenal.                             ",
+      "text": "   Fans ask if the club is right.       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Fans question the referee's          ",
+      "text": "   The game ended in a tie.             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   choices.                             ",
+      "text": "   City feels the decisions were        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Was it a clear handball?             ",
+      "text": "   wrong.                               ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Did a foul go unpunished?            ",
+      "text": "   They will speak to the league.       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Was there a hair pull?               ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   City seeks a review of the game.     ",
+      "text": "   The issue involves several moments.  ",
       "fg": "white",
       "bg": "black"
     },
@@ -119,6 +114,12 @@
       "text": "                                        ",
       "fg": "black",
       "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -130,5 +131,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:16.888Z"
+  }
 }

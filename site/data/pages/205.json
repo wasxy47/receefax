@@ -1,7 +1,7 @@
 {
   "page": 205,
   "title": "NEWS",
-  "updated": "2026-11-30T09:19:26.746Z",
+  "updated": "2026-11-30T13:15:34.826Z",
   "rows": [
     {
       "text": "  P205 NEWS                             ",
@@ -24,7 +24,7 @@
       "bg": "black"
     },
     {
-      "text": "  Huw Edwards documentary does him...   ",
+      "text": "  BBC Sound of 2027: Meet your new...   ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -40,52 +40,57 @@
       "bg": "black"
     },
     {
-      "text": "   Katie Razzall is the BBC media       ",
+      "text": "   BBC Sound of 2027 picks new stars.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   editor.                              ",
+      "text": "   The list shows who will rise next    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   She questions the public interest.   ",
+      "text": "   year.                                ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The topic is a new documentary.      ",
+      "text": "   These musicians may become famous    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It is about the disgraced former     ",
+      "text": "   soon.                                ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   presenter.                           ",
+      "text": "   They have 12 months to prove their   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The presenter is Huw Edwards.        ",
+      "text": "   worth.                               ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Razzall asks why people care.        ",
+      "text": "   Watch for these names in the news.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   She doubts the story matters.        ",
+      "text": "   The annual award highlights rising   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The BBC is involved in the debate.   ",
+      "text": "   talent.                              ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   New faces join the music scene now.  ",
       "fg": "white",
       "bg": "black"
     },
@@ -110,14 +115,10 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -129,5 +130,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:16.888Z"
+  }
 }

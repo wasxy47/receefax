@@ -1,7 +1,7 @@
 {
   "page": 204,
   "title": "NEWS",
-  "updated": "2026-11-30T09:19:23.487Z",
+  "updated": "2026-11-30T13:15:31.599Z",
   "rows": [
     {
       "text": "  P204 NEWS                             ",
@@ -51,17 +51,12 @@
       "bg": "black"
     },
     {
-      "text": "   It is a rare move by the             ",
+      "text": "   It is a rare move by the MP.         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Chancellor.                          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   He acts before a big price rise.     ",
+      "text": "   He acted before a big price rise.    ",
       "fg": "white",
       "bg": "black"
     },
@@ -71,22 +66,17 @@
       "bg": "black"
     },
     {
-      "text": "   Households will feel the change.     ",
+      "text": "   Households will face higher costs.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He wants to warn people now.         ",
+      "text": "   The change is set to be              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The increase is substantial.         ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   Families need to prepare.            ",
+      "text": "   substantial.                         ",
       "fg": "white",
       "bg": "black"
     },
@@ -119,6 +109,17 @@
       "text": "                                        ",
       "fg": "black",
       "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -130,5 +131,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:16.888Z"
+  }
 }

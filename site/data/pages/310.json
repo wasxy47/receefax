@@ -1,0 +1,138 @@
+{
+  "page": 310,
+  "title": "WORLD WEATHER",
+  "updated": "2026-11-30T13:15:16.149Z",
+  "rows": [
+    {
+      "text": " P310     WORLD WEATHER     00:00:00    ",
+      "fg": "white",
+      "bg": "blue"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── WORLD WEATHER NOW ──────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " CITY      TIME   TEMP  WEATHER         ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Karachi   18:15  27C   Clear           ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Seattle   05:15  7C    Cloudy          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " London    13:15  13C   Cloudy          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " New York  08:15  12C   Cloudy          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Dubai     17:15  28C   Clear           ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Tokyo     22:15  7C    Clear           ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Times are local, at the last update.   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": " Temperatures are in Celsius.           ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Karachi in detail: P302                ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Source: Open-Meteo, updated 13:15 UTC  ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P303         P100         P400 ►     ",
+      "fg": "cyan",
+      "bg": "black"
+    }
+  ],
+  "source": {
+    "name": "Open-Meteo",
+    "fetched": "2026-11-30T13:15:16.149Z"
+  }
+}

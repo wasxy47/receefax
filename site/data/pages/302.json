@@ -1,7 +1,7 @@
 {
   "page": 302,
   "title": "WEATHER",
-  "updated": "2026-11-30T09:19:11.994Z",
+  "updated": "2026-11-30T13:15:15.725Z",
   "rows": [
     {
       "text": " P302     WEATHER           00:00:00    ",
@@ -50,17 +50,17 @@
       "bold": true
     },
     {
-      "text": "   Clear sky. Feels 28C.                ",
+      "text": "   Clear sky. Feels 25C.                ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   TEMP: 31C   HIGH: 31C  LOW: 21C      ",
+      "text": "   TEMP: 28C   HIGH: 31C  LOW: 21C      ",
       "fg": "yellow",
       "bg": "black"
     },
     {
-      "text": "   WIND: NE 12 km/h                     ",
+      "text": "   WIND: NE 11 km/h                     ",
       "fg": "white",
       "bg": "black"
     },
@@ -105,19 +105,20 @@
       "bg": "black"
     },
     {
-      "text": "  Weather: Open-Meteo (open-meteo.com)  ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "  Updated: 2026-11-30 09:19 UTC         ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
       "text": "  For 3-day forecast see P303           ",
       "fg": "cyan",
       "bg": "black"
+    },
+    {
+      "text": "  World weather now: P310               ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": " Source: Open-Meteo, updated 13:15 UTC  ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -129,5 +130,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "Open-Meteo",
+    "fetched": "2026-11-30T13:15:15.579Z"
+  }
 }

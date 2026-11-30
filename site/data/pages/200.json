@@ -1,7 +1,7 @@
 {
   "page": 200,
   "title": "NATIONAL NEWS",
-  "updated": "2026-11-30T09:19:12.730Z",
+  "updated": "2026-11-30T13:15:16.894Z",
   "rows": [
     {
       "text": "  P200 NATIONAL NEWS                    ",
@@ -59,12 +59,12 @@
       "bg": "black"
     },
     {
-      "text": " P202  Hospital whistleblowers say...   ",
+      "text": " P202  I saved my own grandchild fro... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P203  'Once-in-a-generation' curric... ",
+      "text": " P203  Observer editor-in-chief defe... ",
       "fg": "white",
       "bg": "black"
     },
@@ -74,7 +74,7 @@
       "bg": "black"
     },
     {
-      "text": " P205  Huw Edwards documentary does ... ",
+      "text": " P205  BBC Sound of 2027: Meet your ... ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,9 +114,10 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -128,5 +129,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:16.888Z"
+  }
 }

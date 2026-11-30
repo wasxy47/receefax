@@ -59,7 +59,7 @@ src/*.js              — build pipeline only, never served
 
 ```
 npm run ingest:news     # BBC News + Sport RSS → P200-P206, P300s
-npm run ingest:weather  # Open-Meteo → P302, P303
+npm run ingest:weather  # Open-Meteo → P302, P303, P310
 npm run ingest:all      # both ingest scripts
 npm run edit:news       # Groq rewrite of P201-P206 (edit is an alias)
 npm run audit:pages     # read-only page audit

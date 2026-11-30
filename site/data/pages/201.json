@@ -1,7 +1,7 @@
 {
   "page": 201,
   "title": "NEWS",
-  "updated": "2026-11-30T09:19:13.845Z",
+  "updated": "2026-11-30T13:15:22.014Z",
   "rows": [
     {
       "text": "  P201 NEWS                             ",
@@ -45,47 +45,47 @@
       "bg": "black"
     },
     {
-      "text": "   close to a coalition deal.           ",
+      "text": "   close.                               ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The two parties could hold a         ",
+      "text": "   They may form a coalition.           ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   majority of seats.                   ",
+      "text": "   This would give them a majority.     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   This would let them form a           ",
+      "text": "   The far-right Vox party is key.      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   government.                          ",
+      "text": "   They are eyeing power in Spain.      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Vox is a far-right group.            ",
+      "text": "   A deal could change the government.  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The People's Party is centre-right.  ",
+      "text": "   Both parties are moving forward.     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They are talking about working       ",
+      "text": "   The next step is a formal            ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   together.                            ",
+      "text": "   agreement.                           ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,9 +115,10 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -129,5 +130,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:16.888Z"
+  }
 }

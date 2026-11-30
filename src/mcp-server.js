@@ -26,7 +26,7 @@ const ROOT = join(__dirname, '..');
 const TOOLS = [
   {
     name: 'ingest_weather',
-    description: 'Fetch the latest weather data from Open-Meteo and write pages 302–303.',
+    description: 'Fetch the latest weather data from Open-Meteo and write pages 302, 303 and 310.',
     inputSchema: {
       type: 'object',
       properties: {},

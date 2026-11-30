@@ -18,7 +18,8 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
+import { PROVENANCE_ROW, placeProvenance } from './provenance.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT      = join(__dirname, '..');
@@ -105,8 +106,12 @@ function parseEnvFile(filePath) {
 }
 
 // ── Load API key ──────────────────────────────────────────────
-const envVars   = parseEnvFile(join(ROOT, '.env'));
-const GROQ_KEY  = envVars['GROQ_API_KEY'] || process.env['GROQ_API_KEY'] || '';
+// Read only when the editor runs (in main), never at import time, so
+// tests that import rebuildPage() never touch the key.
+function loadGroqKey() {
+  const envVars = parseEnvFile(join(ROOT, '.env'));
+  return envVars['GROQ_API_KEY'] || process.env['GROQ_API_KEY'] || '';
+}
 
 // ── Groq API call ─────────────────────────────────────────────
 /**
@@ -291,23 +296,26 @@ function validateLines(lines, mustKeep) {
  * Take an existing page JSON and replace its white body rows with
  * new AI-generated lines (indented 2 chars, padded to 40 total).
  *
- * Everything else (header, divider, headline, date, footer) is kept
- * exactly as-is.
+ * Everything else (header, divider, headline, date) is kept as-is.
+ * The tail — the provenance line on row 22 (when the page has a source
+ * stamp), the blank row 23 and the footer — is fixed: body lines are
+ * trimmed or padded to fit above it, so the tail is never cut. The
+ * provenance line is rebuilt from page.source, which the editor keeps
+ * unchanged: the data still comes from the same fetch.
  *
  * @param {object} originalPage
  * @param {string[]} newBodyLines
  * @returns {object}  — new page JSON
  */
-function rebuildPage(originalPage, newBodyLines) {
+export function rebuildPage(originalPage, newBodyLines) {
   // Deep-clone the page
   const page = JSON.parse(JSON.stringify(originalPage));
   page.updated = new Date().toISOString();
 
-  // Identify the index range of white body rows
-  // These are rows with fg=white that are not the header (bg=blue) or footer
+  // Body rows: white text, not the header (bg=blue), not the provenance line
   const bodyIndices = page.rows
     .map((r, i) => ({ r, i }))
-    .filter(({ r }) => r.fg === 'white' && r.bg !== 'blue' && r.text.trim().length > 0)
+    .filter(({ r }) => r.fg === 'white' && r.bg !== 'blue' && !r.provenance && r.text.trim().length > 0)
     .map(({ i }) => i);
 
   if (bodyIndices.length === 0) return page; // nothing to replace
@@ -315,37 +323,24 @@ function rebuildPage(originalPage, newBodyLines) {
   const firstBody = bodyIndices[0];
   const lastBody  = bodyIndices[bodyIndices.length - 1];
 
-  // Build replacement rows
   const makeRow = text => {
     const padded = ('  ' + text).padEnd(38).slice(0, 38);
     return { text: ' ' + padded + ' ', fg: 'white', bg: 'black' };
   };
-
   const blankRow = () => ({ text: ' '.repeat(40), fg: 'black', bg: 'black' });
 
-  const newRows = newBodyLines.map(makeRow);
+  const target    = 25;
+  const tailStart = page.source ? PROVENANCE_ROW : target - 1;
+  const tail      = page.rows.slice(tailStart);
+  const before    = page.rows.slice(0, firstBody);
+  const between   = page.rows.slice(lastBody + 1, tailStart);
 
-  // Splice new body rows into the page, keeping total at 25
-  const before = page.rows.slice(0, firstBody);
-  const after  = page.rows.slice(lastBody + 1);
+  // Everything above the tail: trim from the end, or pad with blanks
+  let upper = [...before, ...newBodyLines.map(makeRow), ...between].slice(0, tailStart);
+  while (upper.length < tailStart) upper.push(blankRow());
 
-  // Fill or trim so total = 25
-  const target   = 25;
-  let combined   = [...before, ...newRows, ...after];
-  const footerRow = combined[combined.length - 1]; // always keep footer
-
-  if (combined.length > target) {
-    // Trim from the end of body rows (before the footer row)
-    const withoutFooter = combined.slice(0, -1);
-    combined = [...withoutFooter.slice(0, target - 1), footerRow];
-  } else {
-    // Pad with blanks before the footer
-    while (combined.length < target) {
-      combined.splice(combined.length - 1, 0, blankRow());
-    }
-  }
-
-  page.rows = combined;
+  page.rows = [...upper, ...tail];
+  if (page.source) placeProvenance(page);
   return page;
 }
 
@@ -434,6 +429,7 @@ async function main() {
   console.log(`Model: ${GROQ_MODEL}`);
   console.log('');
 
+  const GROQ_KEY = loadGroqKey();
   if (!GROQ_KEY) {
     console.error('ERROR: GROQ_API_KEY not found in .env or environment.');
     console.error('       All pages will keep their existing rule-based content.');
@@ -471,7 +467,11 @@ async function main() {
   if (fallback > 0) process.exitCode = 1;
 }
 
-main().catch(err => {
-  console.error('Fatal error:', err.message);
-  process.exit(1);
-});
+// Run only when executed directly (node src/editor.js, npm run edit:news,
+// or the MCP server), not when a test imports rebuildPage().
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(err => {
+    console.error('Fatal error:', err.message);
+    process.exit(1);
+  });
+}

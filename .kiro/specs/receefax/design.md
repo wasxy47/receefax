@@ -22,7 +22,7 @@ service-worker cache.
 │  Build pipeline (Node.js, runs in CI or locally)           │
 │                                                            │
 │  RSS feeds  ──► ingest-news.js    ──► news + sport pages   │
-│  Open-Meteo ──► ingest-weather.js ──► P302, P303           │
+│  Open-Meteo ──► ingest-weather.js ──► P302, P303, P310     │
 │                      │                                     │
 │                      ▼                                     │
 │              editor.js  (Groq free tier,                   │
@@ -167,7 +167,7 @@ These are the real commands in `package.json`:
 
 ```
 npm run ingest:news     # ingest-news.js → P200-P206, P300, P301, P304-P308
-npm run ingest:weather  # ingest-weather.js → P302, P303
+npm run ingest:weather  # ingest-weather.js → P302, P303, P310
 npm run ingest:all      # both ingest scripts, weather first
 npm run edit:news       # editor.js → site/data/pages/ (news pages 201–206)
 npm run audit:pages     # audit-pages.js, read-only checks on every page
@@ -221,8 +221,9 @@ receefax/
 │       └── speech.js
 ├── src/                       ← build pipeline only (not served)
 │   ├── ingest-news.js         ← BBC News + Sport RSS → P200s, P300s
-│   ├── ingest-weather.js      ← Open-Meteo → P302, P303
+│   ├── ingest-weather.js      ← Open-Meteo → P302, P303, P310
 │   ├── headers.js             ← mosaic art rows for P200, P300, P302
+│   ├── provenance.js          ← source + update-time line on row 22
 │   ├── editor.js              ← AI editor (Groq, qwen/qwen3.8-27b)
 │   ├── audit-pages.js         ← read-only page auditor
 │   ├── mcp-server.js          ← MCP server (4 pipeline tools)

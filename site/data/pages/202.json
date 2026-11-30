@@ -1,7 +1,7 @@
 {
   "page": 202,
   "title": "NEWS",
-  "updated": "2026-11-30T09:19:17.049Z",
+  "updated": "2026-11-30T13:15:25.206Z",
   "rows": [
     {
       "text": "  P202 NEWS                             ",
@@ -24,7 +24,7 @@
       "bg": "black"
     },
     {
-      "text": "  Hospital whistleblowers say...        ",
+      "text": "  I saved my own grandchild from...     ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
@@ -40,57 +40,42 @@
       "bg": "black"
     },
     {
-      "text": "   A whistleblower saw unborn babies    ",
+      "text": "   Eight staff members have spoken      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   dying.                               ",
+      "text": "   out.                                 ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Their mothers were waiting for       ",
+      "text": "   They are current and former          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   care.                                ",
+      "text": "   workers.                             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   This happened at hospitals in        ",
+      "text": "   They issued a warning to the         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Leeds.                               ",
+      "text": "   public.                              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The staff reported the deaths.       ",
+      "text": "   They say women are still at risk.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Mothers had to wait a long time.     ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   The babies did not survive the       ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   wait.                                ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   The hospital is in Leeds.            ",
+      "text": "   They say babies are still at risk.   ",
       "fg": "white",
       "bg": "black"
     },
@@ -118,6 +103,22 @@
       "text": "                                        ",
       "fg": "black",
       "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 13:15 UTC         ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
     },
     {
       "text": "                                        ",
@@ -129,5 +130,9 @@
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "BBC",
+    "fetched": "2026-11-30T13:15:16.888Z"
+  }
 }

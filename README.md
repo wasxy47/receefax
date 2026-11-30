@@ -32,10 +32,13 @@ Open-Meteo weather   ──► ingest-weather.js ┼─► site/data/pages/*.jso
 ```
 
 1. **Ingest.** `npm run ingest:all` fetches the BBC News and BBC Sport
-   RSS feeds and the Open-Meteo forecast for Karachi. Neither needs an
-   API key. The scripts build pages 200 to 206, 300 to 308 and 302 to
-   303 using fixed rules: they shorten headlines, wrap text at word
-   boundaries and add the mosaic art headers.
+   RSS feeds, the Open-Meteo forecast for Karachi, and current weather
+   for 6 world cities. None of them needs an API key. The scripts build
+   pages 200 to 206, 300, 301, 304 to 308, 302, 303 and 310 using fixed
+   rules: they shorten headlines, wrap text at word boundaries and add
+   the mosaic art headers. Each page is stamped with its source and
+   fetch time, which appear as a line such as "Source: BBC, updated
+   09:19 UTC".
 2. **Edit.** `npm run edit:news` sends each story on P201 to P206 to a
    Groq-hosted model (`qwen/qwen3.8-27b`). The model rewrites it in
    short, simple sentences.
@@ -62,7 +65,7 @@ never in client code. The browser only loads static files.
 | **MCP server** | `src/mcp-server.js` (`receefax`), with no dependencies and 4 tools: `ingest_weather`, `ingest_news`, `edit_news` and `audit_pages` |
 | **Hook** | `.kiro/hooks/audit-on-page-save.json` runs the page audit every time a page JSON file is saved |
 | **Power** | `.kiro/powers/teletext/` (`plugin.json`, `skills/teletext/SKILL.md`, and `POWER.md` for the legacy format) teaches any Kiro agent the grid, the 38-character rule, the colours, the block graphics, plain language and the checks |
-| **Property-based tests** | 8 files in `tests/pbt/` with 31 tests and 19,181 generated cases per run. They cover line length, page size, page numbers, palette, frame size, offline parity, word wrap and external references. Four unit test files in `tests/unit/` add 47 more tests (headers, renderer, router and speech), for 78 in total. |
+| **Property-based tests** | 8 files in `tests/pbt/` with 31 tests and 19,195 generated cases per run. They cover line length, page size, page numbers, palette, frame size, offline parity, word wrap and external references. Five unit test files in `tests/unit/` add 78 more tests (headers, provenance, renderer, router and speech), for 109 in total. |
 
 ## Pages
 
@@ -70,13 +73,14 @@ never in client code. The browser only loads static files.
 |---|---|
 | 100 to 101 | Index, and help and how to use |
 | 200 to 206 | National news index and top 6 stories |
-| 300 to 308 | Sport index and stories, weather today (302) and 3-day forecast (303) |
+| 300 to 310 | Sport index and stories, weather today (302), 3-day forecast (303) and world weather (310) |
 | 400 to 403 | Campus index, notices, exam timetable, library and study spaces |
 | 500 to 502 | Entertainment index, TV tonight and radio tonight |
+| 600 | Teletext quiz: tap the page or press R to reveal the answers |
 | 404 | Page not found |
 
-The current build has 26 pages, with an average page JSON size of
-2,973 bytes (2.90 KB). 2,000 KB divided by 2.90 KB is about 689,
+The current build has 28 pages, with an average page JSON size of
+3,041 bytes (2.97 KB). 2,000 KB divided by 2.97 KB is about 673,
 which rounds to "about 700 times less data".
 
 **Campus pages 400 to 403 are sample content for a fictional campus.

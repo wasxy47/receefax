@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { speakableText } from '../../site/js/renderer.js';
+import { speakableText, speakableRows } from '../../site/js/renderer.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PAGES_DIR = join(__dirname, '..', '..', 'site', 'data', 'pages');
@@ -42,5 +42,46 @@ describe('speakableText', () => {
         expect(DECORATIVE.test(speakableText(row.text))).toBe(false);
       }
     }
+  });
+});
+
+describe('concealed rows (quiz answers)', () => {
+  const ROOT = join(__dirname, '..', '..');
+  const rows = [
+    { text: ' 1. Which planet is closest to the Sun?', concealed: false },
+    { text: '    ANSWER: B, Mercury', concealed: true },
+    { text: ' ░░░░', concealed: false },
+  ];
+
+  it('skips concealed rows in read-aloud while hidden', () => {
+    expect(speakableRows(rows, false)).toBe('1. Which planet is closest to the Sun?');
+  });
+
+  it('reads concealed rows once revealed', () => {
+    expect(speakableRows(rows, true))
+      .toBe('1. Which planet is closest to the Sun?\nANSWER: B, Mercury');
+  });
+
+  it('P600 has 5 concealed answers with real colours in the page data', () => {
+    const page = JSON.parse(readFileSync(join(PAGES_DIR, '600.json'), 'utf8'));
+    const hidden = page.rows.filter(r => r.conceal);
+    expect(hidden).toHaveLength(5);
+    for (const r of hidden) {
+      expect(r.text.trim()).toMatch(/^ANSWER: [ABC], /);
+      expect(r.fg).not.toBe('black');     // black-on-black is applied at render time only
+    }
+  });
+
+  it('CSS draws concealed rows black on black until the frame is revealed', () => {
+    const css = readFileSync(join(ROOT, 'site', 'css', 'teletext.css'), 'utf8');
+    expect(css).toMatch(
+      /\.cf-frame:not\(\.cf-frame--revealed\) \.cf-row\[data-conceal="true"\]\s*\{[^}]*color: var\(--cf-black\);[^}]*background: var\(--cf-black\);/,
+    );
+  });
+
+  it('the router reveals on R (not Ctrl+R) and on a tap or click of the frame', () => {
+    const router = readFileSync(join(ROOT, 'site', 'js', 'router.js'), 'utf8');
+    expect(router).toMatch(/e\.key === 'r' \|\| e\.key === 'R'\) && !e\.ctrlKey && !e\.metaKey && !e\.altKey/);
+    expect(router).toMatch(/frameEl\.addEventListener\('click', revealToggle\)/);
   });
 });

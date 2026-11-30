@@ -27,6 +27,6 @@
     { "text": "",                                        "fg": "black",     "bg": "black" },
     { "text": " Sample content. Fictional campus.",      "fg": "magenta",   "bg": "black" },
     { "text": "",                                        "fg": "black",     "bg": "black" },
-    { "text": " ◄ P303         P100         P401 ►",     "fg": "cyan",      "bg": "black" }
+    { "text": " ◄ P310         P100         P401 ►",     "fg": "cyan",      "bg": "black" }
   ]
 }

@@ -73,6 +73,12 @@ function buildBodyRow(rowData, rowIndex) {
   el.dataset.fg = safeColour(rowData.fg ?? 'white', 'fg');
   el.dataset.bg = safeColour(rowData.bg ?? 'black', 'bg');
   if (rowData.bold) el.dataset.bold = 'true';
+  // Concealed rows (quiz answers) are drawn black on black by CSS until
+  // the frame is revealed; hidden from screen readers until then too.
+  if (rowData.conceal) {
+    el.dataset.conceal = 'true';
+    el.setAttribute('aria-hidden', 'true');
+  }
 
   el.textContent = padTo(rowData.text ?? '', FRAME_COLS);
   return el;
@@ -174,13 +180,15 @@ function placeholderRows(state, pageNumber) {
 export function render(pageData, frameEl, announceEl) {
   if (!frameEl) return;
 
-  frameEl.classList.remove('cf-frame--loading', 'cf-frame--error');
+  frameEl.classList.remove('cf-frame--loading', 'cf-frame--error', 'cf-frame--revealed');
 
   const rawRows = Array.isArray(pageData.rows) ? pageData.rows : [];
   const rows    = rawRows.slice(0, FRAME_ROWS);
   while (rows.length < FRAME_ROWS) {
     rows.push({ text: '', fg: 'white', bg: 'black' });
   }
+  // Pages with concealed rows can be revealed by tapping the frame
+  frameEl.classList.toggle('cf-frame--has-conceal', rows.some(r => r && r.conceal));
 
   const fragment = document.createDocumentFragment();
 
@@ -246,9 +254,27 @@ export function speakableText(text) {
 }
 
 /**
+ * Pick the rows to read aloud. Concealed rows are skipped while the
+ * page is hidden and included once it is revealed. Pure: takes plain
+ * { text, concealed } objects, so it can be tested without a DOM.
+ *
+ * @param {Array<{ text: string, concealed?: boolean }>} rows
+ * @param {boolean} revealed
+ * @returns {string} newline-separated speakable rows
+ */
+export function speakableRows(rows, revealed) {
+  return rows
+    .filter(r => revealed || !r.concealed)
+    .map(r => speakableText(r.text))
+    .filter(Boolean)
+    .join('\n');
+}
+
+/**
  * Extract the plain text of all 25 rows, suitable for
  * SpeechSynthesis. Decorative block and box-drawing glyphs are
- * removed (see speakableText); rows left empty are skipped.
+ * removed (see speakableText); rows left empty are skipped, and
+ * concealed rows are skipped until the page is revealed.
  * The displayed frame is not changed.
  *
  * @param {HTMLElement} frameEl
@@ -256,8 +282,36 @@ export function speakableText(text) {
  */
 export function extractPlainText(frameEl) {
   if (!frameEl) return '';
-  return Array.from(frameEl.querySelectorAll('.cf-row'))
-    .map(el => speakableText(el.textContent))
-    .filter(Boolean)
-    .join('\n');
+  const rows = Array.from(frameEl.querySelectorAll('.cf-row')).map(el => ({
+    text: el.textContent,
+    concealed: el.dataset.conceal === 'true',
+  }));
+  return speakableRows(rows, isRevealed(frameEl));
+}
+
+/**
+ * True when the concealed rows on the current page are shown.
+ *
+ * @param {HTMLElement} frameEl
+ * @returns {boolean}
+ */
+export function isRevealed(frameEl) {
+  return !!frameEl && frameEl.classList.contains('cf-frame--revealed');
+}
+
+/**
+ * Show or hide every concealed row on the current page. Does nothing
+ * on pages without concealed rows. Returns the new revealed state.
+ *
+ * @param {HTMLElement} frameEl
+ * @returns {boolean}
+ */
+export function toggleReveal(frameEl) {
+  if (!frameEl || !frameEl.classList.contains('cf-frame--has-conceal')) return false;
+  const revealed = frameEl.classList.toggle('cf-frame--revealed');
+  frameEl.querySelectorAll('.cf-row[data-conceal="true"]').forEach(el => {
+    if (revealed) el.removeAttribute('aria-hidden');
+    else el.setAttribute('aria-hidden', 'true');
+  });
+  return revealed;
 }

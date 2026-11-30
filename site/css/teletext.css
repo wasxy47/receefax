@@ -142,6 +142,21 @@ html, body {
 }
 
 /* ------------------------------------------------------------
+   Concealed rows (quiz answers): black on black until revealed by
+   tapping the frame or pressing R. Not selectable while hidden, so
+   a drag-select cannot show them early.
+   ------------------------------------------------------------ */
+.cf-frame:not(.cf-frame--revealed) .cf-row[data-conceal="true"] {
+  color: var(--cf-black);
+  background: var(--cf-black);
+  user-select: none;
+}
+
+.cf-frame--has-conceal {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------
    Rows
    Each row is exactly 40 characters wide, padded by the
    renderer. The data-fg / data-bg attributes drive colour.

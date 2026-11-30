@@ -41,8 +41,9 @@ receefax/
 │
 ├── src/                        ← build pipeline only (not served)
 │   ├── ingest-news.js          ← BBC News + Sport RSS → P200s, P300s
-│   ├── ingest-weather.js       ← Open-Meteo → P302, P303
+│   ├── ingest-weather.js       ← Open-Meteo → P302, P303, P310
 │   ├── headers.js              ← mosaic art rows for P200, P300, P302
+│   ├── provenance.js           ← source + update-time line on row 22
 │   ├── editor.js               ← AI editor (Groq, qwen/qwen3.8-27b)
 │   ├── audit-pages.js          ← read-only page auditor
 │   ├── mcp-server.js           ← MCP server (4 pipeline tools)

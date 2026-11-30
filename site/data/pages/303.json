@@ -1,7 +1,7 @@
 {
   "page": 303,
   "title": "3-DAY FORECAST",
-  "updated": "2026-11-30T09:19:11.995Z",
+  "updated": "2026-11-30T13:15:15.726Z",
   "rows": [
     {
       "text": " P303     3-DAY FORECAST    00:00:00    ",
@@ -19,7 +19,7 @@
       "bg": "black"
     },
     {
-      "text": "   Overcast                             ",
+      "text": "   Partly cloudy                        ",
       "fg": "white",
       "bg": "black"
     },
@@ -109,24 +109,29 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "  Updated: 2026-11-30 09:19 UTC         ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
       "text": "  For today in detail see P302          ",
       "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": " ◄ P302         P100         P400 ►     ",
+      "text": " Source: Open-Meteo, updated 13:15 UTC  ",
+      "fg": "magenta",
+      "bg": "black",
+      "provenance": true
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ◄ P302         P100         P310 ►     ",
       "fg": "cyan",
       "bg": "black"
     }
-  ]
+  ],
+  "source": {
+    "name": "Open-Meteo",
+    "fetched": "2026-11-30T13:15:15.579Z"
+  }
 }

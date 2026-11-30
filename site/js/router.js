@@ -12,7 +12,7 @@
  * Module boundary: imports renderer.js and speech.js.
  */
 
-import { render, renderPlaceholder, extractPlainText } from './renderer.js';
+import { render, renderPlaceholder, extractPlainText, toggleReveal } from './renderer.js';
 import { stop as stopSpeech, toggle as toggleSpeech, isActive as isSpeechActive } from './speech.js';
 
 // ── Configuration ────────────────────────────────────────────
@@ -25,9 +25,10 @@ import { stop as stopSpeech, toggle as toggleSpeech, isActive as isSpeechActive 
 const PAGE_LIST = [
   100, 101,
   200, 201, 202, 203, 204, 205, 206,
-  300, 301, 302, 303, 304, 305, 306, 307, 308,
+  300, 301, 302, 303, 304, 305, 306, 307, 308, 310,
   400, 401, 402, 403,
   500, 501, 502,
+  600,
 ];
 
 const DATA_ROOT = 'data/pages/';
@@ -186,9 +187,28 @@ function syncOfflineState() {
   document.body.classList.toggle('cf-is-offline', !navigator.onLine);
 }
 
+// ── Reveal (concealed quiz answers) ───────────────────────────
+
+/**
+ * Show or hide the concealed rows on the current page, and tell
+ * screen readers what changed. Does nothing on pages without them.
+ */
+function revealToggle() {
+  if (!frameEl || !frameEl.classList.contains('cf-frame--has-conceal')) return;
+  const revealed = toggleReveal(frameEl);
+  if (announceEl) announceEl.textContent = revealed ? 'Answers shown' : 'Answers hidden';
+}
+
 // ── Keyboard handler ─────────────────────────────────────────
 
 function onKeyDown(e) {
+  // R: reveal or hide concealed rows. Leave Ctrl+R / Cmd+R (reload) alone.
+  if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    revealToggle();
+    return;
+  }
+
   // Digits 0–9: accumulate page number
   if (e.key >= '0' && e.key <= '9') {
     e.preventDefault();
@@ -248,6 +268,9 @@ export function init() {
   const nextBtn = document.getElementById('cf-next');
   if (prevBtn) prevBtn.addEventListener('click', () => { clearDigitBuffer(); prevPage(); });
   if (nextBtn) nextBtn.addEventListener('click', () => { clearDigitBuffer(); nextPage(); });
+
+  // Tap or click the page to reveal or hide concealed rows (quiz answers)
+  if (frameEl) frameEl.addEventListener('click', revealToggle);
 
   // Index button
   const indexBtn = document.getElementById('cf-index');
