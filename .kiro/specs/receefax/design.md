@@ -171,6 +171,7 @@ npm run ingest:weather  # ingest-weather.js → P302, P303, P310
 npm run ingest:all      # both ingest scripts, weather first
 npm run edit:news       # editor.js → site/data/pages/ (news pages 201–206)
 npm run audit:pages     # audit-pages.js, read-only checks on every page
+npm run gen:index       # gen-index.js → P102 (A-Z index)
 npm test                # Vitest property-based and unit tests
 npm start               # serves site/ locally on port 3000
 ```
@@ -224,6 +225,7 @@ receefax/
 │   ├── ingest-weather.js      ← Open-Meteo → P302, P303, P310
 │   ├── headers.js             ← mosaic art rows for P200, P300, P302
 │   ├── provenance.js          ← source + update-time line on row 22
+│   ├── gen-index.js           ← builds the A-Z index, P102
 │   ├── editor.js              ← AI editor (Groq, qwen/qwen3.8-27b)
 │   ├── audit-pages.js         ← read-only page auditor
 │   ├── mcp-server.js          ← MCP server (4 pipeline tools)

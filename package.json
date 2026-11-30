@@ -14,6 +14,7 @@
     "ingest:all": "node src/ingest-weather.js && node src/ingest-news.js",
     "edit:news": "node src/editor.js",
     "audit:pages": "node src/audit-pages.js",
+    "gen:index": "node src/gen-index.js",
     "edit": "node src/editor.js",
     "test": "vitest run",
     "test:watch": "vitest"

@@ -26,38 +26,48 @@
 
   /* ── Screen fit ─────────────────────────────────────────────
      .cf-layout gets the largest font size at which the whole
-     stack (frame, controls strip, Fastext colour row, keypad when
-     open, offline strip) fits inside the visible viewport, with no
-     scrolling and no browser zoom. The frame uses that size; every
-     row below it is sized in em of it, so the fit formula divides
-     the height by the total em, after taking off fixed px borders.
+     stack (frame, controls strip, Fastext colour row, keypad or
+     search panel when open, offline strip) fits inside the visible
+     viewport, with no scrolling and no browser zoom. The frame uses
+     that size; every row below it is sized in em of it, so the fit
+     formula divides the height by the total em, after taking off
+     fixed px borders. Only one of keypad and search is ever open.
 
-     Frame height   = 25 rows x 1.2em line height       = 30em
-     Controls strip = margin 0.4 x 0.75 = 0.3em
-                    + row 1.2 x 0.75    = 0.9em          = 1.2em  (+2px border)
-     Fastext row    = margin 0.4 x 0.75 = 0.3em
-                    + button (1.2 + 2 x 0.3) x 0.75      = 1.65em (+4px border)
-     Offline strip  = 1.2 x 0.75                         = 0.9em
-     Closed total   = 3.75em + 6px.  Reserved: 4.1em + 10px.
-     Keypad (open)  = margin 0.3 x 0.9 = 0.27em
-                    + 2 rows of (1.2 + 2 x 0.25) x 0.9
-                    + 1 gap of 0.2 x 0.9                 = 3.51em (+4px border)
-     Open total     = 7.26em + 10px. Reserved: 7.6em + 10px.
+     Frame height   = 25 rows x 1.2em line height           = 30em
+     Controls strip = margin 0.4 x 0.75           = 0.3em
+                    + 2 rows of 1.2 x 0.75         = 1.8em
+                    + 1 gap of 0.25 x 0.75         = 0.19em  = 2.29em (+4px)
+     Fastext row    = margin 0.3 + (1.2 + 2 x 0.3) x 0.75    = 1.65em (+4px)
+     Offline strip  = 1.2 x 0.75                             = 0.9em
+     Closed total   = 4.84em + 8px.   Reserved: 5.2em + 14px.
+     Keypad (open)  = margin 0.27 + 2 rows of (1.2 + 2 x 0.25) x 0.9
+                    + 1 gap of 0.2 x 0.9                     = 3.51em (+4px)
+     Keypad total   = 8.35em + 12px.  Reserved: 8.7em + 14px.
+     Search (open)  = margin 0.3 + input (1.2 + 2 x 0.3) x 0.75 = 1.35
+                    + status 0.15 + 0.9
+                    + 4 results of (1.2 + 2 x 0.1) x 0.75 = 4.2 = 6.9em (+2px)
+     Search total   = 11.74em + 10px. Reserved: 12.1em + 14px.
 
      Portrait screens are limited by width, not height, so they have
-     spare height. There the Fastext buttons and keys get taller
-     padding (0.6em) for easier tapping, and the reserve grows to
-     match: closed 4.2em (4.6 reserved), open 8.97em (9.4 reserved).
+     spare height. There the Fastext buttons, keys, search input and
+     results get taller padding for easier tapping, and the reserves
+     grow to match: closed 5.29em (5.7), keypad 10.06em (10.5),
+     search 14.29em (14.7). Short landscape screens show 2 search
+     results instead of 4: search total 9.64em (10.0).
 
      Frame width  = 40ch, about 24em in a monospace font; 25 is
                     used so wider fallback fonts still fit. */
   --cf-frame-h-em: 30;
   --cf-frame-w-em: 25;
-  --cf-below-frame-em: 4.1;
-  --cf-below-frame-open-em: 7.6;
-  --cf-below-frame-px: 10px;
+  --cf-below-frame-em: 5.2;
+  --cf-below-frame-keypad-em: 8.7;
+  --cf-below-frame-search-em: 12.1;
+  --cf-below-frame-px: 14px;
   --cf-fast-pad: 0.3em;
   --cf-key-pad: 0.25em;
+  --cf-search-input-pad: 0.3em;
+  --cf-result-pad: 0.1em;
+  --cf-search-results: 4;   /* read by router.js: results shown at once */
   --cf-gutter: 1vmin;
 }
 
@@ -242,26 +252,41 @@ html, body {
 /* Taller tap targets where the screen has spare height (see Screen fit) */
 @media (orientation: portrait) {
   :root {
-    --cf-below-frame-em: 4.6;
-    --cf-below-frame-open-em: 9.4;
+    --cf-below-frame-em: 5.7;
+    --cf-below-frame-keypad-em: 10.5;
+    --cf-below-frame-search-em: 14.7;
     --cf-fast-pad: 0.6em;
     --cf-key-pad: 0.6em;
+    --cf-search-input-pad: 0.5em;
+    --cf-result-pad: 0.4em;
   }
 }
 
-/* Keypad open: reserve its rows so the frame shrinks to make room */
+/* Short landscape screens: fewer search results, so the frame stays readable */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --cf-below-frame-search-em: 10.0;
+    --cf-search-results: 2;
+  }
+}
+
+/* Keypad or search open: reserve its rows so the frame shrinks to make room */
 body.cf-keypad-open {
-  --cf-below-frame-em: var(--cf-below-frame-open-em);
+  --cf-below-frame-em: var(--cf-below-frame-keypad-em);
+}
+body.cf-search-open {
+  --cf-below-frame-em: var(--cf-below-frame-search-em);
 }
 
 /* ------------------------------------------------------------
    Controls strip — below the frame, keyboard entry display.
    0.75em of the frame size; stretches to the frame width.
+   Two rows: moving between pages, then tools.
    ------------------------------------------------------------ */
 .cf-controls {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 0.25em;
   align-self: stretch;
   margin-top: 0.4em;
   font-size: 0.75em;
@@ -269,6 +294,27 @@ body.cf-keypad-open {
   font-family: var(--cf-font);
   color: var(--cf-white);
   background: var(--cf-black);
+}
+
+.cf-controls__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* AUTO: shown while the carousel runs. Space is always kept, so the
+   row never moves when it appears. */
+.cf-controls__auto {
+  visibility: hidden;
+  background: var(--cf-green);
+  color: var(--cf-black);
+  font-weight: bold;
+  line-height: 1;
+  padding: 0.1em 0.4em;
+}
+
+body.cf-carousel-on .cf-controls__auto {
+  visibility: visible;
 }
 
 .cf-controls__input {
@@ -409,11 +455,113 @@ body.cf-keypad-open {
   outline-offset: 2px;
 }
 
-/* KEYPAD toggle — shown pressed while the keypad is open */
-#cf-keypad-toggle[aria-expanded="true"] {
+/* KEYPAD, SEARCH and PLAY toggles — shown pressed while on */
+#cf-keypad-toggle[aria-expanded="true"],
+#cf-search-toggle[aria-expanded="true"],
+#cf-play[aria-pressed="true"] {
   background: var(--cf-yellow);
   color: var(--cf-black);
   border-color: var(--cf-yellow);
+}
+
+/* ------------------------------------------------------------
+   Search panel — a FIND input, a status line and up to 4 result
+   lines (2 on short landscape screens). Hidden until SEARCH is
+   pressed. Results are buttons; picking one opens that page.
+   ------------------------------------------------------------ */
+.cf-search {
+  align-self: stretch;
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  line-height: 1.2;
+  font-family: var(--cf-font);
+  color: var(--cf-white);
+}
+
+.cf-search[hidden] {
+  display: none;
+}
+
+.cf-search__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.cf-search__label {
+  color: var(--cf-white);
+}
+
+.cf-search__input {
+  flex: 1;
+  min-width: 0;
+  background: var(--cf-black);
+  color: var(--cf-yellow);
+  border: 1px solid var(--cf-white);
+  border-radius: 0;
+  font-family: var(--cf-font);
+  font-size: inherit;
+  line-height: 1.2;
+  padding: var(--cf-search-input-pad) 0.4em;
+}
+
+.cf-search__input::placeholder {
+  color: var(--cf-cyan);
+  opacity: 1;
+}
+
+.cf-search__input:focus {
+  outline: 2px solid var(--cf-cyan);
+  outline-offset: 0;
+}
+
+.cf-search__status {
+  margin-top: 0.2em;
+  color: var(--cf-cyan);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cf-search__results {
+  list-style: none;
+}
+
+.cf-search__result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--cf-black);
+  color: var(--cf-white);
+  border: none;
+  font-family: var(--cf-font);
+  font-size: inherit;
+  line-height: 1.2;
+  padding: var(--cf-result-pad) 0.3em;
+  white-space: pre;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cf-search__page {
+  color: var(--cf-cyan);
+}
+
+.cf-search__result:hover,
+.cf-search__result:focus {
+  background: var(--cf-white);
+  color: var(--cf-black);
+  outline: none;
+}
+
+.cf-search__result:hover .cf-search__page,
+.cf-search__result:focus .cf-search__page {
+  color: var(--cf-black);
+}
+
+.cf-search__result:focus-visible {
+  outline: 2px solid var(--cf-cyan);
+  outline-offset: -2px;
 }
 
 /* ------------------------------------------------------------

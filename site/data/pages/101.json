@@ -15,7 +15,7 @@
     { "text": "  Home -- index   Escape -- clear",     "fg": "cyan","bg": "black" },
     { "text": " Colour buttons go to news, sport,",    "fg": "white","bg": "black" },
     { "text": " weather and campus pages.",            "fg": "white","bg": "black" },
-    { "text": "",                                      "fg": "black","bg": "black" },
+    { "text": " Find: SEARCH or A-Z P102. Tour: PLAY.","fg": "white","bg": "black" },
     { "text": " READ ALOUD",                           "fg": "yellow","bg": "black", "bold": true },
     { "text": " Press LISTEN to hear the page.",       "fg": "white","bg": "black" },
     { "text": "",                                      "fg": "black","bg": "black" },
@@ -27,6 +27,6 @@
     { "text": " That is about 700 times less data.",   "fg": "cyan","bg": "black" },
     { "text": " Pages update when you are online.",    "fg": "white","bg": "black" },
     { "text": "",                                      "fg": "black","bg": "black" },
-    { "text": " ◄ P100         P100         P200 ►",     "fg": "cyan",      "bg": "black" }
+    { "text": " ◄ P100         P100         P102 ►",     "fg": "cyan",      "bg": "black" }
   ]
 }

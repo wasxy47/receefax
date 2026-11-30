@@ -36,6 +36,8 @@ site/js/router.js     — fetch + DOM, calls renderer; geolocation
                         and the live Open-Meteo call, P311 only
 site/js/speech.js     — wraps SpeechSynthesis
 site/js/local-weather.js — pure: timezone matching, P311 rows
+site/js/search.js     — pure: page search index and matching
+site/js/carousel.js   — pure: PLAY playlist stepping
 site/sw.js            — cache logic only, no business logic
 src/*.js              — build pipeline only, never served
 ```
@@ -65,6 +67,7 @@ npm run ingest:weather  # Open-Meteo → P302, P303, P310
 npm run ingest:all      # both ingest scripts
 npm run edit:news       # Groq rewrite of P201-P206 (edit is an alias)
 npm run audit:pages     # read-only page audit
+npm run gen:index       # rebuild the A-Z index, P102
 npm test                # runs all tests
 npm start               # serves site/ on port 3000
 ```

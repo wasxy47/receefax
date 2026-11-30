@@ -12,7 +12,7 @@
  * No external libraries. No ES module syntax (broadest SW support).
  */
 
-var CACHE_NAME = 'receefax-v8';
+var CACHE_NAME = 'receefax-v9';
 
 // All asset paths are relative to this script's location, so the site works
 // at the domain root and under a subpath such as /receefax/.
@@ -28,6 +28,8 @@ var SHELL_ASSETS = [
   './js/renderer.js',
   './js/speech.js',
   './js/local-weather.js',
+  './js/search.js',
+  './js/carousel.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];
@@ -39,6 +41,7 @@ var SHELL_ASSETS = [
 var PAGE_ASSETS = [
   './data/pages/100.json',
   './data/pages/101.json',
+  './data/pages/102.json',
   './data/pages/200.json',
   './data/pages/201.json',
   './data/pages/202.json',

@@ -137,6 +137,8 @@ function normalizeLine(line, isFooter) {
     .replace(/(\d)\s?km\/h\b/g, '$1 kilometres per hour')
     .replace(/(\d)\s?%/g, '$1 percent')
     .replace(/\s&\s/g, ' and ')
+    .replace(/\s*\.{4,}\s*/g, ', ')            // A-Z index dot leaders
+    .replace(/\bA-Z\b/g, 'A to Z')
     .replace(/\s+--\s+/g, ', ');
 
   // ISO dates: 2026-11-30 → "30 November 2026"

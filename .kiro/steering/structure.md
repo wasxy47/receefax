@@ -38,13 +38,16 @@ receefax/
 │       ├── renderer.js
 │       ├── router.js
 │       ├── speech.js
-│       └── local-weather.js    ← pure helpers for P310 highlight, P311
+│       ├── local-weather.js    ← pure helpers for P310 highlight, P311
+│       ├── search.js           ← pure page search for the SEARCH panel
+│       └── carousel.js         ← pure playlist stepping for PLAY
 │
 ├── src/                        ← build pipeline only (not served)
 │   ├── ingest-news.js          ← BBC News + Sport RSS → P200s, P300s
 │   ├── ingest-weather.js       ← Open-Meteo → P302, P303, P310
 │   ├── headers.js              ← mosaic art rows for P200, P300, P302
 │   ├── provenance.js           ← source + update-time line on row 22
+│   ├── gen-index.js            ← builds the A-Z index, P102
 │   ├── editor.js               ← AI editor (Groq, qwen/qwen3.8-27b)
 │   ├── audit-pages.js          ← read-only page auditor
 │   ├── mcp-server.js           ← MCP server (4 pipeline tools)
@@ -91,9 +94,11 @@ client-side via hash changes and the router module.
 ## Import discipline
 
 - `renderer.js` imports nothing.
-- `router.js` imports `renderer.js`, `speech.js` and `local-weather.js`.
+- `router.js` imports `renderer.js`, `speech.js`, `local-weather.js`,
+  `search.js` and `carousel.js`.
 - `speech.js` imports nothing.
-- `local-weather.js` imports nothing (pure: no DOM, no fetch).
+- `local-weather.js`, `search.js` and `carousel.js` import nothing
+  (pure: no DOM, no fetch).
 - `sw.js` imports nothing (service workers cannot use ES modules
   in all target browsers without a flag).
 - No circular imports.

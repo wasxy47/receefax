@@ -78,6 +78,9 @@
       <!-- ── Controls strip (below the frame) ─────────────────── -->
       <nav class="cf-controls" aria-label="Page navigation">
 
+        <!-- Row 1: moving between pages -->
+        <div class="cf-controls__row">
+
         <!-- Previous page -->
         <button id="cf-prev"
                 class="cf-controls__btn"
@@ -107,6 +110,11 @@
                 type="button"
                 aria-label="Next page">NEXT ►</button>
 
+        </div>
+
+        <!-- Row 2: tools -->
+        <div class="cf-controls__row">
+
         <!-- Read-aloud toggle -->
         <button id="cf-listen"
                 class="cf-controls__btn cf-controls__btn--listen"
@@ -120,6 +128,25 @@
                 type="button"
                 aria-controls="cf-keypad"
                 aria-expanded="false">KEYPAD</button>
+
+        <!-- Search panel toggle -->
+        <button id="cf-search-toggle"
+                class="cf-controls__btn"
+                type="button"
+                aria-controls="cf-search"
+                aria-expanded="false">SEARCH</button>
+
+        <!-- Carousel (auto-advance) toggle -->
+        <button id="cf-play"
+                class="cf-controls__btn"
+                type="button"
+                aria-label="Play: show the main pages one by one"
+                aria-pressed="false">PLAY</button>
+
+        <!-- Shown while the carousel runs; space is always kept -->
+        <span id="cf-auto" class="cf-controls__auto" aria-hidden="true">AUTO</span>
+
+        </div>
 
       </nav><!-- /.cf-controls -->
 
@@ -150,6 +177,19 @@
         <button class="cf-keypad__key" type="button" data-key="0">0</button>
         <button class="cf-keypad__key cf-keypad__key--clear" type="button"
                 data-key="clear" aria-label="Clear page number">CLEAR</button>
+      </div>
+
+      <!-- ── Search panel (hidden until SEARCH is pressed) ───────── -->
+      <!-- Searches the cached page files, so it works offline. -->
+      <div id="cf-search" class="cf-search" role="search" hidden>
+        <div class="cf-search__bar">
+          <label for="cf-search-input" class="cf-search__label">FIND:</label>
+          <input id="cf-search-input" class="cf-search__input" type="text"
+                 inputmode="search" enterkeyhint="search" autocomplete="off"
+                 spellcheck="false" maxlength="40" placeholder="a word, such as weather">
+        </div>
+        <p id="cf-search-status" class="cf-search__status" aria-live="polite">Type 2 or more letters.</p>
+        <ul id="cf-search-results" class="cf-search__results" aria-label="Search results"></ul>
       </div>
 
       <!-- Offline badge — shown by CSS when body has .cf-is-offline -->

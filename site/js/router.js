@@ -18,6 +18,8 @@ import {
   LOCAL_PAGE, cityForTimezone, placeFromTimezone, weatherUrl, readWeather,
   preflightReason, reasonForGeoError, introRows, locatingRows, weatherRows, fallbackRows,
 } from './local-weather.js';
+import { buildSearchIndex, searchPages, formatResult, searchStatus } from './search.js';
+import { PLAYLIST, CAROUSEL_INTERVAL_MS, nextInPlaylist } from './carousel.js';
 
 // ── Configuration ────────────────────────────────────────────
 
@@ -27,7 +29,7 @@ import {
  * in the future; for now it is hand-maintained.
  */
 const PAGE_LIST = [
-  100, 101,
+  100, 101, 102,
   200, 201, 202, 203, 204, 205, 206,
   300, 301, 302, 303, 304, 305, 306, 307, 308, 310, 311,
   400, 401, 402, 403,
@@ -62,6 +64,13 @@ let digitDisplayEl = null;
 let listenBtn      = null;
 let loadToken      = 0;      // bumped on every page load; stale async results are dropped
 let localIntroShown = false; // P311 intro is up, waiting for a tap
+let carouselOn     = false;  // PLAY mode
+let carouselTimer  = null;
+
+// Characters per search result line (the panel is about 52 wide at
+// its font size; 48 leaves room for wider fallback fonts)
+const RESULT_WIDTH = 48;
+const CACHE_READ_MS = 1500;
 
 // ── Clock ────────────────────────────────────────────────────
 
@@ -137,10 +146,13 @@ function updateListenButton() {
  * Falls back to 404.json if the number is not found.
  *
  * @param {number} pageNum
- * @param {{ fromSiteLoad?: boolean }} [opts] — true when the site opens
- *   straight onto this page (from the URL hash), not from a visitor action
+ * @param {{ fromSiteLoad?: boolean, fromCarousel?: boolean }} [opts]
+ *   fromSiteLoad — the site opens straight onto this page (from the URL
+ *   hash), not from a visitor action. fromCarousel — PLAY mode moved on;
+ *   any other load is manual navigation and stops the carousel.
  */
-async function loadPage(pageNum, { fromSiteLoad = false } = {}) {
+async function loadPage(pageNum, { fromSiteLoad = false, fromCarousel = false } = {}) {
+  if (!fromCarousel) stopCarousel();
   const token = ++loadToken;
   stopSpeech();
   updateListenButton();
@@ -346,6 +358,10 @@ function revealToggle() {
 // ── Keyboard handler ─────────────────────────────────────────
 
 function onKeyDown(e) {
+  // Typing in the search box: letters and digits are text, not commands.
+  // The input handles its own Enter and Escape.
+  if (e.target && e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+
   // R: reveal or hide concealed rows. Leave Ctrl+R / Cmd+R (reload) alone.
   if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
     e.preventDefault();
@@ -383,6 +399,165 @@ function onKeyDown(e) {
       loadPage(100);
       break;
   }
+}
+
+// ── Panels: keypad and search (only one open at a time) ───────
+
+/**
+ * Open one panel, or none. Opening one closes the other, and the body
+ * class tells the fit formula which reserve to use.
+ *
+ * @param {'keypad'|'search'|null} which
+ */
+function setPanel(which) {
+  const panels = {
+    keypad: ['cf-keypad', 'cf-keypad-toggle', 'cf-keypad-open'],
+    search: ['cf-search', 'cf-search-toggle', 'cf-search-open'],
+  };
+  for (const [name, [panelId, toggleId, bodyClass]] of Object.entries(panels)) {
+    const panel  = document.getElementById(panelId);
+    const toggle = document.getElementById(toggleId);
+    const open   = name === which;
+    if (panel) panel.hidden = !open;
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle(bodyClass, open);
+  }
+  if (which === 'search') openSearch();
+}
+
+function openPanel() {
+  if (!document.getElementById('cf-keypad').hidden) return 'keypad';
+  if (!document.getElementById('cf-search').hidden) return 'search';
+  return null;
+}
+
+// ── Search ───────────────────────────────────────────────────
+
+let searchIndex = null;   // built from cached page files each time the panel opens
+
+/**
+ * Load every page file from the cache (network only for a file not yet
+ * cached), plus the browser-built P311, and build the search index.
+ * Reading Cache Storage directly avoids the service worker's background
+ * refresh, so opening search costs no data once pages are cached.
+ * A cache read that has not answered within CACHE_READ_MS (this can
+ * happen while the service worker is still installing) falls back to
+ * an ordinary fetch, so search never waits forever.
+ */
+async function loadSearchIndex() {
+  const files = PAGE_LIST.filter(n => !DYNAMIC_PAGES.includes(n));
+  const fromCache = url => ('caches' in window)
+    ? Promise.race([
+        caches.match(url).catch(() => undefined),
+        new Promise(resolve => setTimeout(resolve, CACHE_READ_MS, undefined)),
+      ])
+    : Promise.resolve(undefined);
+  const pages = await Promise.all(files.map(async n => {
+    const url = DATA_ROOT + String(n).padStart(3, '0') + '.json';
+    try {
+      let res = await fromCache(url);
+      if (!res) res = await fetch(url);
+      return res && res.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  }));
+  pages.push(introRows());                  // P311: title and intro text
+  return buildSearchIndex(pages.filter(Boolean));
+}
+
+function searchLimit() {
+  const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cf-search-results'), 10);
+  return Number.isInteger(v) && v > 0 ? v : 4;
+}
+
+/** Show results for the current input value. */
+function runSearch() {
+  const input    = document.getElementById('cf-search-input');
+  const statusEl = document.getElementById('cf-search-status');
+  const listEl   = document.getElementById('cf-search-results');
+  if (!input || !statusEl || !listEl) return;
+  if (!searchIndex) {
+    statusEl.textContent = 'Loading pages...';
+    listEl.textContent = '';
+    return;
+  }
+  const all   = searchPages(searchIndex, input.value);
+  const shown = all.slice(0, searchLimit());
+  statusEl.textContent = searchStatus(input.value, all.length, shown.length);
+  listEl.textContent = '';
+  for (const r of shown) {
+    const line = formatResult(r, RESULT_WIDTH);
+    const li  = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cf-search__result';
+    btn.dataset.page = String(r.page);
+    const num = document.createElement('span');
+    num.className = 'cf-search__page';
+    num.textContent = line.slice(0, 4);     // "P302"
+    btn.append(num, line.slice(4));
+    li.appendChild(btn);
+    listEl.appendChild(li);
+  }
+}
+
+async function openSearch() {
+  const input = document.getElementById('cf-search-input');
+  if (input) input.focus();
+  runSearch();
+  try {
+    searchIndex = await loadSearchIndex();
+  } catch {
+    searchIndex = searchIndex ?? [];
+  }
+  runSearch();
+}
+
+/** Close the panel and open a page picked from the results. */
+function openResult(pageNum) {
+  setPanel(null);
+  clearDigitBuffer();
+  loadPage(pageNum);
+}
+
+// ── Carousel (PLAY) ──────────────────────────────────────────
+
+function updatePlayButton() {
+  const btn = document.getElementById('cf-play');
+  if (btn) btn.setAttribute('aria-pressed', carouselOn ? 'true' : 'false');
+  document.body.classList.toggle('cf-carousel-on', carouselOn);
+}
+
+function scheduleCarousel() {
+  clearTimeout(carouselTimer);
+  if (!carouselOn) return;
+  carouselTimer = setTimeout(async () => {
+    if (!carouselOn) return;
+    await loadPage(nextInPlaylist(PLAYLIST, currentPage), { fromCarousel: true });
+    scheduleCarousel();
+  }, CAROUSEL_INTERVAL_MS);
+}
+
+/** Start PLAY: jump to the playlist if off it, then step every 8s. */
+async function startCarousel() {
+  carouselOn = true;
+  updatePlayButton();
+  if (announceEl) announceEl.textContent = 'Auto play on';
+  if (!PLAYLIST.includes(currentPage)) {
+    await loadPage(PLAYLIST[0], { fromCarousel: true });
+  }
+  scheduleCarousel();
+}
+
+/** Stop PLAY at once. Safe to call when it is not running. */
+function stopCarousel() {
+  if (!carouselOn) return;
+  carouselOn = false;
+  clearTimeout(carouselTimer);
+  carouselTimer = null;
+  updatePlayButton();
+  if (announceEl) announceEl.textContent = 'Auto play off';
 }
 
 // ── Hash navigation ──────────────────────────────────────────
@@ -446,10 +621,7 @@ export function init() {
   const keypadToggle = document.getElementById('cf-keypad-toggle');
   if (keypadEl && keypadToggle) {
     keypadToggle.addEventListener('click', () => {
-      const open = keypadEl.hidden;           // hidden now → opening
-      keypadEl.hidden = !open;
-      keypadToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.classList.toggle('cf-keypad-open', open);
+      setPanel(openPanel() === 'keypad' ? null : 'keypad');
     });
     keypadEl.addEventListener('click', e => {
       const key = e.target.closest('[data-key]');
@@ -461,6 +633,51 @@ export function init() {
       }
     });
   }
+
+  // Search panel: toggle, live results, Enter opens the first result,
+  // Escape closes. Picking a result closes the panel and opens the page.
+  const searchToggle = document.getElementById('cf-search-toggle');
+  const searchInput  = document.getElementById('cf-search-input');
+  const searchList   = document.getElementById('cf-search-results');
+  if (searchToggle && searchInput && searchList) {
+    searchToggle.addEventListener('click', () => {
+      setPanel(openPanel() === 'search' ? null : 'search');
+    });
+    searchInput.addEventListener('input', runSearch);
+    searchInput.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setPanel(null);
+        searchToggle.focus();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const first = searchList.querySelector('[data-page]');
+        if (first) openResult(Number(first.dataset.page));
+      }
+    });
+    searchList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-page]');
+      if (btn) openResult(Number(btn.dataset.page));
+    });
+  }
+
+  // PLAY: carousel through the main pages. Any key press, tap or click
+  // anywhere stops it at once (capture phase, before the target's own
+  // handler); the PLAY button itself toggles it instead.
+  const playBtn = document.getElementById('cf-play');
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      if (carouselOn) stopCarousel();
+      else startCarousel();
+    });
+  }
+  document.addEventListener('pointerdown', e => {
+    if (carouselOn && !(e.target.closest && e.target.closest('#cf-play'))) stopCarousel();
+  }, true);
+  document.addEventListener('keydown', e => {
+    // Enter or Space on a focused PLAY button is its own toggle
+    if (carouselOn && !(e.target === playBtn && (e.key === 'Enter' || e.key === ' '))) stopCarousel();
+  }, true);
 
   // Listen / stop button
   if (listenBtn) {
