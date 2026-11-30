@@ -20,6 +20,7 @@ receefax/
 │
 ├── site/                       ← everything served to browsers
 │   ├── index.html              ← single HTML file
+│   ├── voices.html / voices.js ← developer voice test page (not linked, not cached)
 │   ├── manifest.json           ← PWA manifest
 │   ├── sw.js                   ← service worker
 │   ├── cache-manifest.json     ← generated at build time

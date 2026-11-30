@@ -55,10 +55,14 @@
      search 14.29em (14.7). Short landscape screens show 2 search
      results instead of 4: search total 9.64em (10.0).
 
-     Frame width  = 40ch, about 24em in a monospace font; 25 is
-                    used so wider fallback fonts still fit. */
+     Frame width  = 40 cells. A cell is 1ch plus the row letter-spacing,
+                    --cf-letter-ch (in ch): 0 in portrait, 0.3 on landscape
+                    screens, so landscape frames are 1.3x wider (52ch).
+                    40ch is about 24em in a monospace font; 25em is used so
+                    wider fallback fonts still fit, times (1 + spacing). */
   --cf-frame-h-em: 30;
   --cf-frame-w-em: 25;
+  --cf-letter-ch: 0;        /* extra space per cell, in ch */
   --cf-below-frame-em: 5.2;
   --cf-below-frame-keypad-em: 8.7;
   --cf-below-frame-search-em: 12.1;
@@ -109,8 +113,8 @@ html, body {
    smaller), giving a true full-screen teletext feel.
    ------------------------------------------------------------ */
 .cf-frame {
-  /* 40 chars wide at current font size */
-  width: 40ch;
+  /* 40 cells wide: 1ch plus the letter-spacing each (see Screen fit) */
+  width: calc(40 * (1 + var(--cf-letter-ch)) * 1ch);
   /* 25 lines tall at a 1.2em line height */
   height: calc(25 * 1.2em);
   /* Font size comes from .cf-layout (see "Screen fit" in :root) */
@@ -173,7 +177,8 @@ html, body {
    ------------------------------------------------------------ */
 .cf-row {
   display: block;
-  width: 40ch;
+  width: calc(40 * (1 + var(--cf-letter-ch)) * 1ch);
+  letter-spacing: calc(var(--cf-letter-ch) * 1ch);
   height: 1.2em;
   overflow: hidden;
   white-space: pre;
@@ -185,6 +190,33 @@ html, body {
 /* Bold rows */
 .cf-row[data-bold="true"] {
   font-weight: bold;
+}
+
+/* Mosaic graphics. Letter-spacing would leave a gap after every graphic
+   character, breaking solid shapes and rules, so:
+   - .cf-block (runs of full blocks █): an ordinary inline span whose
+     background is the text colour. An inline background covers each
+     character and its spacing, so the run is one solid shape with no
+     stretching and no seams.
+   - .cf-gfx (shades and rules): laid out with no spacing, then
+     stretched sideways to fill exactly its cells, N x (1 + spacing) ch.
+   Letters and digits are never stretched. With no spacing (portrait)
+   the stretch is 1, so nothing changes. */
+.cf-block {
+  background: currentColor;
+}
+
+.cf-gfx {
+  display: inline-block;
+  /* Natural width (N glyphs, no spacing), scaled to N x (1 + spacing) ch.
+     The margin reserves the extra width in layout, since a transform
+     does not, so the next character lands in its own column. */
+  width: calc(var(--cf-gfx-n, 1) * 1ch);
+  margin-right: calc(var(--cf-gfx-n, 1) * var(--cf-letter-ch) * 1ch);
+  letter-spacing: 0;
+  transform: scaleX(calc(1 + var(--cf-letter-ch)));
+  transform-origin: left center;
+  vertical-align: top;
 }
 
 /* ------------------------------------------------------------
@@ -241,11 +273,11 @@ html, body {
      The vh line is a fallback for browsers without dvh. */
   font-size: min(
     calc((100vh - 2 * var(--cf-gutter) - var(--cf-below-frame-px)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
-    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
+    calc((100vw - 2 * var(--cf-gutter)) / (var(--cf-frame-w-em) * (1 + var(--cf-letter-ch))))
   );
   font-size: min(
     calc((100dvh - 2 * var(--cf-gutter) - var(--cf-below-frame-px)) / (var(--cf-frame-h-em) + var(--cf-below-frame-em))),
-    calc((100vw - 2 * var(--cf-gutter)) / var(--cf-frame-w-em))
+    calc((100vw - 2 * var(--cf-gutter)) / (var(--cf-frame-w-em) * (1 + var(--cf-letter-ch))))
   );
 }
 
@@ -279,20 +311,14 @@ body.cf-search-open {
 }
 
 /* ------------------------------------------------------------
-   Wide screens: stretch the whole layout column (frame, controls,
-   Fastext row, panels) 1.2x sideways, like teletext on an old 4:3
-   television. Only on landscape screens 1024px wide and up; phones and
-   narrow windows are unchanged. The transform does not change layout
-   size, so the width limit in the fit formula is raised by 1.2
-   (25em → 30em) to keep the stretched column inside the viewport.
+   Landscape screens: wider teletext cells. Each row character gets
+   0.3ch of letter-spacing, so the frame is 1.3x wider (52ch) with no
+   distorted text. Portrait phones are limited by width, so they keep
+   the plain 40ch grid. The fit formula's width term includes this.
    ------------------------------------------------------------ */
-@media (min-width: 1024px) and (orientation: landscape) {
+@media (orientation: landscape) {
   :root {
-    --cf-frame-w-em: 30;
-  }
-  .cf-layout {
-    transform: scaleX(1.2);
-    transform-origin: top center;
+    --cf-letter-ch: 0.3;
   }
 }
 

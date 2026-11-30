@@ -276,26 +276,83 @@ function joinBlock(lines) {
   return out;
 }
 
+// A spoken page reference: "page 302", "Page 302" or "pages 304 to 308"
+const SPOKEN_REF = /\bpages? \d{3}\b/gi;
+// A page range on screen: "P304-P308"
+const PAGE_RANGE = /\bP(\d{3})-P(\d{3})\b/g;
+// The footer navigation row: "◄ P300   P100   P303 ►"
+const FOOTER_ROW = /[◄►]/;
+
+/** Upper-case a leading letter ("page 302" → "Page 302"); "3-day" stays. */
+function capitalise(s) {
+  return s.replace(/^([^A-Za-z0-9]*)([a-z])/, (_, pre, c) => pre + c.toUpperCase());
+}
+
+/**
+ * Split one block's spoken lines into sub-chunks so that every page
+ * reference starts a new one: "Page 200 National news page 201 Top
+ * story" becomes "Page 200 National news" | "Page 201 Top story", and
+ * "For weather see page 302" becomes "For weather see" | "Page 302".
+ * A line with a reference also ends its sub-chunk, so the next line
+ * starts fresh. Lines without references are joined (see joinBlock).
+ *
+ * @param {string[]} lines — normalized spoken lines of one block
+ * @returns {string[]}
+ */
+function splitAtPageRefs(lines) {
+  const chunks = [];
+  let current = [];
+  const flush = () => {
+    if (current.length) chunks.push(joinBlock(current));
+    current = [];
+  };
+  for (const line of lines) {
+    const starts = [...line.matchAll(SPOKEN_REF)].map(m => m.index);
+    if (starts.length === 0) {
+      current.push(line);
+      continue;
+    }
+    const cuts = starts.filter(i => i > 0);
+    const parts = [];
+    let from = 0;
+    for (const i of cuts) { parts.push(line.slice(from, i).trim()); from = i; }
+    parts.push(line.slice(from).trim());
+    parts.filter(Boolean).forEach((part, k) => {
+      // Text before the first reference continues the current chunk;
+      // a reference always starts a new one.
+      if (k > 0 || starts[0] === 0) flush();
+      current.push(part);
+    });
+    flush();
+  }
+  flush();
+  return chunks;
+}
+
 /**
  * Split page text into the chunks read aloud, one utterance each, so
  * the voice pauses between them:
  *   1. the header: page number and title (the clock is dropped)
- *   2. one chunk per block of rows, where blank rows separate blocks
- * Each chunk goes through normalizeForSpeech() unchanged. The footer
- * navigation row is normally its own block (row 23 is blank), and is
- * always the last line of the last chunk, so normalizeForSpeech()
- * still reads its arrows as "previous" and "next".
+ *   2. one chunk per block of rows, where blank rows separate blocks,
+ *      split again so every page reference starts its own chunk
+ *   3. the footer navigation row, one chunk per part:
+ *      "Previous, page 300." | "Page 100." | "Next, page 303."
+ * Each chunk goes through normalizeForSpeech() unchanged; page ranges
+ * ("P304-P308") are read as "pages 304 to 308" first.
  * Pure: no window, no speech engine.
  *
  * @param {string} text — from extractPlainText(): rows, '' between blocks
  * @returns {string[]} chunks in speaking order; [] for an empty page
  */
 export function buildSpeechChunks(text) {
-  const lines = String(text ?? '').split('\n').map(l => l.trim());
+  const lines = String(text ?? '').split('\n').map(l => l.trim().replace(PAGE_RANGE, 'pages $1 to $2'));
   while (lines.length && lines[0] === '') lines.shift();
   if (lines.length === 0) return [];
 
-  const blocks = [[lines.shift().replace(HEADER_CLOCK, '')]];
+  const header = lines.shift().replace(HEADER_CLOCK, '');
+  const footer = lines.length && FOOTER_ROW.test(lines[lines.length - 1]) ? lines.pop() : null;
+
+  const blocks = [];
   let current = [];
   for (const line of lines) {
     if (line === '') {
@@ -307,10 +364,17 @@ export function buildSpeechChunks(text) {
   }
   if (current.length) blocks.push(current);
 
-  return blocks
-    .map(block => normalizeForSpeech(block.join('\n')).split('\n').filter(Boolean))
-    .filter(spoken => spoken.length)
-    .map(joinBlock);
+  const spoken = block => normalizeForSpeech(block.join('\n')).split('\n').filter(Boolean);
+  const headerLines = spoken([header]);
+  const chunks = [
+    ...(headerLines.length ? [joinBlock(headerLines)] : []),
+    ...blocks.flatMap(block => splitAtPageRefs(spoken(block))),
+  ];
+  if (footer) {
+    // Alone, the footer is the last line, so it reads as previous / next
+    chunks.push(...normalizeForSpeech(footer).split(/(?<=\.)\s+/).filter(Boolean));
+  }
+  return chunks.filter(Boolean).map(capitalise);
 }
 
 // ── Public API ───────────────────────────────────────────────
@@ -350,6 +414,9 @@ export function speak(text) {
       utterance.lang = 'en-GB';
     }
     utterance.rate = SPEECH_RATE;
+    // Android Chrome can leave speech paused between utterances; resume()
+    // as each chunk starts (and right after queueing it) un-sticks it.
+    utterance.onstart = () => window.speechSynthesis.resume();
     utterance.onend = () => next(i + 1);
     utterance.onerror = e => {
       // cancel() reports "interrupted" / "canceled": that run is over
@@ -357,6 +424,7 @@ export function speak(text) {
       next(i + 1);
     };
     window.speechSynthesis.speak(utterance);
+    window.speechSynthesis.resume();
   };
   next(0);
 }

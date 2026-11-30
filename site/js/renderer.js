@@ -80,8 +80,43 @@ function buildBodyRow(rowData, rowIndex) {
     el.setAttribute('aria-hidden', 'true');
   }
 
-  el.textContent = padTo(rowData.text ?? '', FRAME_COLS);
+  fillRowText(el, padTo(rowData.text ?? '', FRAME_COLS));
   return el;
+}
+
+// Mosaic graphics. Full blocks are drawn by a background fill (exact,
+// no seams); other block, shade and box-drawing runs are stretched.
+const GRAPHIC_RUN = /\u2588+|[\u2500-\u2587\u2589-\u259F]+/g;
+
+/**
+ * Put a row's text into its element. Text characters get the row's
+ * letter-spacing. Mosaic graphics must stay solid across that spacing:
+ *  - runs of full blocks (█) get a background in the text colour, which
+ *    fills each cell including its spacing, with nothing stretched;
+ *  - other graphic runs (shades, rules) are laid out with no spacing
+ *    and stretched sideways to fill exactly the same cells (.cf-gfx).
+ * Text is never stretched, every character keeps its grid column, and
+ * textContent is unchanged.
+ *
+ * @param {HTMLElement} el
+ * @param {string} text — already padded to FRAME_COLS
+ */
+function fillRowText(el, text) {
+  let last = 0;
+  for (const m of text.matchAll(GRAPHIC_RUN)) {
+    if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const span = document.createElement('span');
+    if (m[0][0] === '\u2588') {
+      span.className = 'cf-block';
+    } else {
+      span.className = 'cf-gfx';
+      span.style.setProperty('--cf-gfx-n', String(m[0].length));
+    }
+    span.textContent = m[0];
+    el.appendChild(span);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
 }
 
 /**
