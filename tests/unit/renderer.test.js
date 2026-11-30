@@ -82,6 +82,6 @@ describe('concealed rows (quiz answers)', () => {
   it('the router reveals on R (not Ctrl+R) and on a tap or click of the frame', () => {
     const router = readFileSync(join(ROOT, 'site', 'js', 'router.js'), 'utf8');
     expect(router).toMatch(/e\.key === 'r' \|\| e\.key === 'R'\) && !e\.ctrlKey && !e\.metaKey && !e\.altKey/);
-    expect(router).toMatch(/frameEl\.addEventListener\('click', revealToggle\)/);
+    expect(router).toMatch(/frameEl\.addEventListener\('click', \(\) => \{[\s\S]*?revealToggle\(\);/);
   });
 });

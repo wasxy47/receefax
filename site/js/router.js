@@ -12,8 +12,12 @@
  * Module boundary: imports renderer.js and speech.js.
  */
 
-import { render, renderPlaceholder, extractPlainText, toggleReveal } from './renderer.js';
+import { render, renderPlaceholder, extractPlainText, toggleReveal, markLocalCity } from './renderer.js';
 import { stop as stopSpeech, toggle as toggleSpeech, isActive as isSpeechActive } from './speech.js';
+import {
+  LOCAL_PAGE, cityForTimezone, placeFromTimezone, weatherUrl, readWeather,
+  preflightReason, reasonForGeoError, introRows, locatingRows, weatherRows, fallbackRows,
+} from './local-weather.js';
 
 // ── Configuration ────────────────────────────────────────────
 
@@ -25,11 +29,23 @@ import { stop as stopSpeech, toggle as toggleSpeech, isActive as isSpeechActive 
 const PAGE_LIST = [
   100, 101,
   200, 201, 202, 203, 204, 205, 206,
-  300, 301, 302, 303, 304, 305, 306, 307, 308, 310,
+  300, 301, 302, 303, 304, 305, 306, 307, 308, 310, 311,
   400, 401, 402, 403,
   500, 501, 502,
   600,
 ];
+
+/**
+ * Pages built in the browser, with no JSON file. They are in PAGE_LIST
+ * for navigation, but are never fetched from data/pages/ or cached.
+ */
+const DYNAMIC_PAGES = [311];
+
+const WORLD_WEATHER_PAGE = 310;
+// Our own limit on finding a position. Some browsers never call back
+// while the permission prompt is open, so we do not rely on theirs.
+const GEO_TIMEOUT_MS     = 30000;
+const WEATHER_TIMEOUT_MS = 10000;
 
 const DATA_ROOT = 'data/pages/';
 const CLOCK_INTERVAL_MS = 1000;
@@ -44,6 +60,8 @@ let frameEl       = null;
 let announceEl    = null;
 let digitDisplayEl = null;
 let listenBtn      = null;
+let loadToken      = 0;      // bumped on every page load; stale async results are dropped
+let localIntroShown = false; // P311 intro is up, waiting for a tap
 
 // ── Clock ────────────────────────────────────────────────────
 
@@ -119,8 +137,11 @@ function updateListenButton() {
  * Falls back to 404.json if the number is not found.
  *
  * @param {number} pageNum
+ * @param {{ fromSiteLoad?: boolean }} [opts] — true when the site opens
+ *   straight onto this page (from the URL hash), not from a visitor action
  */
-async function loadPage(pageNum) {
+async function loadPage(pageNum, { fromSiteLoad = false } = {}) {
+  const token = ++loadToken;
   stopSpeech();
   updateListenButton();
   renderPlaceholder('loading', pageNum, frameEl, announceEl);
@@ -129,6 +150,12 @@ async function loadPage(pageNum) {
 
   // Update hash so back/forward works
   history.replaceState(null, '', '#' + String(pageNum).padStart(3, '0'));
+
+  // Pages built in the browser: never fetch a JSON file for them
+  if (DYNAMIC_PAGES.includes(pageNum)) {
+    return loadLocalWeather(token, fromSiteLoad);
+  }
+  localIntroShown = false;
 
   let data;
   try {
@@ -152,9 +179,126 @@ async function loadPage(pageNum) {
 
   currentPage = data.page ?? pageNum;
   render(data, frameEl, announceEl);
+  // World weather: mark the city in the visitor's time zone (display only)
+  if (currentPage === WORLD_WEATHER_PAGE) {
+    const city = cityForTimezone(visitorTimezone());
+    if (city) markLocalCity(frameEl, city);
+  }
   // Immediately stamp the clock into the freshly-rendered header
   tickClock();
   updateListenButton();
+}
+
+// ── Location-aware pages ──────────────────────────────────────
+
+/** The visitor's IANA timezone, e.g. "Asia/Karachi"; '' if unknown. */
+function visitorTimezone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch {
+    return '';
+  }
+}
+
+/** Render a page built in the browser. Stops any speech of the old rows. */
+function showBuiltPage(pageData) {
+  stopSpeech();
+  render(pageData, frameEl, announceEl);
+  tickClock();
+  updateListenButton();
+}
+
+/**
+ * P311 YOUR WEATHER. Location is asked for only here, and only after
+ * a visitor action: if the site opens straight onto P311, an intro
+ * page waits for a tap first. Every failure ends on a fallback page.
+ *
+ * @param {number} token — this load's token; later loads cancel it
+ * @param {boolean} fromSiteLoad
+ */
+async function loadLocalWeather(token, fromSiteLoad) {
+  currentPage = LOCAL_PAGE;
+  if (fromSiteLoad) {
+    localIntroShown = true;
+    showBuiltPage(introRows());
+    return;
+  }
+  localIntroShown = false;
+
+  const early = preflightReason({
+    online: navigator.onLine,
+    geoSupported: 'geolocation' in navigator,
+  });
+  if (early) {
+    showBuiltPage(fallbackRows(early));
+    return;
+  }
+
+  showBuiltPage(locatingRows());
+
+  let position;
+  try {
+    position = await getPosition();
+  } catch (reason) {
+    if (token === loadToken) showBuiltPage(fallbackRows(reason));
+    return;
+  }
+  if (token !== loadToken) return;            // visitor has moved on
+  if (!navigator.onLine) {
+    showBuiltPage(fallbackRows('offline'));
+    return;
+  }
+
+  const fetchedAt = new Date();
+  const weather = await fetchLocalWeather(position.coords.latitude, position.coords.longitude);
+  if (token !== loadToken) return;
+  if (!weather) {
+    showBuiltPage(fallbackRows(navigator.onLine ? 'fetch' : 'offline'));
+    return;
+  }
+  const place = placeFromTimezone(visitorTimezone()) ?? placeFromTimezone(weather.tz);
+  showBuiltPage(weatherRows(weather, place, fetchedAt));
+}
+
+/**
+ * One position fix. Resolves with the position, or rejects with a
+ * fallback reason: 'denied', 'unavailable' or 'timeout'.
+ */
+function getPosition() {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = fn => value => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      fn(value);
+    };
+    const timer = setTimeout(finish(reject), GEO_TIMEOUT_MS, 'timeout');
+    try {
+      navigator.geolocation.getCurrentPosition(
+        finish(resolve),
+        finish(err => reject(reasonForGeoError(err && err.code))),
+        { enableHighAccuracy: false, timeout: GEO_TIMEOUT_MS - 1000, maximumAge: 10 * 60 * 1000 },
+      );
+    } catch {
+      finish(reject)('unavailable');
+    }
+  });
+}
+
+/** Current weather for coordinates, or null on any failure. */
+async function fetchLocalWeather(lat, lon) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), WEATHER_TIMEOUT_MS);
+  try {
+    const res = await fetch(weatherUrl(lat, lon), { signal: controller.signal, cache: 'no-store' });
+    if (!res.ok) return null;
+    return readWeather(await res.json());
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // ── Navigation helpers ────────────────────────────────────────
@@ -243,11 +387,15 @@ function onKeyDown(e) {
 
 // ── Hash navigation ──────────────────────────────────────────
 
-function handleHash() {
+/**
+ * Load the page named in the URL hash.
+ * @param {{ fromSiteLoad?: boolean }} [opts] — true only for the first load
+ */
+function handleHash(opts) {
   const hash = location.hash.replace('#', '');
   const num  = parseInt(hash, 10);
   if (!isNaN(num) && num >= 100 && num <= 799) {
-    loadPage(num);
+    loadPage(num, opts);
   }
 }
 
@@ -270,7 +418,14 @@ export function init() {
   if (nextBtn) nextBtn.addEventListener('click', () => { clearDigitBuffer(); nextPage(); });
 
   // Tap or click the page to reveal or hide concealed rows (quiz answers)
-  if (frameEl) frameEl.addEventListener('click', revealToggle);
+  // On the P311 intro, the same tap asks for location (a visitor action).
+  if (frameEl) frameEl.addEventListener('click', () => {
+    if (localIntroShown && currentPage === LOCAL_PAGE) {
+      loadPage(LOCAL_PAGE);
+      return;
+    }
+    revealToggle();
+  });
 
   // Index button
   const indexBtn = document.getElementById('cf-index');
@@ -334,10 +489,10 @@ export function init() {
 
   // Hash or default to index
   if (location.hash && location.hash.length > 1) {
-    handleHash();
+    handleHash({ fromSiteLoad: true });
   } else {
     loadPage(100);
   }
 
-  window.addEventListener('hashchange', handleHash);
+  window.addEventListener('hashchange', () => handleHash());
 }

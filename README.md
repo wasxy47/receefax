@@ -65,7 +65,7 @@ never in client code. The browser only loads static files.
 | **MCP server** | `src/mcp-server.js` (`receefax`), with no dependencies and 4 tools: `ingest_weather`, `ingest_news`, `edit_news` and `audit_pages` |
 | **Hook** | `.kiro/hooks/audit-on-page-save.json` runs the page audit every time a page JSON file is saved |
 | **Power** | `.kiro/powers/teletext/` (`plugin.json`, `skills/teletext/SKILL.md`, and `POWER.md` for the legacy format) teaches any Kiro agent the grid, the 38-character rule, the colours, the block graphics, plain language and the checks |
-| **Property-based tests** | 8 files in `tests/pbt/` with 31 tests and 19,195 generated cases per run. They cover line length, page size, page numbers, palette, frame size, offline parity, word wrap and external references. Five unit test files in `tests/unit/` add 78 more tests (headers, provenance, renderer, router and speech), for 109 in total. |
+| **Property-based tests** | 8 files in `tests/pbt/` with 32 tests and 19,196 generated cases per run. They cover line length, page size, page numbers, palette, frame size, offline parity, word wrap and external references. Six unit test files in `tests/unit/` add 105 more tests (headers, local weather, provenance, renderer, router and speech), for 137 in total. |
 
 ## Pages
 
@@ -73,15 +73,24 @@ never in client code. The browser only loads static files.
 |---|---|
 | 100 to 101 | Index, and help and how to use |
 | 200 to 206 | National news index and top 6 stories |
-| 300 to 310 | Sport index and stories, weather today (302), 3-day forecast (303) and world weather (310) |
+| 300 to 311 | Sport index and stories, weather today (302), 3-day forecast (303), world weather (310, with your time-zone city highlighted) and your weather (311) |
 | 400 to 403 | Campus index, notices, exam timetable, library and study spaces |
 | 500 to 502 | Entertainment index, TV tonight and radio tonight |
 | 600 | Teletext quiz: tap the page or press R to reveal the answers |
 | 404 | Page not found |
 
-The current build has 28 pages, with an average page JSON size of
-3,041 bytes (2.97 KB). 2,000 KB divided by 2.97 KB is about 673,
-which rounds to "about 700 times less data".
+The current build has 29 pages: 28 page JSON files, plus P311, which
+is built in the browser. The JSON files average 3,041 bytes (2.97 KB).
+2,000 KB divided by 2.97 KB is about 673, which rounds to "about 700
+times less data".
+
+**P311 YOUR WEATHER** asks for location only on that page, and only
+after you type 311 or tap: if the site opens straight onto P311, it
+waits for a tap first. With permission and a connection, it sends your
+position, rounded to about 1 km, to Open-Meteo once, and shows the
+current weather where you are. Nothing is stored or cached. If
+location is off, times out or fails, or you are offline, the page says
+so and points to P310 and P302.
 
 **Campus pages 400 to 403 are sample content for a fictional campus.
 They describe no real university.** **Entertainment pages 500 to 502

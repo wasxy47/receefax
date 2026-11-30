@@ -32,8 +32,10 @@
 
 ```
 site/js/renderer.js   — pure: JSON → DOM, no fetch
-site/js/router.js     — fetch + DOM, calls renderer
+site/js/router.js     — fetch + DOM, calls renderer; geolocation
+                        and the live Open-Meteo call, P311 only
 site/js/speech.js     — wraps SpeechSynthesis
+site/js/local-weather.js — pure: timezone matching, P311 rows
 site/sw.js            — cache logic only, no business logic
 src/*.js              — build pipeline only, never served
 ```

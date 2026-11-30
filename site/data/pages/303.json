@@ -1,7 +1,7 @@
 {
   "page": 303,
   "title": "3-DAY FORECAST",
-  "updated": "2026-11-30T13:15:15.726Z",
+  "updated": "2026-11-30T13:34:12.785Z",
   "rows": [
     {
       "text": " P303     3-DAY FORECAST    00:00:00    ",
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: Open-Meteo, updated 13:15 UTC  ",
+      "text": " Source: Open-Meteo, updated 13:34 UTC  ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -132,6 +132,6 @@
   ],
   "source": {
     "name": "Open-Meteo",
-    "fetched": "2026-11-30T13:15:15.579Z"
+    "fetched": "2026-11-30T13:34:12.624Z"
   }
 }

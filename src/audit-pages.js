@@ -26,6 +26,20 @@ const VALID_COLOURS = new Set([
   'black', 'white', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan',
 ]);
 
+/**
+ * Pages built in the browser with no JSON file (router.js DYNAMIC_PAGES).
+ * Links to them are valid even though no file exists.
+ */
+function dynamicPages() {
+  try {
+    const src = readFileSync(join(__dirname, '..', 'site', 'js', 'router.js'), 'utf8');
+    const m = src.match(/const\s+DYNAMIC_PAGES\s*=\s*\[([\s\S]*?)\];/);
+    return new Set(m ? [...m[1].matchAll(/\b(\d{3})\b/g)].map(x => Number(x[1])) : []);
+  } catch {
+    return new Set();
+  }
+}
+
 // ── helpers ───────────────────────────────────────────────────
 
 /** Extract the printable content from a 40-char row string (strip 1-char borders). */
@@ -71,6 +85,7 @@ function audit() {
   }
 
   const existingNums = new Set(files.map(f => parseInt(f, 10)));
+  for (const n of dynamicPages()) existingNums.add(n);
   const allFindings = [];
 
   for (const filename of files) {

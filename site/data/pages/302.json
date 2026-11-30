@@ -1,7 +1,7 @@
 {
   "page": 302,
   "title": "WEATHER",
-  "updated": "2026-11-30T13:15:15.725Z",
+  "updated": "2026-11-30T13:34:12.779Z",
   "rows": [
     {
       "text": " P302     WEATHER           00:00:00    ",
@@ -105,17 +105,17 @@
       "bg": "black"
     },
     {
-      "text": "  For 3-day forecast see P303           ",
+      "text": "  3-day forecast: P303  World: P310     ",
       "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": "  World weather now: P310               ",
+      "text": "  Your own weather: P311                ",
       "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": " Source: Open-Meteo, updated 13:15 UTC  ",
+      "text": " Source: Open-Meteo, updated 13:34 UTC  ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "Open-Meteo",
-    "fetched": "2026-11-30T13:15:15.579Z"
+    "fetched": "2026-11-30T13:34:12.624Z"
   }
 }

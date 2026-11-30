@@ -12,7 +12,7 @@
  * No external libraries. No ES module syntax (broadest SW support).
  */
 
-var CACHE_NAME = 'receefax-v7';
+var CACHE_NAME = 'receefax-v8';
 
 // All asset paths are relative to this script's location, so the site works
 // at the domain root and under a subpath such as /receefax/.
@@ -27,11 +27,15 @@ var SHELL_ASSETS = [
   './js/router.js',
   './js/renderer.js',
   './js/speech.js',
+  './js/local-weather.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
 ];
 
-// Page data — stale-while-revalidate
+// Page data — stale-while-revalidate.
+// P311 (your weather) is built in the browser and has no JSON file,
+// so it is deliberately not listed. Its live Open-Meteo request is
+// cross-origin, which the fetch handler below never caches.
 var PAGE_ASSETS = [
   './data/pages/100.json',
   './data/pages/101.json',

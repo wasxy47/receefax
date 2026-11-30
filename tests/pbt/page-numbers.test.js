@@ -61,6 +61,16 @@ function extractRouterPageList() {
   return nums;
 }
 
+/**
+ * Pages built in the browser (router.js DYNAMIC_PAGES). They are real pages
+ * for navigation and links, but by design have no JSON file.
+ */
+function extractDynamicPages() {
+  const src = readFileSync(ROUTER_PATH, 'utf8');
+  const m = src.match(/const\s+DYNAMIC_PAGES\s*=\s*\[([\s\S]*?)\];/);
+  return m ? [...m[1].matchAll(/\b(\d{3})\b/g)].map(x => Number(x[1])) : [];
+}
+
 // ── Tests ─────────────────────────────────────────────────────────────────
 
 describe('PBT-003: page-numbers', () => {
@@ -98,6 +108,7 @@ describe('PBT-003: page-numbers', () => {
     const pages = loadAllPages();
     // Build a set of known page numbers from actual files
     const knownNums = new Set(pages.map(({ data }) => data.page));
+    const dynamic = new Set(extractDynamicPages());
     let caseCount = 0;
     let refCount = 0;
 
@@ -106,6 +117,7 @@ describe('PBT-003: page-numbers', () => {
       const refs = extractPageRefs(data);
       for (const ref of refs) {
         refCount++;
+        if (dynamic.has(ref)) continue;   // built in the browser, no file
         const refFile = join(PAGES_DIR, String(ref).padStart(3, '0') + '.json');
         if (!existsSync(refFile)) {
           throw new Error(
@@ -123,9 +135,11 @@ describe('PBT-003: page-numbers', () => {
 
   it('every page number in the router PAGE_LIST has a corresponding JSON file', () => {
     const routerList = extractRouterPageList();
+    const dynamic = new Set(extractDynamicPages());
     let cases = 0;
     for (const num of routerList) {
       cases++;
+      if (dynamic.has(num)) continue;   // checked in the next test
       const filePath = join(PAGES_DIR, String(num).padStart(3, '0') + '.json');
       expect(
         existsSync(filePath),
@@ -133,5 +147,19 @@ describe('PBT-003: page-numbers', () => {
       ).toBe(true);
     }
     console.log(`  PBT-003d: router PAGE_LIST file existence: ${cases} cases — PASS`);
+  });
+
+  it('every dynamic page is in PAGE_LIST, has no JSON file and is not precached', () => {
+    const routerList = extractRouterPageList();
+    const sw = readFileSync(join(__dirname, '..', '..', 'site', 'sw.js'), 'utf8');
+    const dynamic = extractDynamicPages();
+    expect(dynamic.length).toBeGreaterThan(0);
+    for (const num of dynamic) {
+      const name = String(num).padStart(3, '0') + '.json';
+      expect(routerList, `PAGE_LIST must include dynamic page ${num}`).toContain(num);
+      expect(existsSync(join(PAGES_DIR, name)), `dynamic page ${num} must not have ${name}`).toBe(false);
+      expect(sw.includes(name), `sw.js must not precache ${name}`).toBe(false);
+    }
+    console.log(`  PBT-003e: dynamic pages ${dynamic.join(', ')} have no file and no cache entry — PASS`);
   });
 });

@@ -18,14 +18,14 @@
     { "text": " P303 3-day weather  P400 Campus index",  "fg": "white",     "bg": "black" },
     { "text": " P401 Notices        P500 Entertainment", "fg": "white",     "bg": "black" },
     { "text": " P101 Help and how to use",               "fg": "white",     "bg": "black" },
-    { "text": " P310 World weather  P600 Quiz",          "fg": "white",     "bg": "black" },
+    { "text": " P310 World weather  P311 Your weather",  "fg": "white",     "bg": "black" },
+    { "text": " P600 Quiz",                              "fg": "white",     "bg": "black" },
     { "text": "",                                        "fg": "black",     "bg": "black" },
     { "text": " ─── DATA-LIGHT ──────────────────────",  "fg": "green",     "bg": "black" },
     { "text": " 1 ReCeefax page:     about 3 KB",        "fg": "yellow",    "bg": "black" },
     { "text": " 1 web page:          about 2,000 KB",    "fg": "white",     "bg": "black" },
     { "text": " ReCeefax uses about 700 times less",     "fg": "cyan",      "bg": "black" },
     { "text": " data. Good for slow, costly internet.",  "fg": "cyan",      "bg": "black" },
-    { "text": "",                                        "fg": "black",     "bg": "black" },
     { "text": "",                                        "fg": "black",     "bg": "black" },
     { "text": " ◄ P600         P100         P101 ►",     "fg": "cyan",      "bg": "black" }
   ]

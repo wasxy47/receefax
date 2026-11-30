@@ -37,7 +37,8 @@ receefax/
 │   └── js/
 │       ├── renderer.js
 │       ├── router.js
-│       └── speech.js
+│       ├── speech.js
+│       └── local-weather.js    ← pure helpers for P310 highlight, P311
 │
 ├── src/                        ← build pipeline only (not served)
 │   ├── ingest-news.js          ← BBC News + Sport RSS → P200s, P300s
@@ -90,8 +91,9 @@ client-side via hash changes and the router module.
 ## Import discipline
 
 - `renderer.js` imports nothing.
-- `router.js` imports `renderer.js` and `speech.js`.
+- `router.js` imports `renderer.js`, `speech.js` and `local-weather.js`.
 - `speech.js` imports nothing.
+- `local-weather.js` imports nothing (pure: no DOM, no fetch).
 - `sw.js` imports nothing (service workers cannot use ES modules
   in all target browsers without a flag).
 - No circular imports.

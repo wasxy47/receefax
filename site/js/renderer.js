@@ -254,6 +254,39 @@ export function speakableText(text) {
 }
 
 /**
+ * Mark the visitor's time-zone city on the world weather page.
+ * Display only: changes the drawn rows, never the page data. The
+ * city's row turns black on yellow, and the blank row under it says
+ * "▲ YOUR TIME ZONE" so the mark does not rely on colour alone.
+ * Returns true if a row was marked.
+ *
+ * @param {HTMLElement} frameEl
+ * @param {string} city — exactly as written on the page, e.g. "New York"
+ * @returns {boolean}
+ */
+export function markLocalCity(frameEl, city) {
+  if (!frameEl || !city) return false;
+  const rows = Array.from(frameEl.querySelectorAll('.cf-row'));
+  // Row 0 is the header; content starts after the 1-char border
+  const i = rows.findIndex((el, idx) => {
+    if (idx === 0) return false;
+    const content = el.textContent.slice(1);
+    return content.startsWith(city + ' ') || content.trimEnd() === city;
+  });
+  if (i < 1) return false;
+  rows[i].dataset.fg = 'black';
+  rows[i].dataset.bg = 'yellow';
+  rows[i].classList.add('cf-row--local');
+  const below = rows[i + 1];
+  if (below && below.textContent.trim() === '' && i + 1 < FRAME_ROWS - 1) {
+    below.textContent = padTo(' ▲ YOUR TIME ZONE', FRAME_COLS);
+    below.dataset.fg = 'yellow';
+    below.dataset.bg = 'black';
+  }
+  return true;
+}
+
+/**
  * Pick the rows to read aloud. Concealed rows are skipped while the
  * page is hidden and included once it is revealed. Pure: takes plain
  * { text, concealed } objects, so it can be tested without a DOM.

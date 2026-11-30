@@ -267,8 +267,8 @@ function build302(data) {
 
   // Rows 20-23. Row 22 is filled by placeProvenance() in main().
   const bottom = [
-    row(' For 3-day forecast see P303', 'cyan'),
-    row(' World weather now: P310', 'cyan'),
+    row(' 3-day forecast: P303  World: P310', 'cyan'),
+    row(' Your own weather: P311', 'cyan'),
     blankRow(),
     blankRow(),
   ];
@@ -401,7 +401,7 @@ function shortDesc(code) {
   if (code >= 71 && code <= 77) return 'Snow';
   if (code >= 80 && code <= 82) return 'Showers';
   if (code === 85 || code === 86) return 'Snow showers';
-  if (code >= 95) return 'Thunderstorm';
+  if (code >= 95 && code <= 99) return 'Thunderstorm';
   return 'Unknown';
 }
 
@@ -447,11 +447,11 @@ function build310(cities) {
     blankRow(),
     row('Times are local, at the last update.', 'white'),
     row('Temperatures are in Celsius.', 'white'),
-    blankRow(),
+    row('Your own weather: P311', 'cyan'),
     row('Karachi in detail: P302', 'cyan'),
     blankRow(),                                      // 22: provenance line
     blankRow(),                                      // 23
-    row('◄ P303         P100         P400 ►', 'cyan'),
+    row('◄ P303         P100         P311 ►', 'cyan'),
   ];
   if (rows.length !== 25) throw new Error(`P310 has ${rows.length} rows, expected 25`);
 
