@@ -25,21 +25,28 @@ keys or the buttons, or press **LISTEN** to hear the page read aloud.
 
 ## Screenshots
 
-![Page 100 index](screenshots/page100.png)
-
-Page 100 index
-
-![Page 302 Karachi weather](screenshots/page302.png)
-
-Page 302 Karachi weather
-
-![Page 200 news](screenshots/page200.png)
-
-Page 200 news
-
-![Page 600 quiz](screenshots/page600.png)
-
-Page 600 quiz
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/page100.png" alt="Page 100 index" width="380"><br>
+      Page 100 index
+    </td>
+    <td align="center">
+      <img src="screenshots/page302.png" alt="Page 302 Karachi weather" width="380"><br>
+      Page 302 Karachi weather
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/page200.png" alt="Page 200 news" width="380"><br>
+      Page 200 news
+    </td>
+    <td align="center">
+      <img src="screenshots/page600.png" alt="Page 600 quiz" width="380"><br>
+      Page 600 quiz
+    </td>
+  </tr>
+</table>
 
 ## How the AI editor pipeline works
 
