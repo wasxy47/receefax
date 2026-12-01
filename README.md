@@ -23,6 +23,24 @@ There is no login, no tracking and no ads.
 Type a 3-digit page number (try `302` for weather), use the arrow
 keys or the buttons, or press **LISTEN** to hear the page read aloud.
 
+## Screenshots
+
+![Page 100 index](screenshots/page100.png)
+
+Page 100 index
+
+![Page 302 Karachi weather](screenshots/page302.png)
+
+Page 302 Karachi weather
+
+![Page 200 news](screenshots/page200.png)
+
+Page 200 news
+
+![Page 600 quiz](screenshots/page600.png)
+
+Page 600 quiz
+
 ## How the AI editor pipeline works
 
 ```
