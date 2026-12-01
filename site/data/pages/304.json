@@ -1,7 +1,7 @@
 {
   "page": 304,
   "title": "SPORT",
-  "updated": "2026-11-30T13:15:17.059Z",
+  "updated": "2026-12-01T15:19:10.271Z",
   "rows": [
     {
       "text": "  P304 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Sandpapergate: Can ball-tracking...   ",
+      "text": "  Man City's guilty verdict and the...  ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  MON 30 NOV                            ",
+      "text": "  TUE 1 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,27 +40,27 @@
       "bg": "black"
     },
     {
-      "text": "   As accusations and denials swirl     ",
+      "text": "   BBC Sport speaks to a number of      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   BBC Sport looks at ball-tracking     ",
+      "text": "   sources connected to the Manchester  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   data in the search for clues over    ",
+      "text": "   City squad in an attempt to build a  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   what went on during Australia's      ",
+      "text": "   picture of what players are feeling  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   ball-tampering scandal.              ",
+      "text": "   about the club's guilty verdict.     ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +115,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:17.054Z"
+    "fetched": "2026-12-01T15:19:10.264Z"
   }
 }

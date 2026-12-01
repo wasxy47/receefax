@@ -1,7 +1,7 @@
 {
   "page": 306,
   "title": "SPORT",
-  "updated": "2026-11-30T13:15:17.061Z",
+  "updated": "2026-12-01T15:19:10.274Z",
   "rows": [
     {
       "text": "  P306 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Jordie Barrett named world player...  ",
+      "text": "  'Entire world' needs to see...        ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  MON 30 NOV                            ",
+      "text": "  TUE 1 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,17 +40,37 @@
       "bg": "black"
     },
     {
-      "text": "   New Zealand centre Jordie Barrett    ",
+      "text": "   Manchester City manager Enzo         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   is named World Rugby's men's 15s     ",
+      "text": "   Maresca says the \"entire world\"      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   player of the year.                  ",
+      "text": "   needs to see an explanation          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   following his side's controversial   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   draw at Arsenal on Sunday but the    ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Italian says the club still \"trust\"  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   the video assistant referee (VAR).   ",
       "fg": "white",
       "bg": "black"
     },
@@ -95,27 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:17.054Z"
+    "fetched": "2026-12-01T15:19:10.264Z"
   }
 }

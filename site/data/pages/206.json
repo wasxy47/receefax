@@ -1,7 +1,7 @@
 {
   "page": 206,
   "title": "NEWS",
-  "updated": "2026-11-30T13:15:38.052Z",
+  "updated": "2026-12-01T15:19:34.354Z",
   "rows": [
     {
       "text": "  P206 NEWS                             ",
@@ -24,19 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Blatant handball? Foul? Hair          ",
+      "text": "  Discount retailer Poundstretcher...   ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  pull?...                              ",
-      "fg": "yellow",
-      "bg": "black",
-      "bold": true
-    },
-    {
-      "text": "  MON 30 NOV                            ",
+      "text": "  TUE 1 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -46,47 +40,47 @@
       "bg": "black"
     },
     {
-      "text": "   City will file a formal complaint.   ",
+      "text": "   Poundstretcher has been put on the   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It covers key calls in the draw.     ",
+      "text": "   market.                              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The match was played at Arsenal.     ",
+      "text": "   This happened just days after        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Fans ask if the club is right.       ",
+      "text": "   Poundland collapsed.                 ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The game ended in a tie.             ",
+      "text": "   Both are discount retail chains.     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   City feels the decisions were        ",
+      "text": "   The news follows the recent failure  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   wrong.                               ",
+      "text": "   of Poundland.                        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They will speak to the league.       ",
+      "text": "   Poundstretcher is now available for  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The issue involves several moments.  ",
+      "text": "   sale.                                ",
       "fg": "white",
       "bg": "black"
     },
@@ -116,7 +110,12 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -134,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:16.888Z"
+    "fetched": "2026-12-01T15:19:10.013Z"
   }
 }

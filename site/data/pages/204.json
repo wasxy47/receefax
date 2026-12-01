@@ -1,7 +1,7 @@
 {
   "page": 204,
   "title": "NEWS",
-  "updated": "2026-11-30T13:15:31.599Z",
+  "updated": "2026-12-01T15:19:27.525Z",
   "rows": [
     {
       "text": "  P204 NEWS                             ",
@@ -24,19 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Chancellor to advise households       ",
+      "text": "  Israeli extremists set fire to...     ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  to...                                 ",
-      "fg": "yellow",
-      "bg": "black",
-      "bold": true
-    },
-    {
-      "text": "  MON 30 NOV                            ",
+      "text": "  TUE 1 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -46,37 +40,37 @@
       "bg": "black"
     },
     {
-      "text": "   John Healey spoke out on the issue.  ",
+      "text": "   Two churches were damaged in the     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It is a rare move by the MP.         ",
+      "text": "   attack.                              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He acted before a big price rise.    ",
+      "text": "   One church suffered heavy damage.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The price cap goes up in January.    ",
+      "text": "   The attackers left graffiti behind.  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Households will face higher costs.   ",
+      "text": "   The words said \"holy war\".           ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The change is set to be              ",
+      "text": "   The incident was carried out by      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   substantial.                         ",
+      "text": "   extremists.                          ",
       "fg": "white",
       "bg": "black"
     },
@@ -116,7 +110,12 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -134,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:16.888Z"
+    "fetched": "2026-12-01T15:19:10.013Z"
   }
 }

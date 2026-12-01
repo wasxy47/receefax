@@ -1,7 +1,7 @@
 {
   "page": 300,
   "title": "SPORT",
-  "updated": "2026-11-30T13:15:17.056Z",
+  "updated": "2026-12-01T15:19:10.267Z",
   "rows": [
     {
       "text": "  P300 SPORT                            ",
@@ -59,32 +59,32 @@
       "bg": "black"
     },
     {
-      "text": " P301  Blatant handball? Foul? Hair ... ",
+      "text": " P301  Man Utd director of football...  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P304  Sandpapergate: Can ball-track... ",
+      "text": " P304  Man City's guilty verdict and... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P305  Flop or fly? How did Nations...  ",
+      "text": " P305  Tactics or gamesmanship - the... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P306  Jordie Barrett named world pl... ",
+      "text": " P306  'Entire world' needs to see...   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P307  Seattle crossed line with wif... ",
+      "text": " P307  Littler would pick Man Utd st... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P308  Arsenal and Man City play out... ",
+      "text": " P308  After yet more VAR controvers... ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -132,6 +132,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:17.054Z"
+    "fetched": "2026-12-01T15:19:10.264Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "page": 202,
   "title": "NEWS",
-  "updated": "2026-11-30T13:15:25.206Z",
+  "updated": "2026-12-01T15:19:20.823Z",
   "rows": [
     {
       "text": "  P202 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  I saved my own grandchild from...     ",
+      "text": "  Jensen Huang denies giving...         ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  MON 30 NOV                            ",
+      "text": "  TUE 1 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,42 +40,72 @@
       "bg": "black"
     },
     {
-      "text": "   Eight staff members have spoken      ",
+      "text": "   Nvidia CEO Jensen Huang is in        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   out.                                 ",
+      "text": "   Washington.                          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They are current and former          ",
+      "text": "   He will face questions from          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   workers.                             ",
+      "text": "   lawmakers today.                     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They issued a warning to the         ",
+      "text": "   Two congressional committees are     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   public.                              ",
+      "text": "   involved.                            ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They say women are still at risk.    ",
+      "text": "   The hearing takes place on Capitol   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They say babies are still at risk.   ",
+      "text": "   Hill.                                ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Huang denies giving certain items.   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Members of Congress will press him.  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   The session is happening right now.  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Lawmakers seek clear answers.        ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   This is a major moment for Nvidia.   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Huang must answer every query.       ",
       "fg": "white",
       "bg": "black"
     },
@@ -85,37 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:16.888Z"
+    "fetched": "2026-12-01T15:19:10.013Z"
   }
 }

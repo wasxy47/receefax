@@ -1,7 +1,7 @@
 {
   "page": 200,
   "title": "NATIONAL NEWS",
-  "updated": "2026-11-30T13:15:16.894Z",
+  "updated": "2026-12-01T15:19:10.018Z",
   "rows": [
     {
       "text": "  P200 NATIONAL NEWS                    ",
@@ -54,32 +54,32 @@
       "bg": "black"
     },
     {
-      "text": " P201  Watch: Spain's far right eyei... ",
+      "text": " P201  Channel 4 board member resign... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P202  I saved my own grandchild fro... ",
+      "text": " P202  Jensen Huang denies giving...    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P203  Observer editor-in-chief defe... ",
+      "text": " P203  UK ambassador's residence in ... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P204  Chancellor to advise househol... ",
+      "text": " P204  Israeli extremists set fire t... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P205  BBC Sound of 2027: Meet your ... ",
+      "text": " P205  Man Utd director of football...  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P206  Blatant handball? Foul? Hair ... ",
+      "text": " P206  Discount retailer Poundstretc... ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -132,6 +132,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:16.888Z"
+    "fetched": "2026-12-01T15:19:10.013Z"
   }
 }

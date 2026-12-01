@@ -1,7 +1,7 @@
 {
   "page": 203,
   "title": "NEWS",
-  "updated": "2026-11-30T13:15:28.391Z",
+  "updated": "2026-12-01T15:19:24.310Z",
   "rows": [
     {
       "text": "  P203 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Observer editor-in-chief defends...   ",
+      "text": "  UK ambassador's residence in Kyiv...  ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  MON 30 NOV                            ",
+      "text": "  TUE 1 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,37 +40,62 @@
       "bg": "black"
     },
     {
-      "text": "   Observer boss James Harding spoke    ",
+      "text": "   UK ambassador Neil Crompton is       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   out.                                 ",
+      "text": "   safe.                                ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He defended the recent interview.    ",
+      "text": "   His staff were not hurt either.      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He also defended the podcast.        ",
+      "text": "   The attack happened on Tuesday       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He said it is not a rehab exercise.  ",
+      "text": "   morning.                             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He rejected the criticism.           ",
+      "text": "   Prime Minister Andy Burnham          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He stood by the decision.            ",
+      "text": "   confirmed this.                      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   The incident took place in Kyiv.     ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   No injuries were reported.           ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   The UK embassy remains open.         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Officials are monitoring the         ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   situation.                           ",
       "fg": "white",
       "bg": "black"
     },
@@ -90,32 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 13:15 UTC         ",
+      "text": " Source: BBC, updated 15:19 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-11-30T13:15:16.888Z"
+    "fetched": "2026-12-01T15:19:10.013Z"
   }
 }
