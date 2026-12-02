@@ -1,7 +1,7 @@
 {
   "page": 306,
   "title": "SPORT",
-  "updated": "2026-12-01T15:19:10.274Z",
+  "updated": "2026-12-02T14:29:34.470Z",
   "rows": [
     {
       "text": "  P306 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  'Entire world' needs to see...        ",
+      "text": "  Did Man City make a mistake in...     ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  TUE 1 DEC                             ",
+      "text": "  WED 2 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,37 +40,32 @@
       "bg": "black"
     },
     {
-      "text": "   Manchester City manager Enzo         ",
+      "text": "   James Trafford will renew a          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Maresca says the \"entire world\"      ",
+      "text": "   goalkeeping rivalry with Gianluigi   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   needs to see an explanation          ",
+      "text": "   Donnarumma on Wednesday when         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   following his side's controversial   ",
+      "text": "   in-form Leeds United travel to       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   draw at Arsenal on Sunday but the    ",
+      "text": "   Manchester City in the Premier       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Italian says the club still \"trust\"  ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   the video assistant referee (VAR).   ",
+      "text": "   League.                              ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +110,12 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 15:19 UTC         ",
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 14:29 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-01T15:19:10.264Z"
+    "fetched": "2026-12-02T14:29:34.466Z"
   }
 }

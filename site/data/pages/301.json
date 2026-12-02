@@ -1,7 +1,7 @@
 {
   "page": 301,
   "title": "SPORT",
-  "updated": "2026-12-01T15:19:10.270Z",
+  "updated": "2026-12-02T14:29:34.469Z",
   "rows": [
     {
       "text": "  P301 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Man Utd director of football...       ",
+      "text": "  Rew & Tribe 'will be better' for...   ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  TUE 1 DEC                             ",
+      "text": "  WED 2 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,22 +40,27 @@
       "bg": "black"
     },
     {
-      "text": "   Manchester United director of        ",
+      "text": "   Coach Brendon McCullum insists       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   football Jason Wilcox leaves the     ",
+      "text": "   Thomas Rew and Asa Tribe will be     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   club after two and a half years      ",
+      "text": "   \"better for the experience\" after    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   with the Premier League strugglers.  ",
+      "text": "   their difficult debuts against       ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   Australia.                           ",
       "fg": "white",
       "bg": "black"
     },
@@ -110,12 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 15:19 UTC         ",
+      "text": " Source: BBC, updated 14:29 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-01T15:19:10.264Z"
+    "fetched": "2026-12-02T14:29:34.466Z"
   }
 }

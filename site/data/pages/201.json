@@ -1,7 +1,7 @@
 {
   "page": 201,
   "title": "NEWS",
-  "updated": "2026-12-01T15:19:17.536Z",
+  "updated": "2026-12-02T14:29:35.090Z",
   "rows": [
     {
       "text": "  P201 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Channel 4 board member resigns...     ",
+      "text": "  Victims' groups and PM welcome...     ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  TUE 1 DEC                             ",
+      "text": "  WED 2 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,52 +40,32 @@
       "bg": "black"
     },
     {
-      "text": "   Survivors of sexual abuse spoke      ",
+      "text": "   Andy Burnham backs Channel 4 move.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   out.                                 ",
+      "text": "   He says it was the right decision.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They criticised the Channel 4        ",
+      "text": "   The channel pulled a documentary.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   board.                               ",
+      "text": "   It was about an ex-BBC newsreader.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The board decided to air the         ",
+      "text": "   Burnham supports the network's       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   programme.                           ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   This decision caused anger.          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   A board member has now resigned.     ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   The resignation follows the          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   backlash.                            ",
+      "text": "   choice.                              ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +95,27 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 15:19 UTC         ",
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 14:29 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-01T15:19:10.013Z"
+    "fetched": "2026-12-02T14:29:34.394Z"
   }
 }

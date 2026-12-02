@@ -1,7 +1,7 @@
 {
   "page": 203,
   "title": "NEWS",
-  "updated": "2026-12-01T15:19:24.310Z",
+  "updated": "2026-12-02T14:29:41.648Z",
   "rows": [
     {
       "text": "  P203 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  UK ambassador's residence in Kyiv...  ",
+      "text": "  Open second bank account in case...   ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  TUE 1 DEC                             ",
+      "text": "  WED 2 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,62 +40,67 @@
       "bg": "black"
     },
     {
-      "text": "   UK ambassador Neil Crompton is       ",
+      "text": "   The AI minister spoke to the BBC.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   safe.                                ",
+      "text": "   He said people need two bank         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   His staff were not hurt either.      ",
+      "text": "   accounts.                            ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The attack happened on Tuesday       ",
+      "text": "   This is a precaution for the         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   morning.                             ",
+      "text": "   future.                              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Prime Minister Andy Burnham          ",
+      "text": "   Keep one account for daily use.      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   confirmed this.                      ",
+      "text": "   Keep the second one for              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The incident took place in Kyiv.     ",
+      "text": "   emergencies.                         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   No injuries were reported.           ",
+      "text": "   It helps if a system fails.          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The UK embassy remains open.         ",
+      "text": "   The minister urged everyone to act.  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Officials are monitoring the         ",
+      "text": "   Do not rely on a single bank.        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   situation.                           ",
+      "text": "   This advice comes from the AI        ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   minister.                            ",
       "fg": "white",
       "bg": "black"
     },
@@ -110,12 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 15:19 UTC         ",
+      "text": " Source: BBC, updated 14:29 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-01T15:19:10.013Z"
+    "fetched": "2026-12-02T14:29:34.394Z"
   }
 }

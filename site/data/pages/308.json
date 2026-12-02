@@ -1,7 +1,7 @@
 {
   "page": 308,
   "title": "SPORT",
-  "updated": "2026-12-01T15:19:10.277Z",
+  "updated": "2026-12-02T14:29:34.470Z",
   "rows": [
     {
       "text": "  P308 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  After yet more VAR controversy -...   ",
+      "text": "  Legend George auctions amputated toe  ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  TUE 1 DEC                             ",
+      "text": "  WED 2 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,22 +40,27 @@
       "bg": "black"
     },
     {
-      "text": "   After yet more VAR controversy, the  ",
+      "text": "   Darts legend Bobby George puts his   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   EFL Trophy might be about to offer   ",
+      "text": "   amputated toe - which has been       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   a solution - manager challenges.     ",
+      "text": "   preserved in vodka for more than 20  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Could it be the answer?              ",
+      "text": "   years - up for auction to raise      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   money for charity.                   ",
       "fg": "white",
       "bg": "black"
     },
@@ -110,12 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 15:19 UTC         ",
+      "text": " Source: BBC, updated 14:29 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-01T15:19:10.264Z"
+    "fetched": "2026-12-02T14:29:34.466Z"
   }
 }

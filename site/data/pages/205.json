@@ -1,7 +1,7 @@
 {
   "page": 205,
   "title": "NEWS",
-  "updated": "2026-12-01T15:19:30.723Z",
+  "updated": "2026-12-02T14:29:48.222Z",
   "rows": [
     {
       "text": "  P205 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Man Utd director of football...       ",
+      "text": "  Teenagers paid for spreading...       ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  TUE 1 DEC                             ",
+      "text": "  WED 2 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,42 +40,52 @@
       "bg": "black"
     },
     {
-      "text": "   Jason Wilcox leaves Manchester       ",
+      "text": "   Doctors fear social media is         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   United.                              ",
+      "text": "   spreading lies.                      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He was the director of football.     ",
+      "text": "   These messages are misleading young  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He worked there for two and a half   ",
+      "text": "   people.                              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   years.                               ",
+      "text": "   The result is a rise in teen         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The club is struggling in the        ",
+      "text": "   pregnancies.                         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Premier League.                      ",
+      "text": "   Doctors are worried about this       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Wilcox has now departed the team.    ",
+      "text": "   trend.                               ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   They say the information is wrong.   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   This is causing harm to teenagers.   ",
       "fg": "white",
       "bg": "black"
     },
@@ -105,17 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 15:19 UTC         ",
+      "text": " Source: BBC, updated 14:29 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-01T15:19:10.013Z"
+    "fetched": "2026-12-02T14:29:34.394Z"
   }
 }

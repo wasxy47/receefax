@@ -1,7 +1,7 @@
 {
   "page": 305,
   "title": "SPORT",
-  "updated": "2026-12-01T15:19:10.273Z",
+  "updated": "2026-12-02T14:29:34.469Z",
   "rows": [
     {
       "text": "  P305 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Tactics or gamesmanship - the...      ",
+      "text": "  Staying in London for 53 days -...    ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  TUE 1 DEC                             ",
+      "text": "  WED 2 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,22 +40,27 @@
       "bg": "black"
     },
     {
-      "text": "   The perceived issue of slow play     ",
+      "text": "   The festive fixture schedule is one  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   has returned to the fore at the UK   ",
+      "text": "   of the most chaotic periods in       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Championship - is it a problem and   ",
+      "text": "   football                             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   what can be done about it?           ",
+      "text": "   but Arsenal will not travel outside  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   of London again until 16 January.    ",
       "fg": "white",
       "bg": "black"
     },
@@ -110,12 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 15:19 UTC         ",
+      "text": " Source: BBC, updated 14:29 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-01T15:19:10.264Z"
+    "fetched": "2026-12-02T14:29:34.466Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "page": 303,
   "title": "3-DAY FORECAST",
-  "updated": "2026-12-01T15:19:08.741Z",
+  "updated": "2026-12-02T14:29:33.852Z",
   "rows": [
     {
       "text": " P303     3-DAY FORECAST    00:00:00    ",
@@ -14,37 +14,12 @@
       "bg": "black"
     },
     {
-      "text": " ─── WED 2 DEC ──────────────────────── ",
-      "fg": "cyan",
-      "bg": "black"
-    },
-    {
-      "text": "   Mainly clear                         ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   High: 29C  Low: 19C                  ",
-      "fg": "yellow",
-      "bg": "black"
-    },
-    {
-      "text": "   Wind max: 11 km/h  Rain: 0%          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
       "text": " ─── THU 3 DEC ──────────────────────── ",
       "fg": "cyan",
       "bg": "black"
     },
     {
-      "text": "   Partly cloudy                        ",
+      "text": "   Overcast                             ",
       "fg": "white",
       "bg": "black"
     },
@@ -54,7 +29,7 @@
       "bg": "black"
     },
     {
-      "text": "   Wind max: 11 km/h  Rain: 0%          ",
+      "text": "   Wind max: 9 km/h  Rain: 0%           ",
       "fg": "white",
       "bg": "black"
     },
@@ -69,7 +44,7 @@
       "bg": "black"
     },
     {
-      "text": "   Mainly clear                         ",
+      "text": "   Partly cloudy                        ",
       "fg": "white",
       "bg": "black"
     },
@@ -79,7 +54,32 @@
       "bg": "black"
     },
     {
-      "text": "   Wind max: 13 km/h  Rain: 0%          ",
+      "text": "   Wind max: 11 km/h  Rain: 0%          ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " ─── SAT 5 DEC ──────────────────────── ",
+      "fg": "cyan",
+      "bg": "black"
+    },
+    {
+      "text": "   Light drizzle                        ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   High: 29C  Low: 24C                  ",
+      "fg": "yellow",
+      "bg": "black"
+    },
+    {
+      "text": "   Wind max: 14 km/h  Rain: 57%         ",
       "fg": "white",
       "bg": "black"
     },
@@ -94,7 +94,7 @@
       "bg": "black"
     },
     {
-      "text": "   Mainly clear likely.                 ",
+      "text": "   Light drizzle likely.                ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: Open-Meteo, updated 15:19 UTC  ",
+      "text": " Source: Open-Meteo, updated 14:29 UTC  ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -132,6 +132,6 @@
   ],
   "source": {
     "name": "Open-Meteo",
-    "fetched": "2026-12-01T15:19:08.711Z"
+    "fetched": "2026-12-02T14:29:33.649Z"
   }
 }

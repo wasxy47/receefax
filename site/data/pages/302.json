@@ -1,7 +1,7 @@
 {
   "page": 302,
   "title": "WEATHER",
-  "updated": "2026-12-01T15:19:08.740Z",
+  "updated": "2026-12-02T14:29:33.851Z",
   "rows": [
     {
       "text": " P302     WEATHER           00:00:00    ",
@@ -44,23 +44,23 @@
       "bg": "black"
     },
     {
-      "text": " KARACHI          TUE 1 DEC             ",
+      "text": " KARACHI          WED 2 DEC             ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "   Clear sky. Feels 23C.                ",
+      "text": "   Clear sky. Feels 24C.                ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   TEMP: 25C   HIGH: 30C  LOW: 20C      ",
+      "text": "   TEMP: 25C   HIGH: 29C  LOW: 18C      ",
       "fg": "yellow",
       "bg": "black"
     },
     {
-      "text": "   WIND: NE 8 km/h                      ",
+      "text": "   WIND: NW 5 km/h                      ",
       "fg": "white",
       "bg": "black"
     },
@@ -80,7 +80,7 @@
       "bg": "black"
     },
     {
-      "text": "   Overcast. Avg 29C. Rain chance: 0%.  ",
+      "text": "   Clear sky. Avg 28C. Rain chance: 0%. ",
       "fg": "white",
       "bg": "black"
     },
@@ -95,7 +95,7 @@
       "bg": "black"
     },
     {
-      "text": "   Avg 25C. Rain chance 0%.             ",
+      "text": "   Avg 23C. Rain chance 0%.             ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +115,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: Open-Meteo, updated 15:19 UTC  ",
+      "text": " Source: Open-Meteo, updated 14:29 UTC  ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "Open-Meteo",
-    "fetched": "2026-12-01T15:19:08.711Z"
+    "fetched": "2026-12-02T14:29:33.649Z"
   }
 }
