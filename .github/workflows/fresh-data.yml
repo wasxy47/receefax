@@ -1,0 +1,91 @@
+name: Fresh data
+
+# Manual only. Never add schedule, push or any other trigger here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  # Needed so `gh workflow run` can start the Pages deploy workflow.
+  actions: write
+
+concurrency:
+  group: fresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Ingest data and run the AI editor
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::error::Repository secret GROQ_API_KEY is not set."
+            exit 1
+          fi
+          npm run ingest:all
+          npm run edit:news
+
+      - name: Rebuild the A-Z index
+        run: npm run gen:index
+
+      - name: Bump service worker cache version
+        run: |
+          node -e "
+          const fs = require('fs');
+          const p = 'site/sw.js';
+          const s = fs.readFileSync(p, 'utf8');
+          const re = /receefax-v(\d+)/;
+          const m = s.match(re);
+          if (!m) { console.error('Cache name receefax-vN not found in sw.js'); process.exit(1); }
+          const next = 'receefax-v' + (Number(m[1]) + 1);
+          fs.writeFileSync(p, s.replace(re, next));
+          console.log('Cache name: ' + m[0] + ' -> ' + next);
+          "
+
+      - name: Run tests
+        run: npm test
+
+      - name: Audit pages
+        run: npm run audit:pages
+
+      - name: Commit and push
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Fresh data (Action)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows,
+      # so start the Pages deploy explicitly.
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-pages.yml --ref "$GITHUB_REF_NAME"
