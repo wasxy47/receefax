@@ -1,7 +1,7 @@
 {
   "page": 200,
   "title": "NATIONAL NEWS",
-  "updated": "2026-12-02T14:29:34.398Z",
+  "updated": "2026-12-03T18:24:11.967Z",
   "rows": [
     {
       "text": "  P200 NATIONAL NEWS                    ",
@@ -54,32 +54,32 @@
       "bg": "black"
     },
     {
-      "text": " P201  Victims' groups and PM welcom... ",
+      "text": " P201  Watch: Key moments from Jense... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P202  Watch: Questions remain after... ",
+      "text": " P202  David Jason says online...       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P203  Open second bank account in c... ",
+      "text": " P203  Tech companies issue urgent c... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P204  Badenoch brands school plans...  ",
+      "text": " P204  Why are tech firms worried ab... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P205  Teenagers paid for spreading...  ",
+      "text": " P205  'Landlord tax' to be introduc... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P206  Avoidable deaths still happen... ",
+      "text": " P206  King Charles and Idris Elba t... ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -132,6 +132,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.394Z"
+    "fetched": "2026-12-03T18:24:11.962Z"
   }
 }

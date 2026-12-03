@@ -1,7 +1,7 @@
 {
   "page": 305,
   "title": "SPORT",
-  "updated": "2026-12-02T14:29:34.469Z",
+  "updated": "2026-12-03T18:24:12.019Z",
   "rows": [
     {
       "text": "  P305 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Staying in London for 53 days -...    ",
+      "text": "  How Genk goalkeepers became envy...   ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  WED 2 DEC                             ",
+      "text": "  THU 3 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,27 +40,22 @@
       "bg": "black"
     },
     {
-      "text": "   The festive fixture schedule is one  ",
+      "text": "   Europe's top clubs all want to know  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   of the most chaotic periods in       ",
+      "text": "   how Genk have become so prolific in  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   football                             ",
+      "text": "   producing impressive young           ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   but Arsenal will not travel outside  ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   of London again until 16 January.    ",
+      "text": "   goalkeepers.                         ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +110,12 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.466Z"
+    "fetched": "2026-12-03T18:24:12.015Z"
   }
 }

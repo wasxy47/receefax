@@ -1,7 +1,7 @@
 {
   "page": 300,
   "title": "SPORT",
-  "updated": "2026-12-02T14:29:34.468Z",
+  "updated": "2026-12-03T18:24:12.017Z",
   "rows": [
     {
       "text": "  P300 SPORT                            ",
@@ -59,32 +59,32 @@
       "bg": "black"
     },
     {
-      "text": " P301  Rew & Tribe 'will be better' ... ",
+      "text": " P301  Pro Ref admits VAR error over... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P304  Premier League panel backs Yo... ",
+      "text": " P304  Trump wins to set up O'Sulliv... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P305  Staying in London for 53 days... ",
+      "text": " P305  How Genk goalkeepers became e... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P306  Did Man City make a mistake i... ",
+      "text": " P306  I can do better when racing...   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P307  Exeter hold talks with Nowell... ",
+      "text": " P307  One-quarter of players say Te... ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": " P308  Legend George auctions amputa... ",
+      "text": " P308  Bielle-Biarrey to miss Six Na... ",
       "fg": "white",
       "bg": "black"
     },
@@ -114,7 +114,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -132,6 +132,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.466Z"
+    "fetched": "2026-12-03T18:24:12.015Z"
   }
 }

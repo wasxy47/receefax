@@ -1,7 +1,7 @@
 {
   "page": 203,
   "title": "NEWS",
-  "updated": "2026-12-02T14:29:41.648Z",
+  "updated": "2026-12-03T18:24:19.314Z",
   "rows": [
     {
       "text": "  P203 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Open second bank account in case...   ",
+      "text": "  Tech companies issue urgent call...   ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  WED 2 DEC                             ",
+      "text": "  THU 3 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,67 +40,42 @@
       "bg": "black"
     },
     {
-      "text": "   The AI minister spoke to the BBC.    ",
+      "text": "   Tech firms want better encryption.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He said people need two bank         ",
+      "text": "   The US NSA issued a warning.         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   accounts.                            ",
+      "text": "   Major companies are acting now.      ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   This is a precaution for the         ",
+      "text": "   They call for urgent upgrades.       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   future.                              ",
+      "text": "   Security is a top priority.          ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Keep one account for daily use.      ",
+      "text": "   The NSA flagged the risk.            ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Keep the second one for              ",
+      "text": "   Firms must fix the gaps.             ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   emergencies.                         ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   It helps if a system fails.          ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   The minister urged everyone to act.  ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   Do not rely on a single bank.        ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   This advice comes from the AI        ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   minister.                            ",
+      "text": "   This is an urgent request.           ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +90,32 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": "                                        ",
+      "fg": "black",
+      "bg": "black"
+    },
+    {
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.394Z"
+    "fetched": "2026-12-03T18:24:11.962Z"
   }
 }

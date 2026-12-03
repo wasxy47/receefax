@@ -1,7 +1,7 @@
 {
   "page": 202,
   "title": "NEWS",
-  "updated": "2026-12-02T14:29:38.354Z",
+  "updated": "2026-12-03T18:24:15.922Z",
   "rows": [
     {
       "text": "  P202 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Watch: Questions remain after...      ",
+      "text": "  David Jason says online...            ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  WED 2 DEC                             ",
+      "text": "  THU 3 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,42 +40,52 @@
       "bg": "black"
     },
     {
-      "text": "   The broadcaster pulled the show.     ",
+      "text": "   David Jason speaks out on the web.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   It happened two hours before air.    ",
+      "text": "   He wants to put the record           ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Victims' groups raised big           ",
+      "text": "   straight.                            ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   concerns.                            ",
+      "text": "   Online rumours are spreading fast.   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   They called the worry                ",
+      "text": "   The actor says they are all lies.    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   unprecedented.                       ",
+      "text": "   He is a star of Only Fools and       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The channel made the final call.     ",
+      "text": "   Horses.                              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Questions still remain today.        ",
+      "text": "   He wants to clear up the confusion.  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   The truth is simple and clear.       ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   He asks fans to ignore the gossip.   ",
       "fg": "white",
       "bg": "black"
     },
@@ -105,17 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.394Z"
+    "fetched": "2026-12-03T18:24:11.962Z"
   }
 }

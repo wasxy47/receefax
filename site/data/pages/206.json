@@ -1,7 +1,7 @@
 {
   "page": 206,
   "title": "NEWS",
-  "updated": "2026-12-02T14:29:51.525Z",
+  "updated": "2026-12-03T18:24:29.194Z",
   "rows": [
     {
       "text": "  P206 NEWS                             ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Avoidable deaths still happening...   ",
+      "text": "  King Charles and Idris Elba to...     ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  WED 2 DEC                             ",
+      "text": "  THU 3 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,52 +40,72 @@
       "bg": "black"
     },
     {
-      "text": "   MSPs heard about dangerous           ",
+      "text": "   King Charles and Idris Elba mark a   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   conditions.                          ",
+      "text": "   milestone.                           ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   A former surgeon spoke out.          ",
+      "text": "   They celebrate the 50th anniversary  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He took aim at a fellow              ",
+      "text": "   of the King's Trust.                 ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   whistleblower.                       ",
+      "text": "   The pair discuss how the charity     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The scene was tense in the chamber.  ",
+      "text": "   helps young people.                  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   He questioned the other              ",
+      "text": "   The King's Trust has supported       ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   whistleblower.                       ",
+      "text": "   youth for five decades.              ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   MSPs listened to the exchange.       ",
+      "text": "   Idris Elba joins the monarch for     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   The debate continued on the floor.   ",
+      "text": "   this special event.                  ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   They highlight the positive impact   ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   on communities.                      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   The charity continues to make a      ",
+      "fg": "white",
+      "bg": "black"
+    },
+    {
+      "text": "   difference today.                    ",
       "fg": "white",
       "bg": "black"
     },
@@ -95,27 +115,7 @@
       "bg": "black"
     },
     {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": "                                        ",
-      "fg": "black",
-      "bg": "black"
-    },
-    {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.394Z"
+    "fetched": "2026-12-03T18:24:11.962Z"
   }
 }

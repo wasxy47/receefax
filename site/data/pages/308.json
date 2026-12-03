@@ -1,7 +1,7 @@
 {
   "page": 308,
   "title": "SPORT",
-  "updated": "2026-12-02T14:29:34.470Z",
+  "updated": "2026-12-03T18:24:12.020Z",
   "rows": [
     {
       "text": "  P308 SPORT                            ",
@@ -24,13 +24,19 @@
       "bg": "black"
     },
     {
-      "text": "  Legend George auctions amputated toe  ",
+      "text": "  Bielle-Biarrey to miss Six            ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  WED 2 DEC                             ",
+      "text": "  Nations...                            ",
+      "fg": "yellow",
+      "bg": "black",
+      "bold": true
+    },
+    {
+      "text": "  THU 3 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,27 +46,22 @@
       "bg": "black"
     },
     {
-      "text": "   Darts legend Bobby George puts his   ",
+      "text": "   France's superstar wing Louis        ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   amputated toe - which has been       ",
+      "text": "   Bielle-Biarrey sustained the leg     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   preserved in vodka for more than 20  ",
+      "text": "   injury in the Nations Championship   ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   years - up for auction to raise      ",
-      "fg": "white",
-      "bg": "black"
-    },
-    {
-      "text": "   money for charity.                   ",
+      "text": "   final win over South Africa.         ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +116,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +134,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.466Z"
+    "fetched": "2026-12-03T18:24:12.015Z"
   }
 }

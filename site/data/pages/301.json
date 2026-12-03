@@ -1,7 +1,7 @@
 {
   "page": 301,
   "title": "SPORT",
-  "updated": "2026-12-02T14:29:34.469Z",
+  "updated": "2026-12-03T18:24:12.018Z",
   "rows": [
     {
       "text": "  P301 SPORT                            ",
@@ -24,13 +24,13 @@
       "bg": "black"
     },
     {
-      "text": "  Rew & Tribe 'will be better' for...   ",
+      "text": "  Pro Ref admits VAR error over...      ",
       "fg": "yellow",
       "bg": "black",
       "bold": true
     },
     {
-      "text": "  WED 2 DEC                             ",
+      "text": "  THU 3 DEC                             ",
       "fg": "cyan",
       "bg": "black"
     },
@@ -40,27 +40,27 @@
       "bg": "black"
     },
     {
-      "text": "   Coach Brendon McCullum insists       ",
+      "text": "   Referees' body Pro Ref tells         ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Thomas Rew and Asa Tribe will be     ",
+      "text": "   Manchester City there should have    ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   \"better for the experience\" after    ",
+      "text": "   been an on-field VAR penalty review  ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   their difficult debuts against       ",
+      "text": "   for handball by Arsenal's Viktor     ",
       "fg": "white",
       "bg": "black"
     },
     {
-      "text": "   Australia.                           ",
+      "text": "   Gyokeres on Sunday.                  ",
       "fg": "white",
       "bg": "black"
     },
@@ -115,7 +115,7 @@
       "bg": "black"
     },
     {
-      "text": " Source: BBC, updated 14:29 UTC         ",
+      "text": " Source: BBC, updated 18:24 UTC         ",
       "fg": "magenta",
       "bg": "black",
       "provenance": true
@@ -133,6 +133,6 @@
   ],
   "source": {
     "name": "BBC",
-    "fetched": "2026-12-02T14:29:34.466Z"
+    "fetched": "2026-12-03T18:24:12.015Z"
   }
 }
